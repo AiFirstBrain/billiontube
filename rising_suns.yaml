@@ -1,0 +1,34 @@
+# Rising Suns: manual overrides on top of the computed score (pipeline/build.py rising_suns()).
+# boost: always shown as Rising Suns and searched first. exclude: never shown as Rising Suns.
+boost:
+  - Q103335665   # Dario Amodei
+  - Q119721378   # Daniela Amodei
+  - Q7407093   # Sam Altman
+  - Q112629173   # Alexandr Wang
+  - Q136480349   # Edwin Chen
+  - Q136774101   # Michael Truell
+  - Q16269109   # Palmer Luckey
+  - Q21712134   # Ilya Sutskever
+  - Q85467479   # Lucy Guo
+  - Q56248473   # Vlad Tenev
+  - Q22575791   # Bhavish Aggarwal
+  - Q98115159   # Nikhil Kamath
+  - Q70276727   # Nithin Kamath
+  - Q108871755   # Dylan Field
+  - Q64705310   # Brian Armstrong
+  - Q135111322   # Jack Clark
+  - Q102649624   # Jared Kaplan
+  - Q50358648   # Chris Olah
+  - Q117788077   # Brett Adcock
+  - Q23016890   # Ali Ghodsi
+  - Q131847088   # Liang Wenfeng
+  - Q107476226   # Falguni Nayar
+  - Q59387146   # Byju Raveendran
+  - Q29018580   # Bhavin Turakhia
+  - Q23761601   # Vijay Shekhar Sharma
+  - Q50505362   # Nik Storonsky
+  - Q105038817   # Tony Xu
+  - Q105729183   # Daniel Dines
+  - Q131179542   # Shayne Coplan
+  - Q137206729   # Luana Lopes Lara
+exclude: []

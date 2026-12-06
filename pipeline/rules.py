@@ -1,0 +1,109 @@
+"""Rule-based triage: approve / review / reject, with a human-readable reason.
+
+Auto-approve needs ALL of: a trusted channel (official or known show, or a
+major-news channel with a strong interview signal), exactly one roster person
+named in the TITLE (or the channel's known billionaire host), >= 10 minutes,
+and no commentary/compilation/scam signal. Anything else plausible goes to
+review_queue.json; obvious junk is rejected.
+"""
+import re
+
+REJECT_TITLE = re.compile(r"""(
+  \breact(s|ion|ing)?\b | \bcompilation\b | \bmotivat(ion|ional)\b | \bbest\ moments\b | \bbest\ of\b |
+  \btop\ \d+\b | \bai\ (voice|generated)\b | \bdeepfake\b | \bexplained\b | \bdocumentary\b |
+  \bthe\ (rise|story|truth)\b | \brise\ and\ fall\b | \bhow\ .{1,40}\ (became|built|lost)\b | \bwhy\ .{1,60}\ (is|are|did|does|will|just)\b |
+  \bbreakdown\b | \banalysis\b | \bgiveaway\b | \bfree\ (btc|bitcoin|eth|crypto)\b | \bdouble\ your\b | \bqr\ code\b |
+  \#shorts | \bsigma\b | \bmindset\ (edit|speech)\b | \bspeech\ that\b | \bwill\ change\ your\ life\b |
+  \blessons\ from\b | \brules\ for\ success\b | \bnet\ worth\b | \blifestyle\b | \bmansion\b | \bcars?\ collection\b |
+  \bstock\ (price|forecast)\b | \bpredicts?\b.*\bcrash\b | \bshorts?\b\s*$ | \btrailer\b | \bteaser\b |
+  \bclip\ ?\#?\d+\b | \bpart\ \d+\ of\ \d+\b | \bfunny\b | \broast(ed|s)?\b | \bmeme\b | \bimpersonat |
+  \bexposed\b | \bcouldn.?t\ believe\b | \bdestroy(s|ed)\b | \bshocking\b | \btruth\ about\b | \byou\ won.?t\ believe\b |
+  \bis\ finished\b | \bjust\ (did|said|revealed|admitted)\b | \bleaked\b | ,\s*more\s*(\||$) | \bthe\ takeout\b | \btakeaways?\b | \bbreaks?\ silence\b | \bwhat\ happened\ to\b |
+  \bदेखिए\b | \bकहानी\b
+)""", re.I | re.X)
+
+STRONG_INTERVIEW = re.compile(r"""(
+  \binterview(s|ed)?\b | \bsits?\ down\b | \bin\ conversation\b | \bconversation\ with\b | \bfireside\b |
+  \bkeynote\b | \bq\s?&\s?a\b | \btestif(y|ies|ied)\b | \btestimony\b | \bhearing\b | \bfull\ (speech|remarks|interview|episode|conversation)\b |
+  \bannual\ (meeting|shareholders?)\b | \bshareholder(s)?\ meeting\b | \bpodcast\b | \bspeaks\b | \bspeech\b | \blecture\b |
+  \bpanel\b | \btalks?\ (with|to|about)\b | \bjoins\b | \bin\ his\ own\ words\b | \bin\ her\ own\ words\b | \bexclusive\b |
+  \bcommencement\b | \baddress(es)?\b | \bremarks\b | \bदिल\ की\ बात\b | \bबातचीत\b
+)""", re.I | re.X)
+
+LIVE_SCAM = re.compile(r"\b(live|livestream)\b.*\b(btc|bitcoin|eth|crypto|giveaway|xrp|doge)\b", re.I)
+
+
+def fmt_dur(sec):
+    h, m = divmod(sec // 60, 60)
+    return f"{h}h {m:02d}m" if h else f"{m} min"
+
+
+CLIP = re.compile(r"\bclips?\b|\bhighlights?\b|\bshorts?\b", re.I)
+
+
+def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), head_other=False):
+    """v: dict with title, duration(sec), live (bool).
+    title_hits/desc_hits: [(qid, how)].
+    Returns (status, people[qid], reason)."""
+    t = v["title"]
+    dur = v["duration"]
+    full_title = [q for q, how in title_hits if how == "full"]
+    sur_title = [q for q, how in title_hits if how == "surname"]
+    hosts_here = [q for q in host_qids]
+    tier_label = {"official": "Official channel", "show": "Known show", "news": "Major news",
+                  "archive": "Archive footage", "unknown": "Unknown channel"}[tier]
+
+    if v.get("upcoming"):
+        return "skip", [], "upcoming stream"
+    if LIVE_SCAM.search(t):
+        return "reject", [], "crypto/giveaway stream pattern"
+    if not (title_hits or desc_hits or hosts_here):
+        return "reject", [], "no roster person named"
+    if dur < 240 and not (tier == "archive" and is_legend):
+        return "reject", [], f"under 4 min ({dur}s)"
+    if not title_hits and mentions and not host_qids:
+        return "reject", [], "billionaire is mentioned in the title, not speaking"
+    if CLIP.search(t) and dur < 1200:
+        return "reject", [], "clip/highlights of a longer video"
+    if REJECT_TITLE.search(t):
+        bad = REJECT_TITLE.search(t).group(0).strip()
+        if tier in ("official", "show") and full_title:
+            return "review", full_title, f"{tier_label}, but title looks like commentary/edit ('{bad}')"
+        return "reject", [], f"commentary/edit/scam signal in title ('{bad}')"
+
+    people = full_title or sur_title or hosts_here or [q for q, _ in desc_hits]
+    people = list(dict.fromkeys(people))
+    strong = bool(STRONG_INTERVIEW.search(t))
+    base = f"{tier_label} · {fmt_dur(dur)}"
+
+    if tier in ("official", "show"):
+        if len(full_title) == 1 and dur >= (600 if tier == "official" else 900):
+            return "approve", full_title, f"{base} · named in title"
+        if not full_title and hosts_here and dur >= 1200 and not desc_hits:
+            return "approve", hosts_here, f"{base} · channel host is a billionaire"
+        if not full_title and hosts_here and dur >= 600:
+            return "review", list(dict.fromkeys(hosts_here + [q for q, _ in desc_hits])), f"{base} · host channel, others named in description"
+        if full_title:
+            return "review", people, f"{base} · {'several people' if len(full_title) > 1 else 'under 10 min'}"
+        if sur_title:
+            return "review", people, f"{base} · surname-only match"
+        return "review", people, f"{base} · named only in description"
+
+    if tier == "news":
+        if len(full_title) == 1 and strong and dur >= 600:
+            return "approve", full_title, f"{base} · interview signal in title"
+        if full_title and strong:
+            return "review", people, f"{base} · interview signal, needs check"
+        if full_title and dur >= 900:
+            return "review", people, f"{base} · long segment naming them"
+        return "reject", [], "news item without interview signal"
+
+    if tier == "archive":
+        if full_title and is_legend:
+            return "review", people, f"{base} · archival footage of a legend"
+        return "reject", [], "archive footage not of a legend"
+
+    # unknown channel: never auto-approve
+    if full_title and strong and dur >= 600:
+        return "review", people, f"{base} · needs corroboration"
+    return "reject", [], "unknown channel without strong interview signal"

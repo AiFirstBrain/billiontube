@@ -15,91 +15,74 @@ official:
   - {handle: "@DellTechnologies"}
   - {handle: "@Salesforce"}
   - {handle: "@stripe"}
-  - {handle: "@cheekypintpod", note: "John Collison hosts"}
+  - {handle: "@cheekypint", hosts: ["John Collison"], note: "John Collison hosts"}
   - {handle: "@a16z", note: "Andreessen, Horowitz"}
   - {handle: "@Palantirtech"}
   - {handle: "@Airbnb"}
   - {handle: "@Coinbase"}
   - {handle: "@Shopify"}
-  - {handle: "@thegatesnotes", note: "Bill Gates"}
-  - {handle: "@MarkCuban"}
-  - {handle: "@RelianceIndustriesLimited"}
-  - {handle: "@AdaniGroup"}
+  - {handle: "@BillGates", hosts: ["Bill Gates"], note: "Bill Gates"}
+  - {handle: "@adanionline"}
   - {handle: "@zerodhaonline", note: "Nithin Kamath"}
-  - {handle: "@nikhil.kamath", note: "WTF is - Nikhil Kamath hosts (Hindi/English)"}
+  - {handle: "@nikhil.kamath", hosts: ["Nikhil Kamath"], note: "WTF is - Nikhil Kamath hosts (Hindi/English)"}
   - {handle: "@SoftBankGroup"}
   - {handle: "@AlibabaGroup"}
   - {handle: "@SequoiaCapital"}
-  - {handle: "@KhoslaVentures"}
   - {handle: "@OpenAI"}
   - {handle: "@anthropic-ai"}
-  - {handle: "@xai"}
-  - {handle: "@perplexity_ai"}
   - {handle: "@BlueOrigin"}
-  - {handle: "@mastersofscale", note: "Reid Hoffman hosts"}
-  - {handle: "@RichardBranson"}
-  - {handle: "@RayDalio"}
-  - {handle: "@MichaelDell"}
+  - {handle: "@RichardBranson", hosts: ["Richard Branson"]}
+  - {handle: "@principlesbyraydalio", hosts: ["Ray Dalio"]}
   - {handle: "@Bridgewater"}
-  - {handle: "@Blackstone"}
-  - {handle: "@Citadel"}
+  - {handle: "@CitadelSecurities"}
   - {handle: "@Spotify"}
   - {handle: "@Zoom"}
   - {handle: "@Dropbox"}
-  - {handle: "@AndurilIndustries"}
+  - {handle: "@anduril"}
 show:
   - {handle: "@lexfridman"}
-  - {handle: "@allin"}
+  - {handle: "@allin", note: "Chamath credited only when named: summit talks are hosted by others"}
   - {handle: "@AcquiredFM"}
-  - {handle: "@joincolossus", note: "Invest Like the Best"}
   - {handle: "@timferriss"}
   - {handle: "@TheDiaryOfACEO"}
   - {handle: "@20VC"}
   - {handle: "@DwarkeshPatel"}
-  - {handle: "@LoganBartlettShow"}
+  - {handle: "@TheLoganBartlettShow"}
   - {handle: "@ycombinator"}
   - {handle: "@stanfordgsb"}
-  - {handle: "@StanfordECorner"}
-  - {handle: "@Greylock"}
+  - {handle: "@eCorner"}
   - {handle: "@LennysPodcast"}
-  - {handle: "@PowerfulJRE"}
+  - {handle: "@joerogan"}
   - {handle: "@PeterDiamandis"}
-  - {handle: "@VALUETAINMENT"}
-  - {handle: "@ImpactTheory"}
   - {handle: "@Bg2Pod"}
-  - {handle: "@TBPNLive"}
   - {handle: "@tkppodcast", note: "The Knowledge Project"}
-  - {handle: "@BloombergOriginals", note: "David Rubenstein Show"}
+  - {handle: "@business", note: "David Rubenstein Show"}
   - {handle: "@TED"}
   - {handle: "@TEDx"}
-  - {handle: "@WorldEconomicForum"}
+  - {handle: "@wef"}
   - {handle: "@MilkenInstitute"}
-  - {handle: "@AspenIdeas"}
-  - {handle: "@EconomicClubofNY"}
+  - {handle: "@AspenInstitute"}
+  - {handle: "@theeconomicclubofnewyork"}
   - {handle: "@cfr"}
   - {handle: "@HooverInstitution"}
-  - {handle: "@nytevents", note: "DealBook Summit"}
   - {handle: "@Semafor"}
-  - {handle: "@StrictlyVC"}
-  - {handle: "@TechCrunch"}
-  - {handle: "@HarvardBusinessSchool"}
-  - {handle: "@WhartonSchool"}
+  - {handle: "@Wharton"}
   - {handle: "@ColumbiaBusiness"}
   - {handle: "@OxfordUnion"}
-  - {handle: "@CambridgeUnion"}
   - {handle: "@MyFirstMillionPod"}
-  - {handle: "@HowIBuiltThis"}
-  - {handle: "@Decoder"}
-  - {handle: "@FiguringOut.Podcast", note: "Raj Shamani, Hindi"}
-  - {handle: "@BeerBiceps", note: "The Ranveer Show, Hindi/English"}
+  - {handle: "@RajShamani", lang: "hi", note: "Raj Shamani, mostly Hindi"}
+  - {handle: "@BeerBiceps", lang: "hi", note: "The Ranveer Show, Hindi/English"}
   - {handle: "@IndiaTodayConclave"}
   - {handle: "@NDTVProfitIndia"}
 news:
+  - {handle: "@TBPNLive", note: "daily tech news show; guest segments need an interview signal"}
+  - {handle: "@VALUETAINMENT", note: "mostly commentary: needs interview signal"}
+  - {handle: "@tombilyeu", note: "mixed commentary/interviews"}
+  - {handle: "@TechCrunch"}
   - {handle: "@CNBC"}
   - {handle: "@CNBCtelevision"}
-  - {handle: "@CNBCInternationalTV"}
+  - {handle: "@CNBCi"}
   - {handle: "@markets", note: "Bloomberg Television"}
-  - {handle: "@BloombergTelevision"}
   - {handle: "@FoxBusiness"}
   - {handle: "@YahooFinance"}
   - {handle: "@Reuters"}
@@ -113,7 +96,7 @@ news:
   - {handle: "@aljazeeraenglish"}
   - {handle: "@CSPAN"}
   - {handle: "@CNBC-TV18"}
-  - {handle: "@ETNOWlive"}
+  - {handle: "@ETNow"}
   - {handle: "@moneycontrol"}
   - {handle: "@businesstoday"}
   - {handle: "@CGTN"}

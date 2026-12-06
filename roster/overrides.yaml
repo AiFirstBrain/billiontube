@@ -1,0 +1,50 @@
+# Manual roster adjustments (applied on top of data/candidates.json).
+# exclude: heads of state/government and monarchs. Their on-camera speaking is overwhelmingly
+# political office business, which would swamp a site about how fortunes are built and run.
+# Delete a line to include that person.
+exclude:
+  - Q22686     # Donald Trump
+  - Q855252    # Bhumibol Adulyadej
+  - Q58077     # Petro Poroshenko
+  - Q164373    # Thaksin Shinawatra
+  - Q318493    # Mohamed Agha (Lebanon)
+  - Q1638114   # Aziz Akhannouch
+  - Q57734     # Hamad bin Jassim Al Thani
+  - Q561797    # Manny Villar
+  - Q57655     # Mohammed bin Rashid Al Maktoum (ruler of Dubai)
+  - Q6892571   # Mohammed bin Salman (crown prince)
+  - Q187447    # Pablo Escobar (fortune from drug trafficking)
+  - Q1872970   # "Luca Ferrari": this QID is a 17th-century painter, mislinked in a list
+people: {}
+# people:
+#   Q317521: {aliases_add: ["Musk"], industry: Technology, self_made: true}
+#   Q131322: {legend: true}
+# add: Wikipedia article titles of billionaires missing from the lists/categories.
+# Each is admitted only if its infobox states a net worth of at least US$1 billion.
+add:
+  - Ken Griffin
+  - Alexandr Wang
+  - David Sacks
+  - Lisa Su
+  - Arthur Mensch
+  - Aravind Srinivas
+  - Deepinder Goyal
+  - Bhavish Aggarwal
+  - Kunal Shah (entrepreneur)
+  - Ritesh Agarwal
+  - Ratan Tata
+  - Jay Y. Lee
+  - Mira Murati
+  - Ilya Sutskever
+  - Edwin Chen
+  - Lucy Guo
+  - Brett Adcock
+  - Nikesh Arora
+  - Sundar Pichai
+  - Satya Nadella
+  - Tim Cook
+  - Byju Raveendran
+  - Vijay Shekhar Sharma
+  - Sachin Bansal
+  - Binny Bansal
+  - Ranveer Allahbadia

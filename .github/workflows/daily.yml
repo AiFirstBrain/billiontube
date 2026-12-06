@@ -1,0 +1,50 @@
+name: daily-update
+# Phase 2 turns on the schedule. Until then it only runs when started by hand
+# (Actions tab -> daily-update -> Run workflow).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "daily | backfill | search"
+        default: daily
+# schedule:
+#   - cron: "30 2 * * *"     # every day 02:30 UTC (08:00 IST)
+
+permissions:
+  contents: write
+
+concurrency: { group: daily-update, cancel-in-progress: false }
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Refresh billionaire candidates (Sundays)
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%u)" = "7" ]; then
+            python pipeline/roster_candidates.py --fresh && python pipeline/roster_categories.py --fresh
+          else echo "not Sunday"; fi
+      - name: Discover and triage new videos
+        env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+        run: python pipeline/update.py "${{ github.event.inputs.mode || 'daily' }}"
+      - name: Net-worth figures for new roster people (Wikipedia articles)
+        run: python pipeline/enrich.py
+      - name: Refresh stats of every stored video (<=30 days, policy III.E.4) and drop removed ones
+        env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+        run: python pipeline/refresh.py
+      - name: Build site (ranking, Rising Suns, pages, digest on Mondays)
+        run: python pipeline/build.py
+      - name: Embeddings for semantic search
+        run: python pipeline/embed.py
+      - name: Commit
+        run: |
+          git config user.name "billiontube-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data site roster digests
+          git diff --cached --quiet && echo "no changes" || (git commit -m "Daily update $(date -u +%F)" && git push)

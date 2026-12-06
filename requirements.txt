@@ -1,0 +1,6 @@
+requests>=2.31
+pyyaml>=6
+beautifulsoup4>=4.12
+lxml>=5
+numpy>=1.26
+fastembed>=0.4

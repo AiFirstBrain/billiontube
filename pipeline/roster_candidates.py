@@ -29,6 +29,9 @@ SKIP = {"List of royalty by net worth", "List of music artists by net worth",
 # currencies worth >= 1 USD (so a value >= 1e9 in them is >= $1B)
 STRONG_CCY = {"Q4917": "USD", "Q4916": "EUR", "Q25224": "GBP", "Q25344": "CHF", "Q4730": "KWD"}
 
+# rough USD conversion for display/tiering only (the original amount + currency is kept)
+FX = {"Q4917": 1.0, "Q4916": 1.08, "Q25224": 1.27, "Q25344": 1.12, "Q4730": 3.25}
+
 MONEY = re.compile(r"(?:US)?\$?\s*([0-9]{1,4}(?:[.,][0-9]{1,3})?)\s*(billion|bn|B\b)?", re.I)
 
 
@@ -122,7 +125,7 @@ def titles_to_qids(titles):
 
 
 WD_DETAILS = """
-SELECT ?p ?label ?desc ?dob ?dod ?links ?yt ?occLabel ?alt ?enwiki ?genderLabel WHERE {
+SELECT ?p ?pLabel ?label ?desc ?dob ?dod ?links ?yt ?occLabel ?alt ?enwiki ?genderLabel WHERE {
   VALUES ?p { %s }
   ?p wdt:P31 wd:Q5.
   OPTIONAL { ?p rdfs:label ?label FILTER(lang(?label)="en") }
@@ -163,7 +166,7 @@ def main():
         ref = b.get("ref", {}).get("value", "")
         stated = b.get("statedLabel", {}).get("value", "")
         e = people.setdefault(q, {"qid": q, "nw_obs": []})
-        e["nw_obs"].append({"usd": nw if unit == "USD" else None, "amount": nw, "ccy": STRONG_CCY[unit],
+        e["nw_obs"].append({"usd": nw * FX[unit], "amount": nw, "ccy": STRONG_CCY[unit],
                             "date": date, "source": "Wikidata P2218" + (f" (stated in: {stated})" if stated else ""),
                             "ref": ref, "url": f"https://www.wikidata.org/wiki/{q}#P2218"})
     print("wikidata net-worth people:", len(people), file=sys.stderr)
@@ -206,7 +209,11 @@ def main():
             e = people[q]
             e["human"] = True
             g = lambda k: b.get(k, {}).get("value")
-            if g("label"): e["name"] = g("label")
+            nm = g("label") or (g("pLabel") if not re.fullmatch(r"Q\d+", g("pLabel") or "Q0") else None)
+            if not nm and g("enwiki"):
+                from urllib.parse import unquote
+                nm = re.sub(r"\s*\([^)]*\)$", "", unquote(g("enwiki").rsplit("/", 1)[-1]).replace("_", " "))
+            if nm: e["name"] = nm
             if g("desc"): e["desc"] = g("desc")
             m = re.match(r"^(\d{4})-", g("dob") or "")
             if m: e["birth_year"] = int(m.group(1))

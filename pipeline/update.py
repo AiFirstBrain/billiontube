@@ -1,0 +1,259 @@
+"""Daily update: discover -> match -> fetch metadata -> triage -> dedupe -> save.
+
+Usage:
+  python pipeline/update.py daily            # RSS + first uploads page + <=80 searches
+  python pipeline/update.py backfill [N]     # deep uploads scan (N pages per show/official channel)
+  python pipeline/update.py search [N]       # only N rotating searches
+"""
+import sys, re, time, datetime as dt, xml.etree.ElementTree as ET
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import net, yt, store, rules
+from match import Matcher
+
+NOW = dt.datetime.now(dt.timezone.utc)
+TODAY = NOW.date().isoformat()
+BACKFILL_PAGES = {"official": 40, "show": 40, "news": 6, "archive": 0}
+HUGE = 20000  # channels with more uploads than this are only scanned shallowly
+
+
+# ---------------------------------------------------------------- discovery
+def rss(channel_id):
+    r = net.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", tries=3, timeout=30)
+    if r.status_code != 200:
+        return []
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "m": "http://search.yahoo.com/mrss/"}
+    out = []
+    try:
+        root = ET.fromstring(r.content)
+    except ET.ParseError:
+        return []
+    for e in root.findall("a:entry", ns):
+        out.append({"id": e.findtext("yt:videoId", namespaces=ns), "title": e.findtext("a:title", namespaces=ns) or "",
+                    "description": e.findtext("m:group/m:description", namespaces=ns) or "",
+                    "published": e.findtext("a:published", namespaces=ns), "channel_id": channel_id,
+                    "channel": root.findtext("a:title", namespaces=ns)})
+    return out
+
+
+def channels_all(pool_by):
+    """Curated channels + billionaires' own channels from Wikidata P2397."""
+    chans = {c["id"]: dict(c) for c in store.load("channels_resolved.json", {}).values() if c.get("id")}
+    by_name = {}
+    for q, p in pool_by.items():
+        by_name.setdefault(p["name"].lower(), q)
+    for c in chans.values():  # hosts may be given by name in channels.yaml
+        c["hosts"] = [h if re.fullmatch(r"Q\d+", h) else by_name.get(h.lower()) for h in c.get("hosts", [])]
+        c["hosts"] = [h for h in c["hosts"] if h]
+    own = store.load("state/own_channels.json", {})
+    for cid, c in own.items():
+        if cid in chans:
+            chans[cid]["hosts"] = list(dict.fromkeys(chans[cid].get("hosts", []) + c["hosts"]))
+            chans[cid]["tier"] = "official" if chans[cid]["tier"] != "official" else "official"
+        else:
+            chans[cid] = c
+    return chans
+
+
+def resolve_own_channels(pool):
+    """Fetch metadata for billionaires' own channels listed on Wikidata (1 unit/50)."""
+    known = store.load("state/own_channels.json", {})
+    want = {}
+    for p in pool:
+        for cid in p.get("yt_channels", []):
+            want.setdefault(cid, []).append(p["qid"])
+    new = [c for c in want if c not in known]
+    for ch in yt.channels(new) if new else []:
+        known[ch["id"]] = {"id": ch["id"], "title": ch["snippet"]["title"], "tier": "official",
+                           "uploads": ch["contentDetails"]["relatedPlaylists"]["uploads"],
+                           "subs": int(ch["statistics"].get("subscriberCount", 0) or 0),
+                           "videos": int(ch["statistics"].get("videoCount", 0) or 0),
+                           "hosts": want[ch["id"]], "note": "own channel (Wikidata P2397)"}
+    for c in new:
+        known.setdefault(c, {"id": c, "dead": True, "hosts": want[c], "tier": "official"})
+    known = {k: v for k, v in known.items() if not v.get("dead")}
+    store.save("state/own_channels.json", known)
+    return known
+
+
+def scan_channels(chans, mode, pages=None):
+    cursors = store.load("state/cursors.json", {})
+    items = []
+    for cid, c in chans.items():
+        if not c.get("uploads"):
+            continue
+        got = []
+        if mode == "daily":
+            got = rss(cid)
+            if not got:
+                try:
+                    got = list(yt.playlist_items(c["uploads"], 1))
+                except yt.QuotaExceeded:
+                    break
+        else:
+            n = pages if pages is not None else BACKFILL_PAGES[c["tier"]]
+            if c.get("videos", 0) > HUGE:
+                n = min(n, 6)
+            if n == 0 or cursors.get(cid, {}).get("backfilled") and pages is None:
+                continue
+            try:
+                got = list(yt.playlist_items(c["uploads"], n))
+            except yt.QuotaExceeded as ex:
+                print("quota:", ex, file=sys.stderr)
+                break
+            cursors.setdefault(cid, {})["backfilled"] = TODAY
+        cursors.setdefault(cid, {})["scanned"] = TODAY
+        for g in got:
+            g["tier"] = c["tier"]
+        items += got
+        print(f"  {c.get('title', cid)[:40]:40} {len(got):5}", file=sys.stderr)
+    store.save("state/cursors.json", cursors)
+    return items
+
+
+def rising_priority(pool_by):
+    rs = store.load("rising_suns_scores.json", {})
+    return sorted(pool_by, key=lambda q: -rs.get(q, {}).get("score", 0))
+
+
+def run_searches(pool, pool_by, n, published_after=None):
+    """Rotate through people: rising suns first, then never-searched by fame."""
+    log = store.load("state/search_log.json", {})
+    rs = store.load("rising_suns_scores.json", {})
+    import yaml
+    manual = yaml.safe_load((store.ROOT / "rising_suns.yaml").read_text()) if (store.ROOT / "rising_suns.yaml").exists() else {}
+    boost = set((manual or {}).get("boost", []) or [])
+
+    have = {}
+    for v in store.load("videos.json", []):
+        for q in v["people"]:
+            have[q] = have.get(q, 0) + 1
+
+    def prio(p):
+        q = p["qid"]
+        last = log.get(q, "")
+        r = rs.get(q, {}).get("score", 0) + (5 if q in boost else 0)
+        never = 1 if not last else 0
+        thin = 1 if have.get(q, 0) < 3 else 0   # people we barely cover come first
+        return (-(never * 2 + (1 if r > 0 else 0) + thin), -r, last, -p.get("sitelinks", 0))
+    order = sorted([p for p in pool if p.get("living", True) or p.get("legend")], key=prio)
+    items = []
+    for p in order[:n]:
+        q = f"\"{p['name']}\" interview|podcast|keynote|conversation|speech|lecture"
+        try:
+            res = yt.search(q, published_after=published_after)
+        except yt.QuotaExceeded as ex:
+            print("search budget:", ex, file=sys.stderr)
+            break
+        log[p["qid"]] = TODAY
+        for r in res:
+            r["tier"] = None
+            r["searched_for"] = p["qid"]
+        items += res
+        print(f"  search {p['name']:30} {len(res)}", file=sys.stderr)
+    store.save("state/search_log.json", log)
+    return items
+
+
+# ---------------------------------------------------------------- processing
+def video_record(v, item, tier, chan):
+    s, cd, st = v["snippet"], v["contentDetails"], v.get("statistics", {})
+    lang = (s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "").split("-")[0].lower()
+    if lang in ("zxx", "und", "mul"):
+        lang = ""
+    if not lang and chan and chan.get("lang"):
+        lang = chan["lang"]
+    if not lang and re.search(r"[ऀ-ॿ]", s["title"]):
+        lang = "hi"
+    return {"id": v["id"], "title": s["title"], "channel": s["channelTitle"], "channel_id": s["channelId"],
+            "tier": tier, "channel_subs": chan.get("subs", 0) if chan else 0,
+            "published": s["publishedAt"], "duration": yt.seconds(cd.get("duration")),
+            "views": int(st.get("viewCount", 0) or 0), "likes": int(st.get("likeCount", 0) or 0),
+            "comments": int(st.get("commentCount", 0) or 0), "lang": lang or "en",
+            "embeddable": v.get("status", {}).get("embeddable", True),
+            "description": (s.get("description") or "")[:600],
+            "stats_at": TODAY, "upcoming": s.get("liveBroadcastContent") in ("upcoming", "live")}
+
+
+def process(items, pool, pool_by, chans):
+    matcher = Matcher(pool)
+    videos = {v["id"]: v for v in store.load("videos.json", [])}
+    review = {v["id"]: v for v in store.load("review_queue.json", [])}
+    rejected = store.load("rejected.json", {})
+    seen = set(videos) | set(review) | set(rejected)
+
+    cand = {}
+    for it in items:
+        if not it.get("id") or it["id"] in seen or it["id"] in cand:
+            continue
+        c = chans.get(it.get("channel_id"), {})
+        th = matcher.find(it["title"])
+        dh = matcher.find(it.get("description", "")[:1500])
+        if th or dh or c.get("hosts"):
+            it["_th"], it["_dh"] = th, dh
+            cand[it["id"]] = it
+    print(f"candidates with a roster name: {len(cand)}", file=sys.stderr)
+    meta = yt.videos(cand.keys()) if cand else {}
+    stats = {"approve": 0, "review": 0, "reject": 0, "skip": 0}
+    for vid, it in cand.items():
+        if vid not in meta:
+            continue
+        c = chans.get(meta[vid]["snippet"]["channelId"], {})
+        tier = c.get("tier", "unknown")
+        rec = video_record(meta[vid], it, tier, c)
+        th, mentions, head_other = matcher.roles(rec["title"])
+        legend = any(pool_by.get(q, {}).get("legend") for q, _ in th + it["_dh"])
+        early = {q for q, _ in matcher.find((it.get("description") or "")[:300])}
+        dh = [] if head_other else [x for x in it["_dh"] if x[0] not in mentions and x[0] in early]
+        status, people, reason = rules.triage(rec, th, dh, tier, c.get("hosts", []), legend, mentions, head_other)
+        stats[status] += 1
+        rec["people"], rec["reason"], rec["added"] = people, reason, TODAY
+        if it.get("searched_for"):
+            rec["found_by"] = "search"
+        if status == "approve" and any(q in matcher.lowfame for q in people):
+            status, rec["reason"] = "review", reason + " · less-known name: check it is the right person"
+        if not rec["embeddable"] and status == "approve":
+            status, rec["reason"] = "review", reason + " · not embeddable"
+        if status == "approve":
+            videos[vid] = rec
+        elif status == "review":
+            rec["title_hits"] = [q for q, _ in th]
+            review[vid] = rec
+        elif status == "reject":
+            rejected[vid] = {"t": rec["title"][:120], "c": rec["channel"], "r": reason, "d": TODAY}
+    print("triage:", stats, file=sys.stderr)
+    store.save("videos.json", list(videos.values()))
+    store.save("review_queue.json", list(review.values()))
+    store.save("rejected.json", rejected, compact=True)
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
+    arg = int(sys.argv[2]) if len(sys.argv) > 2 else None
+    pool, pool_by = store.people_pool()
+    resolve_own_channels(pool)
+    chans = channels_all(pool_by)
+    items = []
+    backlog = store.ROOT / "scratch" / "backlog.json"
+    if mode == "scan":  # deep scan without processing (cached for later)
+        import json
+        backlog.parent.mkdir(exist_ok=True)
+        backlog.write_text(json.dumps(scan_channels(chans, "backfill", arg)))
+        print("quota:", yt.usage(), file=sys.stderr); return
+    if mode == "backlog":
+        import json
+        items += json.loads(backlog.read_text())
+    if mode in ("daily", "backfill"):
+        items += scan_channels(chans, mode, arg)
+    if mode in ("daily", "search"):
+        n = arg if (mode == "search" and arg) else yt.DAILY_SEARCH_BUDGET
+        after = None if mode == "search" else (NOW - dt.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        items += run_searches(pool, pool_by, n, after)
+    print(f"discovered {len(items)} items", file=sys.stderr)
+    process(items, pool, pool_by, chans)
+    print("quota:", yt.usage(), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
