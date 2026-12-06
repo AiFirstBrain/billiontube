@@ -1,0 +1,126 @@
+# Curated discovery channels. Trust tiers:
+#   official : the billionaire's own channel or their company's channel
+#   show     : known interview shows / podcasts / conference organisers
+#   news     : major news outlets (need the guest named + interview signals)
+#   archive  : archival footage libraries (Legends only)
+# Channel IDs are resolved from handles with channels.list(forHandle) and cached
+# in data/channels_resolved.json. Add a channel = add a line; the next run picks it up.
+official:
+  - {handle: "@tesla", note: "Tesla events, shareholder meetings"}
+  - {handle: "@SpaceX"}
+  - {handle: "@NVIDIA", note: "Jensen Huang keynotes"}
+  - {handle: "@Meta"}
+  - {handle: "@Microsoft"}
+  - {handle: "@Oracle"}
+  - {handle: "@DellTechnologies"}
+  - {handle: "@Salesforce"}
+  - {handle: "@stripe"}
+  - {handle: "@cheekypintpod", note: "John Collison hosts"}
+  - {handle: "@a16z", note: "Andreessen, Horowitz"}
+  - {handle: "@Palantirtech"}
+  - {handle: "@Airbnb"}
+  - {handle: "@Coinbase"}
+  - {handle: "@Shopify"}
+  - {handle: "@thegatesnotes", note: "Bill Gates"}
+  - {handle: "@MarkCuban"}
+  - {handle: "@RelianceIndustriesLimited"}
+  - {handle: "@AdaniGroup"}
+  - {handle: "@zerodhaonline", note: "Nithin Kamath"}
+  - {handle: "@nikhil.kamath", note: "WTF is - Nikhil Kamath hosts (Hindi/English)"}
+  - {handle: "@SoftBankGroup"}
+  - {handle: "@AlibabaGroup"}
+  - {handle: "@SequoiaCapital"}
+  - {handle: "@KhoslaVentures"}
+  - {handle: "@OpenAI"}
+  - {handle: "@anthropic-ai"}
+  - {handle: "@xai"}
+  - {handle: "@perplexity_ai"}
+  - {handle: "@BlueOrigin"}
+  - {handle: "@mastersofscale", note: "Reid Hoffman hosts"}
+  - {handle: "@RichardBranson"}
+  - {handle: "@RayDalio"}
+  - {handle: "@MichaelDell"}
+  - {handle: "@Bridgewater"}
+  - {handle: "@Blackstone"}
+  - {handle: "@Citadel"}
+  - {handle: "@Spotify"}
+  - {handle: "@Zoom"}
+  - {handle: "@Dropbox"}
+  - {handle: "@AndurilIndustries"}
+show:
+  - {handle: "@lexfridman"}
+  - {handle: "@allin"}
+  - {handle: "@AcquiredFM"}
+  - {handle: "@joincolossus", note: "Invest Like the Best"}
+  - {handle: "@timferriss"}
+  - {handle: "@TheDiaryOfACEO"}
+  - {handle: "@20VC"}
+  - {handle: "@DwarkeshPatel"}
+  - {handle: "@LoganBartlettShow"}
+  - {handle: "@ycombinator"}
+  - {handle: "@stanfordgsb"}
+  - {handle: "@StanfordECorner"}
+  - {handle: "@Greylock"}
+  - {handle: "@LennysPodcast"}
+  - {handle: "@PowerfulJRE"}
+  - {handle: "@PeterDiamandis"}
+  - {handle: "@VALUETAINMENT"}
+  - {handle: "@ImpactTheory"}
+  - {handle: "@Bg2Pod"}
+  - {handle: "@TBPNLive"}
+  - {handle: "@tkppodcast", note: "The Knowledge Project"}
+  - {handle: "@BloombergOriginals", note: "David Rubenstein Show"}
+  - {handle: "@TED"}
+  - {handle: "@TEDx"}
+  - {handle: "@WorldEconomicForum"}
+  - {handle: "@MilkenInstitute"}
+  - {handle: "@AspenIdeas"}
+  - {handle: "@EconomicClubofNY"}
+  - {handle: "@cfr"}
+  - {handle: "@HooverInstitution"}
+  - {handle: "@nytevents", note: "DealBook Summit"}
+  - {handle: "@Semafor"}
+  - {handle: "@StrictlyVC"}
+  - {handle: "@TechCrunch"}
+  - {handle: "@HarvardBusinessSchool"}
+  - {handle: "@WhartonSchool"}
+  - {handle: "@ColumbiaBusiness"}
+  - {handle: "@OxfordUnion"}
+  - {handle: "@CambridgeUnion"}
+  - {handle: "@MyFirstMillionPod"}
+  - {handle: "@HowIBuiltThis"}
+  - {handle: "@Decoder"}
+  - {handle: "@FiguringOut.Podcast", note: "Raj Shamani, Hindi"}
+  - {handle: "@BeerBiceps", note: "The Ranveer Show, Hindi/English"}
+  - {handle: "@IndiaTodayConclave"}
+  - {handle: "@NDTVProfitIndia"}
+news:
+  - {handle: "@CNBC"}
+  - {handle: "@CNBCtelevision"}
+  - {handle: "@CNBCInternationalTV"}
+  - {handle: "@markets", note: "Bloomberg Television"}
+  - {handle: "@BloombergTelevision"}
+  - {handle: "@FoxBusiness"}
+  - {handle: "@YahooFinance"}
+  - {handle: "@Reuters"}
+  - {handle: "@WSJ"}
+  - {handle: "@FinancialTimes"}
+  - {handle: "@axios"}
+  - {handle: "@CBSNews"}
+  - {handle: "@60minutes"}
+  - {handle: "@BBCNews"}
+  - {handle: "@SkyNews"}
+  - {handle: "@aljazeeraenglish"}
+  - {handle: "@CSPAN"}
+  - {handle: "@CNBC-TV18"}
+  - {handle: "@ETNOWlive"}
+  - {handle: "@moneycontrol"}
+  - {handle: "@businesstoday"}
+  - {handle: "@CGTN"}
+  - {handle: "@euronews"}
+  - {handle: "@DWNews"}
+archive:
+  - {handle: "@britishpathe"}
+  - {handle: "@APArchive"}
+  - {handle: "@PeriscopeFilm"}
+  - {handle: "@usnationalarchives"}
