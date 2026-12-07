@@ -40,6 +40,7 @@ official:
   - {handle: "@Dropbox"}
   - {handle: "@anduril"}
 show:
+  - {handle: "@tombilyeu", note: "Impact Theory: real interviews under clickbait titles; commentary caught by rules"}
   - {handle: "@lexfridman"}
   - {handle: "@allin", note: "Chamath credited only when named: summit talks are hosted by others"}
   - {handle: "@AcquiredFM"}
@@ -77,7 +78,6 @@ show:
 news:
   - {handle: "@TBPNLive", note: "daily tech news show; guest segments need an interview signal"}
   - {handle: "@VALUETAINMENT", note: "mostly commentary: needs interview signal"}
-  - {handle: "@tombilyeu", note: "mixed commentary/interviews"}
   - {handle: "@TechCrunch"}
   - {handle: "@CNBC"}
   - {handle: "@CNBCtelevision"}
@@ -94,7 +94,7 @@ news:
   - {handle: "@BBCNews"}
   - {handle: "@SkyNews"}
   - {handle: "@aljazeeraenglish"}
-  - {handle: "@CSPAN"}
+  - {handle: "@CSPAN", raw: true, note: "unedited feeds: long hearings allowed"}
   - {handle: "@CNBC-TV18"}
   - {handle: "@ETNow"}
   - {handle: "@moneycontrol"}

@@ -18,7 +18,7 @@ REJECT_TITLE = re.compile(r"""(
   \bstock\ (price|forecast)\b | \bpredicts?\b.*\bcrash\b | \bshorts?\b\s*$ | \btrailer\b | \bteaser\b |
   \bclip\ ?\#?\d+\b | \bpart\ \d+\ of\ \d+\b | \bfunny\b | \broast(ed|s)?\b | \bmeme\b | \bimpersonat |
   \bexposed\b | \bcouldn.?t\ believe\b | \bdestroy(s|ed)\b | \bshocking\b | \btruth\ about\b | \byou\ won.?t\ believe\b |
-  \bis\ finished\b | \bjust\ (did|said|revealed|admitted)\b | \bleaked\b | ,\s*more\s*(\||$) | \bthe\ takeout\b | \bwhat\ to\ know\b | \bprepares?\ (for|to)\b | \bahead\ of\b | \bpreview\b | \bexplainer\b | \brecap\b | \bhere.?s\ (what|why|how)\b | \bwhat\ (he|she)\ said\b | \btakeaways?\b | \bbreaks?\ silence\b | \bwhat\ happened\ to\b |
+  \bis\ finished\b | \bjust\ (did|said|revealed|admitted)\b | \bleaked\b | ,\s*more\s*(\||$) | \bthe\ takeout\b | \bthis\ panel\b | \bpanel\ says\b | \banalysts?\b | \bmarket\ reacts\b | \bstocks?\ (falls?|jumps?|soars?|slides?|plunges?|tanks?)\b | \bwhat\ .{1,30}\ means\b | \bwhat\ to\ know\b | \bprepares?\ (for|to)\b | \bahead\ of\b | \bpreview\b | \bexplainer\b | \brecap\b | \bhere.?s\ (what|why|how)\b | \bwhat\ (he|she)\ said\b | \btakeaways?\b | \bbreaks?\ silence\b | \bwhat\ happened\ to\b |
   \bदेखिए\b | \bकहानी\b
 )""", re.I | re.X)
 
@@ -37,6 +37,9 @@ def fmt_dur(sec):
     h, m = divmod(sec // 60, 60)
     return f"{h}h {m:02d}m" if h else f"{m} min"
 
+
+NEWS_LIVE = re.compile(r"\U0001F534|\U0001F7E1|\U0001F535|\bLIVE\b|\blivestream|\bstreaming now\b")
+CONTROVERSY = re.compile(r"\b(apologi[sz]e[sd]?|denies|denied|accused|allegations?|alleged|scandal|affairs?|controvers\w*|probe|lawsuit|sued|fired|ousted|resigns?|spy|investigat\w*|refuses?|closed\ doors|indicted|charged|subpoena\w*)\b", re.I)
 
 CLIP = re.compile(r"\bclips?\b|\bhighlights?\b|\bshorts?\b", re.I)
 
@@ -90,6 +93,15 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
         return "review", people, f"{base} · named only in description"
 
     if tier == "news":
+        # News channels: live coverage and multi-hour shows are mostly anchors talking around the person.
+        # Unedited feeds (C-SPAN, marked raw in channels.yaml) are exempt.
+        if not v.get("raw_channel"):
+            if dur > 6000:
+                return "reject", [], "long news broadcast: mostly anchors and filler"
+            if NEWS_LIVE.search(t):
+                return "reject", [], "news live coverage: anchors talk around the event"
+            if CONTROVERSY.search(t) and not re.search(r"\binterview|\bsits? down|\bconversation|\bfull\b", t, re.I):
+                return "reject", [], "news item about a controversy, not their own words"
         if len(full_title) == 1 and strong and dur >= 600:
             return "approve", full_title, f"{base} · interview signal in title"
         if full_title and strong:

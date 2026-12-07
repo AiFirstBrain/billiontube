@@ -225,6 +225,7 @@ historical titans appear only there, and only in real archival footage.</p>
 <ul><li>The billionaire speaks, as a guest or as the host.</li>
 <li>No commentary, reactions, compilations, motivational edits, AI voices or deepfakes, and no crypto "giveaway" streams.</li>
 <li>No clips under 4 minutes, except rare archival footage.</li>
+<li>No news-channel live coverage or multi-hour news shows, where anchors mostly talk around the person. Hearings come from unedited feeds such as C-SPAN.</li>
 <li>The original upload is kept. Reuploads of the same event are listed under "Same event elsewhere".</li></ul>
 <p>Every video carries a "why it's here" line. Videos come from a curated list of official channels, known shows and major
 news outlets, plus a small number of searches each day. A video is added automatically only when it comes from a trusted

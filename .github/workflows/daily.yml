@@ -1,14 +1,14 @@
 name: daily-update
-# Phase 2 turns on the schedule. Until then it only runs when started by hand
+# Runs every day at 02:30 UTC (08:00 IST); can also be started by hand
 # (Actions tab -> daily-update -> Run workflow).
 on:
+  schedule:
+    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       mode:
         description: "daily | backfill | search"
         default: daily
-# schedule:
-#   - cron: "30 2 * * *"     # every day 02:30 UTC (08:00 IST)
 
 permissions:
   contents: write

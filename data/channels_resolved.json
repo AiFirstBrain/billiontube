@@ -9,7 +9,8 @@
   "videos": 560,
   "hosts": [],
   "note": "Tesla events, shareholder meetings",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@SpaceX": {
   "handle": "@SpaceX",
@@ -21,7 +22,8 @@
   "videos": 534,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@NVIDIA": {
   "handle": "@NVIDIA",
@@ -33,7 +35,8 @@
   "videos": 2832,
   "hosts": [],
   "note": "Jensen Huang keynotes",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Meta": {
   "handle": "@Meta",
@@ -45,7 +48,8 @@
   "videos": 476,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Microsoft": {
   "handle": "@Microsoft",
@@ -57,7 +61,8 @@
   "videos": 808,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Oracle": {
   "handle": "@Oracle",
@@ -69,7 +74,8 @@
   "videos": 5477,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@DellTechnologies": {
   "handle": "@DellTechnologies",
@@ -81,7 +87,8 @@
   "videos": 1237,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Salesforce": {
   "handle": "@Salesforce",
@@ -93,7 +100,8 @@
   "videos": 1869,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@stripe": {
   "handle": "@stripe",
@@ -105,7 +113,8 @@
   "videos": 438,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@cheekypint": {
   "handle": "@cheekypint",
@@ -119,7 +128,8 @@
    "John Collison"
   ],
   "note": "John Collison hosts",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@a16z": {
   "handle": "@a16z",
@@ -131,7 +141,8 @@
   "videos": 1403,
   "hosts": [],
   "note": "Andreessen, Horowitz",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Palantirtech": {
   "handle": "@Palantirtech",
@@ -143,7 +154,8 @@
   "videos": 571,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Airbnb": {
   "handle": "@Airbnb",
@@ -155,7 +167,8 @@
   "videos": 671,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Coinbase": {
   "handle": "@Coinbase",
@@ -167,7 +180,8 @@
   "videos": 765,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Shopify": {
   "handle": "@Shopify",
@@ -179,7 +193,8 @@
   "videos": 320,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@BillGates": {
   "handle": "@BillGates",
@@ -193,7 +208,8 @@
    "Bill Gates"
   ],
   "note": "Bill Gates",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@adanionline": {
   "handle": "@adanionline",
@@ -205,7 +221,8 @@
   "videos": 656,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@zerodhaonline": {
   "handle": "@zerodhaonline",
@@ -217,7 +234,8 @@
   "videos": 927,
   "hosts": [],
   "note": "Nithin Kamath",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@nikhil.kamath": {
   "handle": "@nikhil.kamath",
@@ -231,7 +249,8 @@
    "Nikhil Kamath"
   ],
   "note": "WTF is - Nikhil Kamath hosts (Hindi/English)",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@SoftBankGroup": {
   "handle": "@SoftBankGroup",
@@ -243,7 +262,8 @@
   "videos": 184,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@AlibabaGroup": {
   "handle": "@AlibabaGroup",
@@ -255,7 +275,8 @@
   "videos": 503,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@SequoiaCapital": {
   "handle": "@SequoiaCapital",
@@ -267,7 +288,8 @@
   "videos": 329,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@OpenAI": {
   "handle": "@OpenAI",
@@ -279,7 +301,8 @@
   "videos": 1024,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@anthropic-ai": {
   "handle": "@anthropic-ai",
@@ -291,7 +314,8 @@
   "videos": 177,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@BlueOrigin": {
   "handle": "@BlueOrigin",
@@ -303,7 +327,8 @@
   "videos": 231,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@RichardBranson": {
   "handle": "@RichardBranson",
@@ -317,7 +342,8 @@
    "Richard Branson"
   ],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@principlesbyraydalio": {
   "handle": "@principlesbyraydalio",
@@ -331,7 +357,8 @@
    "Ray Dalio"
   ],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Bridgewater": {
   "handle": "@Bridgewater",
@@ -343,7 +370,8 @@
   "videos": 138,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CitadelSecurities": {
   "handle": "@CitadelSecurities",
@@ -355,7 +383,8 @@
   "videos": 120,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Spotify": {
   "handle": "@Spotify",
@@ -367,7 +396,8 @@
   "videos": 1155,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Zoom": {
   "handle": "@Zoom",
@@ -379,7 +409,8 @@
   "videos": 979,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Dropbox": {
   "handle": "@Dropbox",
@@ -391,7 +422,8 @@
   "videos": 877,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@anduril": {
   "handle": "@anduril",
@@ -403,7 +435,8 @@
   "videos": 114,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@lexfridman": {
   "handle": "@lexfridman",
@@ -415,7 +448,8 @@
   "videos": 873,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@allin": {
   "handle": "@allin",
@@ -427,7 +461,8 @@
   "videos": 1079,
   "hosts": [],
   "note": "Chamath credited only when named: summit talks are hosted by others",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@AcquiredFM": {
   "handle": "@AcquiredFM",
@@ -439,7 +474,8 @@
   "videos": 140,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@timferriss": {
   "handle": "@timferriss",
@@ -451,7 +487,8 @@
   "videos": 1833,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@TheDiaryOfACEO": {
   "handle": "@TheDiaryOfACEO",
@@ -463,7 +500,8 @@
   "videos": 974,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@20VC": {
   "handle": "@20VC",
@@ -475,7 +513,8 @@
   "videos": 4265,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@DwarkeshPatel": {
   "handle": "@DwarkeshPatel",
@@ -487,7 +526,8 @@
   "videos": 1136,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@TheLoganBartlettShow": {
   "handle": "@TheLoganBartlettShow",
@@ -499,7 +539,8 @@
   "videos": 1060,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@ycombinator": {
   "handle": "@ycombinator",
@@ -511,7 +552,8 @@
   "videos": 953,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@stanfordgsb": {
   "handle": "@stanfordgsb",
@@ -523,7 +565,8 @@
   "videos": 3940,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@eCorner": {
   "handle": "@eCorner",
@@ -535,7 +578,8 @@
   "videos": 2449,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@LennysPodcast": {
   "handle": "@LennysPodcast",
@@ -547,7 +591,8 @@
   "videos": 1880,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@joerogan": {
   "handle": "@joerogan",
@@ -559,7 +604,8 @@
   "videos": 3695,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@PeterDiamandis": {
   "handle": "@PeterDiamandis",
@@ -571,7 +617,8 @@
   "videos": 2486,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Bg2Pod": {
   "handle": "@Bg2Pod",
@@ -583,7 +630,8 @@
   "videos": 50,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@tkppodcast": {
   "handle": "@tkppodcast",
@@ -595,7 +643,8 @@
   "videos": 295,
   "hosts": [],
   "note": "The Knowledge Project",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@business": {
   "handle": "@business",
@@ -607,7 +656,8 @@
   "videos": 49590,
   "hosts": [],
   "note": "David Rubenstein Show",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@TED": {
   "handle": "@TED",
@@ -619,7 +669,8 @@
   "videos": 5922,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@TEDx": {
   "handle": "@TEDx",
@@ -631,7 +682,8 @@
   "videos": 276084,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@wef": {
   "handle": "@wef",
@@ -643,7 +695,8 @@
   "videos": 10132,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@MilkenInstitute": {
   "handle": "@MilkenInstitute",
@@ -655,7 +708,8 @@
   "videos": 3070,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@AspenInstitute": {
   "handle": "@AspenInstitute",
@@ -667,7 +721,8 @@
   "videos": 10973,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@theeconomicclubofnewyork": {
   "handle": "@theeconomicclubofnewyork",
@@ -679,7 +734,8 @@
   "videos": 492,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@cfr": {
   "handle": "@cfr",
@@ -691,7 +747,8 @@
   "videos": 5573,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@HooverInstitution": {
   "handle": "@HooverInstitution",
@@ -703,7 +760,8 @@
   "videos": 3794,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Semafor": {
   "handle": "@Semafor",
@@ -715,7 +773,8 @@
   "videos": 1183,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Wharton": {
   "handle": "@Wharton",
@@ -727,7 +786,8 @@
   "videos": 1345,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@ColumbiaBusiness": {
   "handle": "@ColumbiaBusiness",
@@ -739,7 +799,8 @@
   "videos": 3499,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@OxfordUnion": {
   "handle": "@OxfordUnion",
@@ -751,7 +812,8 @@
   "videos": 3353,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@MyFirstMillionPod": {
   "handle": "@MyFirstMillionPod",
@@ -763,7 +825,8 @@
   "videos": 2236,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@RajShamani": {
   "handle": "@RajShamani",
@@ -775,7 +838,8 @@
   "videos": 2647,
   "hosts": [],
   "note": "Raj Shamani, mostly Hindi",
-  "lang": "hi"
+  "lang": "hi",
+  "raw": false
  },
  "@BeerBiceps": {
   "handle": "@BeerBiceps",
@@ -787,7 +851,8 @@
   "videos": 4905,
   "hosts": [],
   "note": "The Ranveer Show, Hindi/English",
-  "lang": "hi"
+  "lang": "hi",
+  "raw": false
  },
  "@IndiaTodayConclave": {
   "handle": "@IndiaTodayConclave",
@@ -799,7 +864,8 @@
   "videos": 2756,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@NDTVProfitIndia": {
   "handle": "@NDTVProfitIndia",
@@ -811,7 +877,8 @@
   "videos": 74437,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@TBPNLive": {
   "handle": "@TBPNLive",
@@ -823,7 +890,8 @@
   "videos": 2561,
   "hosts": [],
   "note": "daily tech news show; guest segments need an interview signal",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@VALUETAINMENT": {
   "handle": "@VALUETAINMENT",
@@ -835,19 +903,21 @@
   "videos": 13179,
   "hosts": [],
   "note": "mostly commentary: needs interview signal",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@tombilyeu": {
   "handle": "@tombilyeu",
-  "tier": "news",
+  "tier": "show",
   "id": "UCnYMOamNKLGVlJgRUbamveA",
   "title": "Tom Bilyeu",
   "uploads": "UUnYMOamNKLGVlJgRUbamveA",
   "subs": 4640000,
   "videos": 1988,
   "hosts": [],
-  "note": "mixed commentary/interviews",
-  "lang": ""
+  "note": "Impact Theory: real interviews under clickbait titles; commentary caught by rules",
+  "lang": "",
+  "raw": false
  },
  "@TechCrunch": {
   "handle": "@TechCrunch",
@@ -859,7 +929,8 @@
   "videos": 10585,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CNBC": {
   "handle": "@CNBC",
@@ -871,7 +942,8 @@
   "videos": 16243,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CNBCtelevision": {
   "handle": "@CNBCtelevision",
@@ -883,7 +955,8 @@
   "videos": 161526,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CNBCi": {
   "handle": "@CNBCi",
@@ -895,7 +968,8 @@
   "videos": 3237,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@markets": {
   "handle": "@markets",
@@ -907,7 +981,8 @@
   "videos": 101033,
   "hosts": [],
   "note": "Bloomberg Television",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@FoxBusiness": {
   "handle": "@FoxBusiness",
@@ -919,7 +994,8 @@
   "videos": 94655,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@YahooFinance": {
   "handle": "@YahooFinance",
@@ -931,7 +1007,8 @@
   "videos": 62446,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@Reuters": {
   "handle": "@Reuters",
@@ -943,7 +1020,8 @@
   "videos": 92106,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@WSJ": {
   "handle": "@WSJ",
@@ -955,7 +1033,8 @@
   "videos": 29108,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@FinancialTimes": {
   "handle": "@FinancialTimes",
@@ -967,7 +1046,8 @@
   "videos": 11738,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@axios": {
   "handle": "@axios",
@@ -979,7 +1059,8 @@
   "videos": 1927,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CBSNews": {
   "handle": "@CBSNews",
@@ -991,7 +1072,8 @@
   "videos": 157240,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@60minutes": {
   "handle": "@60minutes",
@@ -1003,7 +1085,8 @@
   "videos": 5771,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@BBCNews": {
   "handle": "@BBCNews",
@@ -1015,7 +1098,8 @@
   "videos": 34884,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@SkyNews": {
   "handle": "@SkyNews",
@@ -1027,7 +1111,8 @@
   "videos": 79701,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@aljazeeraenglish": {
   "handle": "@aljazeeraenglish",
@@ -1039,7 +1124,8 @@
   "videos": 151179,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CSPAN": {
   "handle": "@CSPAN",
@@ -1050,8 +1136,9 @@
   "subs": 2010000,
   "videos": 17818,
   "hosts": [],
-  "note": "",
-  "lang": ""
+  "note": "unedited feeds: long hearings allowed",
+  "lang": "",
+  "raw": true
  },
  "@CNBC-TV18": {
   "handle": "@CNBC-TV18",
@@ -1063,7 +1150,8 @@
   "videos": 270078,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@ETNow": {
   "handle": "@ETNow",
@@ -1075,7 +1163,8 @@
   "videos": 167325,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@moneycontrol": {
   "handle": "@moneycontrol",
@@ -1087,7 +1176,8 @@
   "videos": 115396,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@businesstoday": {
   "handle": "@businesstoday",
@@ -1099,7 +1189,8 @@
   "videos": 46135,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@CGTN": {
   "handle": "@CGTN",
@@ -1111,7 +1202,8 @@
   "videos": 158945,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@euronews": {
   "handle": "@euronews",
@@ -1123,7 +1215,8 @@
   "videos": 122635,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@DWNews": {
   "handle": "@DWNews",
@@ -1135,7 +1228,8 @@
   "videos": 51354,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@britishpathe": {
   "handle": "@britishpathe",
@@ -1147,7 +1241,8 @@
   "videos": 82542,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@APArchive": {
   "handle": "@APArchive",
@@ -1159,7 +1254,8 @@
   "videos": 673312,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@PeriscopeFilm": {
   "handle": "@PeriscopeFilm",
@@ -1171,7 +1267,8 @@
   "videos": 11713,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  },
  "@usnationalarchives": {
   "handle": "@usnationalarchives",
@@ -1183,6 +1280,7 @@
   "videos": 3947,
   "hosts": [],
   "note": "",
-  "lang": ""
+  "lang": "",
+  "raw": false
  }
 }

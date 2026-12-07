@@ -16,9 +16,10 @@ def main():
     videos, rej, review = store.load("videos.json", []), store.load("rejected.json", {}), store.load("review_queue.json", [])
     keep, n = [], {"kept": 0, "review": 0, "reject": 0}
     for v in videos:
-        if v.get("reviewed"):
+        if v.get("reviewed") and not (v["tier"] == "news" and "--news" in sys.argv):
             keep.append(v); n["kept"] += 1; continue
         c = chans.get(v["channel_id"]) or own.get(v["channel_id"]) or {}
+        v["raw_channel"] = bool(c.get("raw"))
         th, mentions, head_other = m.roles(v["title"])
         legend = any(by.get(q, {}).get("legend") for q, _ in th)
         hosts = [h for h in c.get("hosts", []) if h in by]

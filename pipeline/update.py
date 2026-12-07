@@ -141,8 +141,10 @@ def run_searches(pool, pool_by, n, published_after=None):
     items = []
     for p in order[:n]:
         q = f"\"{p['name']}\" interview|podcast|keynote|conversation|speech|lecture"
+        # never-searched people get a full-history search (backfill); others only the recent window
+        after = published_after if log.get(p["qid"]) else None
         try:
-            res = yt.search(q, published_after=published_after)
+            res = yt.search(q, published_after=after)
         except yt.QuotaExceeded as ex:
             print("search budget:", ex, file=sys.stderr)
             break
@@ -202,6 +204,7 @@ def process(items, pool, pool_by, chans):
         c = chans.get(meta[vid]["snippet"]["channelId"], {})
         tier = c.get("tier", "unknown")
         rec = video_record(meta[vid], it, tier, c)
+        rec["raw_channel"] = bool(c.get("raw"))
         th, mentions, head_other = matcher.roles(rec["title"])
         legend = any(pool_by.get(q, {}).get("legend") for q, _ in th + it["_dh"])
         early = {q for q, _ in matcher.find((it.get("description") or "")[:300])}
