@@ -36,8 +36,13 @@ def triage_short(v, speakers, mentions, tier, hosts, chan, matcher=None, full_ma
     if rules.PERFORMANCE.search(t) or SHORT_REJECT.search(t) or rules.LIVE_SCAM.search(t) or rules.REJECT_TITLE.search(t):
         return None, "edit/performance/commentary signal"
     full = [q for q, how in speakers if how == "full"]
-    if not speakers and not mentions and hosts:
-        return hosts, "channel host is a billionaire"
+    # "A x B" / "ft." titles are collaborations: we can't tell who is talking in a 40-second cut
+    if re.search(r"\s[x×]\s|\bft\.?\s|\bfeat\.?\s", t, re.I):
+        return None, "collaboration title: speaker unclear"
+    # Host credit only on SOLO channels (the billionaire is the voice of the channel: Gates, Dalio, Branson).
+    # On interview shows (Nikhil Kamath, Cheeky Pint, All-In) a short is usually the GUEST talking.
+    if not speakers and not mentions and hosts and chan.get("solo") and not re.search(r"\bwith\b|\bft\.?|\bfeat|\bx\b|&", t, re.I):
+        return hosts, "the billionaire's own channel"
     if len(full) == 1:
         lead = LEAD.match(t)
         name = lead.group("name").rstrip() if lead else ""
@@ -46,7 +51,9 @@ def triage_short(v, speakers, mentions, tier, hosts, chan, matcher=None, full_ma
         # someone else's name ("Ralph Lauren CEO Patrice Louvet explains ...")
         if len(hits) == 1 and hits[0][0] == full[0] and hits[0][3] >= len(__import__("match").strip_accents(name)) - 2:
             return full, "named as the speaker in the title"
-        if full_match:
+        # on interview shows, a clip "of a full episode" is usually the guest speaking, so the host
+        # only counts when the title leads with the host's name ("Nikhil Kamath On His Tattoos")
+        if full_match and not (full[0] in (hosts or []) and not chan.get("solo")):
             return full, "clip of a full conversation in the catalog"
     return None, "speaker not clear"
 

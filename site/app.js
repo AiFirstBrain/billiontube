@@ -131,36 +131,86 @@ function shelf(list, title, more) {
   return `<section class="shelf"><div class="shelf-h"><h2>▮ ${title}</h2>${more ? `<a href="${more}" data-link>See all ›</a>` : ""}</div>
     <div class="shelf-row">${list.map(scard).join("")}</div></section>`;
 }
-let shortObs = null;
+let shortObs = null, ytPlayer = null, ytReady = null, curShort = null;
+// Sound: browsers only allow sound after a tap on the page. One tap on "Tap for sound" (or unmuting in the
+// player) turns it on for the whole session; every next short then starts unmuted. We keep ONE player and
+// swap videos in it (loadVideoById), so the unmuted state carries over from short to short.
+let soundOn = (() => { try { return sessionStorage.getItem("bt:sound") === "1"; } catch { return false; } })();
+const setSound = on => { soundOn = on; try { sessionStorage.setItem("bt:sound", on ? "1" : "0"); } catch {} $$(".ssound").forEach(b => b.textContent = on ? "🔊 Sound on" : "🔇 Tap for sound"); };
+function loadYT() {
+  if (ytReady) return ytReady;
+  ytReady = new Promise(res => {
+    if (window.YT && YT.Player) return res();
+    window.onYouTubeIframeAPIReady = () => res();
+    const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc);
+  });
+  return ytReady;
+}
+function placeStage(slide) {
+  const stage = $("#sstage"), box = slide && $(".splayer", slide), wrap = $("#swrap");
+  if (!stage || !box || !wrap) return;
+  const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+  Object.assign(stage.style, { left: (r.left - w.left) + "px", top: (r.top - w.top) + "px", width: r.width + "px", height: r.height + "px" });
+}
+async function playShort(slide) {
+  const id = slide.dataset.id; if (curShort === id) return; curShort = id;
+  placeStage(slide);
+  lists.history = lists.history.filter(h => h[0] !== id); lists.history.push([id, Date.now()]); saveList("history");
+  const f = readFilters();
+  history.replaceState(null, "", "/shorts?" + new URLSearchParams(Object.assign({}, f.person ? { person: f.person } : {}, { s: id })).toString());
+  await loadYT();
+  if (curShort !== id) return;
+  if (ytPlayer && ytPlayer.loadVideoById) {
+    ytPlayer.loadVideoById(id);
+    soundOn ? ytPlayer.unMute() : ytPlayer.mute();
+    return;
+  }
+  $("#sstage").innerHTML = `<div id="ytshort"></div>`;
+  ytPlayer = new YT.Player("ytshort", {
+    host: "https://www.youtube-nocookie.com", videoId: id, width: "100%", height: "100%",
+    playerVars: { autoplay: 1, mute: soundOn ? 0 : 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, origin: location.origin },
+    events: {
+      onReady: e => { soundOn ? e.target.unMute() : e.target.mute(); e.target.playVideo(); },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); }   // loop like Reels
+        // user unmuted with YouTube's own speaker button: remember it for the next shorts
+        if (e.data === YT.PlayerState.PLAYING && !soundOn && !e.target.isMuted()) setSound(true);
+        // If the browser refuses to start this one with sound, play it muted rather than show a frozen frame.
+        // The sound preference stays on, so the next short tries with sound again.
+        if (e.data === YT.PlayerState.UNSTARTED && soundOn) {
+          const vid = curShort;
+          setTimeout(() => { const st = ytPlayer.getPlayerState(); if (vid === curShort && (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED)) { ytPlayer.mute(); ytPlayer.playVideo(); } }, 3000);
+        }
+      },
+    },
+  });
+}
 function shortsFeed(list, start) {
   if (!list.length) { main.innerHTML = `<p class="empty">No shorts yet.</p>`; return; }
   const top = Object.values(P).filter(p => p.sh).sort((a, b) => b.sh - a.sh).slice(0, 14);
   const f = readFilters();
+  ytPlayer = null; curShort = null;
   main.innerHTML = `<div class="chips schips"><button class="chip ${!f.person ? "on" : ""}" data-sperson="">All</button>${top.map(p => `<button class="chip ${f.person === p.q ? "on" : ""}" data-sperson="${p.q}">${esc(p.n)}</button>`).join("")}</div>
-    <div class="sfeed" id="sfeed">${list.map((x, k) => {
+    <div class="swrap" id="swrap"><div class="sstage" id="sstage"></div><div class="sfeed" id="sfeed">${list.map((x, k) => {
       const p = x.p.map(q => P[q]).filter(Boolean);
       const full = x.f && byId.get(x.f);
       return `<section class="slide" data-id="${x.i}" data-k="${k}"><div class="sbox">
-        <div class="splayer" data-vid="${x.i}"><img src="${sthumb(x.i)}" alt="" onerror="this.onerror=null;this.src='${thumb(x.i)}'"><span class="splay">▶</span></div>
+        <div class="splayer" data-vid="${x.i}"><img src="${sthumb(x.i)}" alt="" onerror="this.onerror=null;this.src='${thumb(x.i)}'"></div>
         <div class="sinfo"><div class="who">${p.map(pp => `<a href="/p/${pp.s}/" data-link>${esc(pp.n)}</a>${pp.nw ? ` <span class="nw">${fmtUSD(pp.nw)}</span>` : ""}`).join(" · ")}</div>
           <div class="stitle">${esc(x.t)}</div><div class="smeta">${esc(x.c)} · ${fmtN(x.v)} views · ${ago(x._ts)}</div>
           ${full ? `<a class="pill sfull" href="/watch/${full.i}" data-link>▶ Watch the full conversation (${fmtDur(full.d)})</a>` : ""}
-          <div class="sacts"><button class="pill ${lists.liked.has(x.i) ? "on" : ""}" data-act="liked" data-id="${x.i}">♥</button>
+          <div class="sacts"><button class="pill ssound" data-sound>${soundOn ? "🔊 Sound on" : "🔇 Tap for sound"}</button><button class="pill ${lists.liked.has(x.i) ? "on" : ""}" data-act="liked" data-id="${x.i}">♥</button>
           <a class="pill" href="https://www.youtube.com/shorts/${x.i}" target="_blank" rel="noopener">YouTube ↗</a></div>
           <div class="srsn">${esc(x.r)}</div></div></div></section>`;
-    }).join("")}</div>`;
+    }).join("")}</div></div>`;
   document.title = "Shorts · BillionTube";
   const feed = $("#sfeed");
-  const play = slide => {
-    $$(".splayer iframe", feed).forEach(fr => { const box = fr.parentElement; box.innerHTML = `<img src="${sthumb(box.dataset.vid)}" alt=""><span class="splay">▶</span>`; });
-    const box = $(".splayer", slide), id = box.dataset.vid;
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Short"></iframe>`;
-    lists.history = lists.history.filter(h => h[0] !== id); lists.history.push([id, Date.now()]); saveList("history");
-    history.replaceState(null, "", "/shorts?" + new URLSearchParams(Object.assign({}, f.person ? { person: f.person } : {}, { s: id })).toString());
-  };
+  let t;
+  feed.addEventListener("scroll", () => { $("#sstage").classList.add("moving"); clearTimeout(t); t = setTimeout(() => $("#sstage")?.classList.remove("moving"), 160); }, { passive: true });
   shortObs?.disconnect();
-  shortObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > 0.6) play(e.target); }), { root: feed, threshold: [0.6] });
+  shortObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > 0.6) playShort(e.target); }), { root: feed, threshold: [0.6] });
   $$(".slide", feed).forEach(sl => shortObs.observe(sl));
+  window.addEventListener("resize", () => { const s = $(`.slide[data-id="${curShort}"]`); if (s) placeStage(s); });
   const first = start ? $(`.slide[data-id="${start}"]`, feed) : null;
   if (first) first.scrollIntoView({ block: "start" });
 }
@@ -405,6 +455,7 @@ document.addEventListener("click", e => {
   if (t.dataset.act) { const id = t.dataset.id || t.closest("[data-id]")?.dataset.id; toggle(t.dataset.act, id); }
   else if ("why" in t.dataset) t.closest(".card").classList.toggle("showwhy");
   else if ("more" in t.dataset) more();
+  else if ("sound" in t.dataset) { setSound(!soundOn); if (ytPlayer && ytPlayer.unMute) { soundOn ? (ytPlayer.unMute(), ytPlayer.setVolume(100), ytPlayer.playVideo()) : ytPlayer.mute(); } }
   else if (t.dataset.sperson !== undefined) { history.replaceState(null, "", "/shorts" + (t.dataset.sperson ? "?person=" + t.dataset.sperson : "")); route(); }
   else if (t.dataset.chip !== undefined) { const f = readFilters(); f.chip = t.dataset.chip; writeFilters(f); route(); }
   else if ("reset" in t.dataset) { history.replaceState(null, "", location.pathname); route(); }

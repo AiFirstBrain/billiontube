@@ -25,7 +25,7 @@ official:
   - {handle: "@Airbnb"}
   - {handle: "@Coinbase"}
   - {handle: "@Shopify"}
-  - {handle: "@BillGates", hosts: ["Bill Gates"], note: "Bill Gates"}
+  - {handle: "@BillGates", solo: true, hosts: ["Bill Gates"], note: "Bill Gates"}
   - {handle: "@adanionline"}
   - {handle: "@zerodhaonline", note: "Nithin Kamath"}
   - {handle: "@nikhil.kamath", hosts: ["Nikhil Kamath"], note: "WTF is - Nikhil Kamath hosts (Hindi/English)"}
@@ -35,8 +35,8 @@ official:
   - {handle: "@OpenAI"}
   - {handle: "@anthropic-ai"}
   - {handle: "@BlueOrigin"}
-  - {handle: "@RichardBranson", hosts: ["Richard Branson"]}
-  - {handle: "@principlesbyraydalio", hosts: ["Ray Dalio"]}
+  - {handle: "@RichardBranson", solo: true, hosts: ["Richard Branson"]}
+  - {handle: "@principlesbyraydalio", solo: true, hosts: ["Ray Dalio"]}
   - {handle: "@Bridgewater"}
   - {handle: "@CitadelSecurities"}
   - {handle: "@Spotify"}

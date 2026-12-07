@@ -8,7 +8,7 @@
   "channel_subs": 2280000,
   "published": "2026-05-24T15:35:46Z",
   "duration": 18,
-  "views": 1679324,
+  "views": 1679329,
   "likes": 14515,
   "comments": 0,
   "lang": "en",
@@ -261,7 +261,7 @@
   "channel_subs": 2280000,
   "published": "2026-10-13T17:43:38Z",
   "duration": 21,
-  "views": 24014,
+  "views": 24016,
   "likes": 433,
   "comments": 37,
   "lang": "en",
@@ -621,29 +621,6 @@
   "full": "U3gVabbtPNA"
  },
  {
-  "id": "A5Kh6_uSWWo",
-  "title": "Marc Benioff x Alex Heath on building a responsible company via @sourcespod",
-  "channel": "Salesforce",
-  "channel_id": "UCUpquzY878NEaZm5bc7m2sQ",
-  "tier": "official",
-  "channel_subs": 885000,
-  "published": "2026-09-24T22:46:43Z",
-  "duration": 69,
-  "views": 2435,
-  "likes": 28,
-  "comments": 4,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Marc Benioff joins Alex Heath to talk about building a responsible company and why the next generation of enterprise software will look radically different\n\nWatch the full conversation: https://bit.ly/4yeppd8",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q1521908"
-  ],
-  "reason": "Short · clip of a full conversation in the catalog",
-  "full": "t1VuziHp0yY"
- },
- {
   "id": "9xQLbRiHPRc",
   "title": "⁠@NVIDIA CEO Jensen Huang on work-life balance.",
   "channel": "Stripe",
@@ -698,7 +675,7 @@
   "channel_subs": 123000,
   "published": "2024-12-09T14:05:07Z",
   "duration": 28,
-  "views": 633600,
+  "views": 633596,
   "likes": 12756,
   "comments": 236,
   "lang": "en",
@@ -1334,52 +1311,6 @@
   "full": "JeVny5KHj4g"
  },
  {
-  "id": "iH--VOvy3WA",
-  "title": "Almost time for another round!",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-09-16T18:32:08Z",
-  "duration": 77,
-  "views": 1044079,
-  "likes": 10363,
-  "comments": 376,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe. Season 4 premieres Monday, October 12th.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "wTfo0WkxRTg",
-  "title": "Mercedes F1 doesn't have superstars",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-21T18:00:30Z",
-  "duration": 59,
-  "views": 761505,
-  "likes": 13676,
-  "comments": 147,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
   "id": "RZAg2H-ZhaI",
   "title": "Mark Zuckerberg on Alex Wang",
   "channel": "Cheeky Pint",
@@ -1388,7 +1319,7 @@
   "channel_subs": 39300,
   "published": "2026-10-14T19:53:58Z",
   "duration": 126,
-  "views": 289693,
+  "views": 289697,
   "likes": 3214,
   "comments": 75,
   "lang": "en",
@@ -1401,121 +1332,6 @@
   ],
   "reason": "Short · named as the speaker in the title",
   "full": "XfdIhd1g6EI"
- },
- {
-  "id": "_G0IB_qGuEM",
-  "title": "How Mercedes found Kimi Antonelli",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-17T19:00:22Z",
-  "duration": 47,
-  "views": 70002,
-  "likes": 766,
-  "comments": 9,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "avAQvGkmXRc",
-  "title": "Four things Zuck did that most CEOs wouldn’t",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-24T18:00:15Z",
-  "duration": 68,
-  "views": 50204,
-  "likes": 433,
-  "comments": 5,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "fy7CByhwvek",
-  "title": "Meta’s AI bet only fails if AI fails",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-03T16:00:05Z",
-  "duration": 82,
-  "views": 43765,
-  "likes": 426,
-  "comments": 22,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "7Dy3nay_4u8",
-  "title": "The airline version of bench maxxing",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-29T19:00:14Z",
-  "duration": 57,
-  "views": 38073,
-  "likes": 259,
-  "comments": 18,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "uN8qEqEGpuM",
-  "title": "Zuck defends Alex Wang's tweets",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-19T18:27:35Z",
-  "duration": 36,
-  "views": 22224,
-  "likes": 190,
-  "comments": 5,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
  },
  {
   "id": "Co9gAHP8gKI",
@@ -1541,476 +1357,39 @@
   "full": null
  },
  {
-  "id": "9NtKE6kQBe8",
-  "title": "How United turned COVID into a huge opportunity",
+  "id": "crqGEzMle-g",
+  "title": "Sam Altman: This feels like the early internet again",
   "channel": "Cheeky Pint",
   "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
   "tier": "official",
   "channel_subs": 39300,
-  "published": "2026-10-31T16:00:03Z",
-  "duration": 59,
-  "views": 19814,
-  "likes": 124,
-  "comments": 6,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "GIvV0jX6138",
-  "title": "Your flight has a 41% chance of weather delay",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-27T19:00:19Z",
-  "duration": 34,
-  "views": 17276,
-  "likes": 87,
-  "comments": 0,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "FY6oLgCW2D4",
-  "title": "Zuck on Muse's quick success",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-23T18:00:33Z",
-  "duration": 34,
-  "views": 14282,
-  "likes": 160,
-  "comments": 5,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "nqdrXJi9CVc",
-  "title": "OpenAI’s secret Slack channel",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-30T19:00:12Z",
-  "duration": 54,
-  "views": 13152,
-  "likes": 102,
-  "comments": 2,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "vuKVnPSvogY",
-  "title": "Revolut CEO's 95% rule",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-25T21:34:19Z",
-  "duration": 25,
-  "views": 11741,
-  "likes": 78,
-  "comments": 2,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "e7QTO1gIrg8",
-  "title": "Why Meta’s AI lab feels like a startup",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-26T19:00:03Z",
-  "duration": 63,
-  "views": 11454,
-  "likes": 134,
-  "comments": 1,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "yrzHNQeKJQ8",
-  "title": "United's biggest bet during COVID",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-12-01T19:00:38Z",
-  "duration": 30,
-  "views": 10354,
-  "likes": 97,
-  "comments": 1,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "jvUvc2VhY3s",
-  "title": "How the CEO of Revolut detects bullshit",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-23T19:00:35Z",
-  "duration": 67,
-  "views": 10167,
-  "likes": 115,
-  "comments": 3,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "TuSCyeFmHoE",
-  "title": "We know Mars better than our ocean",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-15T19:30:15Z",
-  "duration": 36,
-  "views": 9433,
-  "likes": 145,
-  "comments": 4,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "mmYG9BfXlzk",
-  "title": "Why the US needs Russia for nuclear",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-09T19:00:20Z",
-  "duration": 38,
-  "views": 6778,
-  "likes": 42,
-  "comments": 3,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "-NhpcsnM0U4",
-  "title": "This drone frees whales from fishing nets",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-20T07:14:31Z",
-  "duration": 43,
-  "views": 6646,
-  "likes": 71,
-  "comments": 0,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "4fKew5K9Ez0",
-  "title": "Give our customers seats or we cut you off",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-12-05T19:00:05Z",
-  "duration": 29,
-  "views": 6520,
-  "likes": 23,
-  "comments": 2,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "ZAEKAO8dNvU",
-  "title": "A $10M math problem",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-01T19:00:30Z",
-  "duration": 26,
-  "views": 6273,
-  "likes": 38,
-  "comments": 1,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "5YbD-pAUWnk",
-  "title": "Alex Wang lets AI buy his stuff now",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-25T19:00:17Z",
-  "duration": 117,
-  "views": 5875,
-  "likes": 120,
-  "comments": 6,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "eDEnojjSnS0",
-  "title": "How to know if your flight has Starlink",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-12-03T19:00:25Z",
-  "duration": 27,
-  "views": 5722,
-  "likes": 30,
-  "comments": 3,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "7O1z8duLPQI",
-  "title": "What should power data centers?",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-03T21:13:50Z",
-  "duration": 40,
-  "views": 4812,
-  "likes": 48,
-  "comments": 8,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "1fW8m7Aqwv0",
-  "title": "Guinness invented the Student 't' test",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-10-16T18:00:05Z",
-  "duration": 61,
-  "views": 4034,
-  "likes": 68,
-  "comments": 2,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "bTaf_dcCZew",
-  "title": "How Revolut builds products",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-10T19:00:23Z",
-  "duration": 128,
-  "views": 3965,
-  "likes": 48,
-  "comments": 3,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "b_mkRCkTKSw",
-  "title": "The idea Revolut’s CEO underestimated",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-11-15T19:00:31Z",
-  "duration": 45,
-  "views": 3680,
+  "published": "2026-11-05T19:00:28Z",
+  "duration": 55,
+  "views": 2972,
   "likes": 39,
-  "comments": 0,
+  "comments": 2,
   "lang": "en",
   "embeddable": true,
   "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q16233063"
+   "Q7407093"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · named as the speaker in the title",
   "full": null
  },
  {
-  "id": "JPBK3e4SPiQ",
-  "title": "The Navy's $5M underwater drone has a $50K rival",
+  "id": "HJAu1XTjrk4",
+  "title": "Marc Andreessen on what the dot-com bubble teaches us about the AI bubble",
   "channel": "Cheeky Pint",
   "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
   "tier": "official",
   "channel_subs": 39300,
-  "published": "2026-10-19T07:30:16Z",
-  "duration": 45,
-  "views": 3261,
-  "likes": 33,
-  "comments": 1,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q16233063"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "abqCpJvGk3E",
-  "title": "Meta CFO Susan Li on how AI makes \"low ROI\" tasks viable.",
-  "channel": "Cheeky Pint",
-  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
-  "tier": "official",
-  "channel_subs": 39300,
-  "published": "2026-08-25T16:15:30Z",
-  "duration": 84,
-  "views": 3069,
-  "likes": 23,
+  "published": "2026-08-26T16:15:09Z",
+  "duration": 52,
+  "views": 2089,
+  "likes": 13,
   "comments": 0,
   "lang": "en",
   "embeddable": true,
@@ -2018,9 +1397,78 @@
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q16233063"
+   "Q62882"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · named as the speaker in the title",
+  "full": null
+ },
+ {
+  "id": "2V8yHHRZxu0",
+  "title": "Bret Taylor: What it's really like to be on OpenAI's board",
+  "channel": "Cheeky Pint",
+  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
+  "tier": "official",
+  "channel_subs": 39300,
+  "published": "2026-09-22T16:15:28Z",
+  "duration": 65,
+  "views": 1041,
+  "likes": 14,
+  "comments": 0,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Grab a pint and subscribe to ⁨@CheekyPint, brought to you by @stripe.",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q4961964"
+  ],
+  "reason": "Short · named as the speaker in the title",
+  "full": null
+ },
+ {
+  "id": "h4e7KSQYGEg",
+  "title": "Brian Armstrong on the 8-week race that saved Coinbase",
+  "channel": "Cheeky Pint",
+  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
+  "tier": "official",
+  "channel_subs": 39300,
+  "published": "2026-08-20T16:15:22Z",
+  "duration": 122,
+  "views": 436,
+  "likes": 1,
+  "comments": 0,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Grab a pint and subscribe to ⁨@CheekyPint, brought to you by @stripe.",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q64705310"
+  ],
+  "reason": "Short · named as the speaker in the title",
+  "full": null
+ },
+ {
+  "id": "6NYLFXBUEmo",
+  "title": "Shopify CEO Tobi Lütke explains why niche products beat mass-market brands",
+  "channel": "Cheeky Pint",
+  "channel_id": "UCXi7Hg2nSB40ujzM2CMtF-Q",
+  "tier": "official",
+  "channel_subs": 39300,
+  "published": "2026-09-07T16:15:21Z",
+  "duration": 52,
+  "views": 429,
+  "likes": 9,
+  "comments": 0,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Grab a pint and subscribe to @CheekyPint, brought to you by @stripe.",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q20684647"
+  ],
+  "reason": "Short · named as the speaker in the title",
   "full": null
  },
  {
@@ -2032,7 +1480,7 @@
   "channel_subs": 317000,
   "published": "2025-10-03T17:21:10Z",
   "duration": 17,
-  "views": 33498,
+  "views": 33496,
   "likes": 0,
   "comments": 15,
   "lang": "en",
@@ -2101,7 +1549,7 @@
   "channel_subs": 317000,
   "published": "2026-05-14T22:00:38Z",
   "duration": 37,
-  "views": 14685,
+  "views": 14683,
   "likes": 0,
   "comments": 1,
   "lang": "en",
@@ -2124,7 +1572,7 @@
   "channel_subs": 317000,
   "published": "2025-12-23T20:00:16Z",
   "duration": 33,
-  "views": 14604,
+  "views": 14602,
   "likes": 0,
   "comments": 6,
   "lang": "en",
@@ -2538,7 +1986,7 @@
   "channel_subs": 168000,
   "published": "2025-12-18T02:06:08Z",
   "duration": 142,
-  "views": 37577,
+  "views": 37578,
   "likes": 0,
   "comments": 0,
   "lang": "en",
@@ -2894,7 +2342,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -2917,7 +2365,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -2940,7 +2388,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -2963,7 +2411,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -2986,7 +2434,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -2998,7 +2446,7 @@
   "channel_subs": 4320000,
   "published": "2024-02-28T14:23:41Z",
   "duration": 28,
-  "views": 11198247,
+  "views": 11198250,
   "likes": 489207,
   "comments": 0,
   "lang": "en",
@@ -3009,7 +2457,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3022,7 +2470,7 @@
   "published": "2019-10-25T14:15:30Z",
   "duration": 28,
   "views": 11166447,
-  "likes": 461031,
+  "likes": 461030,
   "comments": 28507,
   "lang": "en",
   "embeddable": true,
@@ -3032,7 +2480,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3055,7 +2503,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3067,7 +2515,7 @@
   "channel_subs": 4320000,
   "published": "2026-07-07T18:43:11Z",
   "duration": 118,
-  "views": 10923379,
+  "views": 10923602,
   "likes": 10474,
   "comments": 0,
   "lang": "en",
@@ -3078,7 +2526,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3101,7 +2549,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3124,7 +2572,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3136,7 +2584,7 @@
   "channel_subs": 4320000,
   "published": "2024-03-05T18:13:20Z",
   "duration": 48,
-  "views": 9727906,
+  "views": 9727907,
   "likes": 16125,
   "comments": 0,
   "lang": "en",
@@ -3147,7 +2595,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3170,7 +2618,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3193,7 +2641,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3216,7 +2664,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3228,7 +2676,7 @@
   "channel_subs": 4320000,
   "published": "2025-06-17T19:52:41Z",
   "duration": 75,
-  "views": 8960414,
+  "views": 8960660,
   "likes": 951,
   "comments": 0,
   "lang": "en",
@@ -3239,7 +2687,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3262,7 +2710,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3285,7 +2733,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3308,7 +2756,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3331,7 +2779,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3354,7 +2802,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3377,7 +2825,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3400,7 +2848,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3423,7 +2871,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3446,7 +2894,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3469,7 +2917,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3492,7 +2940,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3515,7 +2963,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3527,7 +2975,7 @@
   "channel_subs": 4320000,
   "published": "2026-08-05T17:00:16Z",
   "duration": 50,
-  "views": 5268855,
+  "views": 5268854,
   "likes": 330,
   "comments": 0,
   "lang": "en",
@@ -3538,7 +2986,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3561,7 +3009,7 @@
   "people": [
    "Q5284"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -3726,397 +3174,6 @@
   "full": "H_l_ejYHQMw"
  },
  {
-  "id": "n6kIpfwuFYw",
-  "title": "Independent Indian Shoe Brand",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-09-26T12:29:59Z",
-  "duration": 26,
-  "views": 14464159,
-  "likes": 200322,
-  "comments": 509,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "1Mr-psoXW1A",
-  "title": "What I Eat In A Day",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-10-29T13:42:33Z",
-  "duration": 44,
-  "views": 7834113,
-  "likes": 154170,
-  "comments": 847,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "41G4dtxVruY",
-  "title": "AR Rahman Invites Nikhil Kamath To His Studio",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-11-26T16:56:39Z",
-  "duration": 22,
-  "views": 7777042,
-  "likes": 144544,
-  "comments": 394,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "hDJqZsG1EXY",
-  "title": "Mid-Range Perfumes Don’t Exist In India",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-09-27T16:25:38Z",
-  "duration": 27,
-  "views": 5829146,
-  "likes": 76066,
-  "comments": 867,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "NRMz9TmEbD0",
-  "title": "AI Valuations In The Current Market",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-09-11T14:39:01Z",
-  "duration": 42,
-  "views": 5663714,
-  "likes": 106631,
-  "comments": 605,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "kNqU5SJFGGI",
-  "title": "Nikhil Kamath On How He Celebrates His Birthday",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2026-02-06T14:25:40Z",
-  "duration": 33,
-  "views": 5032296,
-  "likes": 98326,
-  "comments": 1036,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · clip of a full conversation in the catalog",
-  "full": "N0S048D2tj4"
- },
- {
-  "id": "njnOg0GNG14",
-  "title": "Childhood Memories With Sister Riddhima",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-08-09T07:30:53Z",
-  "duration": 33,
-  "views": 4718354,
-  "likes": 88257,
-  "comments": 109,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\nDisclaimer: The views expressed in this podcast are those of the speakers and do not represent any affiliated organizations. This content is for informational purposes only—please do your own research before making any decisi",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "FvGJ2jvm7H8",
-  "title": "How's Blue Tokai Coffee Roasters Doing?",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-10-31T13:44:21Z",
-  "duration": 18,
-  "views": 4616367,
-  "likes": 52128,
-  "comments": 270,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "wsIKNEOuej4",
-  "title": "Micromax Bling - India's First Phone For Girls",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-07-16T14:30:51Z",
-  "duration": 39,
-  "views": 4586264,
-  "likes": 79428,
-  "comments": 651,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\nDisclaimer: The views expressed in this podcast are those of the speakers and do not represent any affiliated organizations. This content is for informational purposes only—please do your own research before making any decisi",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "sxcMZ074JWo",
-  "title": "Luxury Brands Are Playing With You",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-09-23T13:28:42Z",
-  "duration": 48,
-  "views": 4321700,
-  "likes": 94577,
-  "comments": 627,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "5q5WSPXP5Rg",
-  "title": "My Simple Gold Rule For Life",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-11-04T15:15:44Z",
-  "duration": 32,
-  "views": 4281337,
-  "likes": 55666,
-  "comments": 290,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "xcIMHmBMzRw",
-  "title": "Rishi’s Priorities Are Sorted 🧁",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2026-03-31T16:46:21Z",
-  "duration": 43,
-  "views": 3970509,
-  "likes": 82617,
-  "comments": 587,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "kSWmYUYKzzg",
-  "title": "My US Visa Story - Ritesh Agarwal",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-10-14T13:02:34Z",
-  "duration": 48,
-  "views": 3855416,
-  "likes": 77581,
-  "comments": 252,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "yA7LN_qfoLw",
-  "title": "How Ranbir Kapoor Prepared For Ramayana",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2026-11-06T15:45:45Z",
-  "duration": 35,
-  "views": 3756858,
-  "likes": 56024,
-  "comments": 197,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "updMfxFDnFo",
-  "title": "India's First Dual-SIM Phone | Micromax",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-05-01T15:07:10Z",
-  "duration": 43,
-  "views": 3599608,
-  "likes": 91403,
-  "comments": 445,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Watch the full episode - https://youtu.be/lRjprPQHuXw\n\nListen to the full episode on Spotify - https://open.spotify.com/episode/0446W2goMEFoirOK5oedAn?si=31341257cda649f0\n\n#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\nDisclaimer: The views expressed in this podcast are t",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "F1fp7_y6E24",
-  "title": "Why Buying An Electric Car Makes Sense Only If You Drive Enough",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2026-05-18T06:36:48Z",
-  "duration": 35,
-  "views": 3581369,
-  "likes": 39028,
-  "comments": 407,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "E-GY6L-kMgU",
-  "title": "Boarding School In OOTY",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-10-17T10:10:02Z",
-  "duration": 33,
-  "views": 3482140,
-  "likes": 57267,
-  "comments": 453,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
   "id": "8m9TJL7tsUY",
   "title": "Kumar Birla: What I Eat In A Day",
   "channel": "Nikhil Kamath",
@@ -4140,201 +3197,201 @@
   "full": null
  },
  {
-  "id": "i0SvpU1CNsA",
-  "title": "Tanmay Explains What's Working For Sourav Joshi",
+  "id": "OkfoavvjJA8",
+  "title": "Elon Musk Is Built Different (Literally)",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-10-07T17:03:44Z",
+  "published": "2026-10-26T13:38:47Z",
+  "duration": 18,
+  "views": 898180,
+  "likes": 13631,
+  "comments": 121,
+  "lang": "en",
+  "embeddable": true,
+  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q317521"
+  ],
+  "reason": "Short · clip of a full conversation in the catalog",
+  "full": "Rni7Fz7208c"
+ },
+ {
+  "id": "c2h8FZQYMhE",
+  "title": "Nikhil Kamath : The Purpose Behind My Podcast",
+  "channel": "Nikhil Kamath",
+  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
+  "tier": "official",
+  "channel_subs": 2390000,
+  "published": "2025-10-28T12:56:53Z",
+  "duration": 23,
+  "views": 458551,
+  "likes": 9121,
+  "comments": 46,
+  "lang": "en",
+  "embeddable": true,
+  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q98115159"
+  ],
+  "reason": "Short · named as the speaker in the title",
+  "full": "fL2wyVLX08o"
+ },
+ {
+  "id": "7V2wQ7XTIUU",
+  "title": "Bill Gates Talks About Steve Jobs",
+  "channel": "Nikhil Kamath",
+  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
+  "tier": "official",
+  "channel_subs": 2390000,
+  "published": "2025-04-16T08:06:14Z",
   "duration": 42,
-  "views": 3297875,
-  "likes": 74704,
-  "comments": 216,
+  "views": 306664,
+  "likes": 7393,
+  "comments": 73,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Watch the full episode - https://youtu.be/YY7J1pHfSyY\n\n#Nikhilkamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\nWatch 'WTF is' Podcast on Spotify \nhttps://tinyurl.com/4nsm4ezn\n\nWatch 'People by WTF' Podcast on Spotify \nhttps://tinyurl.com/yme92c59\n\nSubscribe to our other YouTube ch",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q5284"
+  ],
+  "reason": "Short · clip of a full conversation in the catalog",
+  "full": "YY7J1pHfSyY"
+ },
+ {
+  "id": "VzdkXi3JnS0",
+  "title": "Elon Musk On Starlink | Nikhil Kamath",
+  "channel": "Nikhil Kamath",
+  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
+  "tier": "official",
+  "channel_subs": 2390000,
+  "published": "2026-10-08T16:27:19Z",
+  "duration": 38,
+  "views": 244626,
+  "likes": 2705,
+  "comments": 253,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q317521"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
+  "reason": "Short · clip of a full conversation in the catalog",
+  "full": "Rni7Fz7208c"
  },
  {
-  "id": "vXURJcGoOz0",
-  "title": "How Theatres Make Money",
+  "id": "6k15v-FpKvQ",
+  "title": "Dario Amodei: The Tsunami Nobody's Preparing For | Nikhil Kamath | People by WTF",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-10-31T13:47:27Z",
-  "duration": 28,
-  "views": 3224472,
-  "likes": 48978,
-  "comments": 165,
+  "published": "2026-02-22T09:00:10Z",
+  "duration": 59,
+  "views": 235054,
+  "likes": 3947,
+  "comments": 224,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Dario Amodei runs a company valued at tens of billions of dollars, building the very AI systems he warns could reshape everything. So I asked him directly: isn't this a bit like rich people saying capitalism is bad? His answer surprised me. We went deep on the economics, the geopolitics, the safety debate, and why the people building AI might actually be the most paranoid about it. A long, honest, no-script conversation about the technology that's about to change all of our lives.\n\n#nikhilkamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.co",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q103335665"
+  ],
+  "reason": "Short · named as the speaker in the title",
+  "full": null
+ },
+ {
+  "id": "DvKi6OpLvBM",
+  "title": "Howard Marks | People by WTF",
+  "channel": "Nikhil Kamath",
+  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
+  "tier": "official",
+  "channel_subs": 2390000,
+  "published": "2026-05-04T16:24:15Z",
+  "duration": 35,
+  "views": 177037,
+  "likes": 2708,
+  "comments": 6,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q15109625"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
+  "reason": "Short · named as the speaker in the title",
+  "full": "2HIJlD46Kig"
  },
  {
-  "id": "ihaZK-6YW3o",
-  "title": "When Carl Started 'Nothing'",
+  "id": "rkX2YYkMJHw",
+  "title": "Sam Altman On The World Having Fewer Kids",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-05-07T07:37:24Z",
-  "duration": 54,
-  "views": 3079065,
-  "likes": 82648,
-  "comments": 288,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Watch the full episode - https://youtu.be/lRjprPQHuXw\n\nListen to the full episode on Spotify - https://open.spotify.com/episode/0446W2goMEFoirOK5oedAn?si=31341257cda649f0\n\n#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\nDisclaimer: The views expressed in this podcast are t",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "lBOwC2IvWbY",
-  "title": "Flipping IndiaMart Products On Amazon",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2026-06-10T14:48:56Z",
-  "duration": 36,
-  "views": 3018815,
-  "likes": 56930,
-  "comments": 204,
+  "published": "2025-08-14T14:38:32Z",
+  "duration": 23,
+  "views": 138670,
+  "likes": 2964,
+  "comments": 57,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q7407093"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
+  "reason": "Short · clip of a full conversation in the catalog",
+  "full": "SfOaZIGJ_gs"
  },
  {
-  "id": "nsKy77COTIo",
-  "title": "No One Has It All Figured Out",
+  "id": "mfWxcmHl0qw",
+  "title": "Nandan Nilekani: Jio Changed India's Telecom Forever",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-11-12T14:52:21Z",
-  "duration": 21,
-  "views": 2727855,
-  "likes": 50994,
-  "comments": 352,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "yN5O17KxZrE",
-  "title": "Black Money Dominates Indian Real Estate?",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-07-31T16:01:30Z",
-  "duration": 46,
-  "views": 2552197,
-  "likes": 61221,
-  "comments": 604,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "kkmGvSQ7M6E",
-  "title": "Successful Celebrity Brands",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2025-11-07T13:56:34Z",
-  "duration": 16,
-  "views": 2533225,
-  "likes": 36674,
-  "comments": 271,
-  "lang": "en",
-  "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q98115159"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "DyuaNBl23yU",
-  "title": "Trying To Impress Is Exhausting",
-  "channel": "Nikhil Kamath",
-  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
-  "tier": "official",
-  "channel_subs": 2390000,
-  "published": "2026-02-19T14:28:44Z",
+  "published": "2026-10-28T04:49:35Z",
   "duration": 27,
-  "views": 2411764,
-  "likes": 41997,
-  "comments": 402,
+  "views": 128503,
+  "likes": 1757,
+  "comments": 9,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q1391255"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · named as the speaker in the title",
   "full": null
  },
  {
-  "id": "S_3naWIZJtQ",
-  "title": "Ground Reality Of Mobile Cover Business",
+  "id": "7zhvExm1oKo",
+  "title": "Nikhil Kamath: Can AI Really Predict The Market?",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-10-13T15:21:03Z",
-  "duration": 27,
-  "views": 2387230,
-  "likes": 28126,
-  "comments": 265,
+  "published": "2026-08-23T16:04:41Z",
+  "duration": 19,
+  "views": 122433,
+  "likes": 1420,
+  "comments": 9,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
@@ -4343,76 +3400,99 @@
   "people": [
    "Q98115159"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
+  "reason": "Short · named as the speaker in the title",
+  "full": "gml71dXrRO0"
  },
  {
-  "id": "CL2ZNqITdRo",
-  "title": "Is Holding Land The Best Investment In India?",
+  "id": "YJw05066KIo",
+  "title": "Kishore Biyani: \"I'm Stronger Than Ever\"",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-08-01T15:06:24Z",
-  "duration": 37,
-  "views": 2359803,
-  "likes": 48293,
-  "comments": 263,
+  "published": "2026-10-24T15:53:58Z",
+  "duration": 43,
+  "views": 109121,
+  "likes": 2148,
+  "comments": 10,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q6416634"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · named as the speaker in the title",
   "full": null
  },
  {
-  "id": "PtCUtImgEX8",
-  "title": "Sleep Is The Real Cheat Code",
+  "id": "0MXphlUp_xU",
+  "title": "Vinod Khosla: My Advice For Indian Entrepreneurs",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-10-06T15:12:40Z",
-  "duration": 32,
-  "views": 2314303,
-  "likes": 41734,
-  "comments": 102,
+  "published": "2025-08-11T15:49:56Z",
+  "duration": 22,
+  "views": 96843,
+  "likes": 2301,
+  "comments": 3,
   "lang": "en",
   "embeddable": true,
-  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
+  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\nDisclaimer: The views expressed in this podcast are those of the speakers and do not represent any affiliated organizations. This content is for informational purposes only—please do your own research before making any decisi",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q738005"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
+  "reason": "Short · named as the speaker in the title",
+  "full": "O7O204wD82s"
  },
  {
-  "id": "BzkcCtQZ0cg",
-  "title": "What Exactly Happened With Micromax?",
+  "id": "A_sauEae5-s",
+  "title": "Elon Musk On Having Many Kids",
   "channel": "Nikhil Kamath",
   "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
   "tier": "official",
   "channel_subs": 2390000,
-  "published": "2025-09-15T14:40:39Z",
-  "duration": 33,
-  "views": 2261103,
-  "likes": 27281,
-  "comments": 301,
+  "published": "2026-01-21T15:43:01Z",
+  "duration": 24,
+  "views": 92726,
+  "likes": 1450,
+  "comments": 14,
   "lang": "en",
   "embeddable": true,
   "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
   "stats_at": "2026-12-07",
   "upcoming": false,
   "people": [
-   "Q98115159"
+   "Q317521"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · clip of a full conversation in the catalog",
+  "full": "Rni7Fz7208c"
+ },
+ {
+  "id": "sFoe29BssA0",
+  "title": "Dario Amodei | People by WTF",
+  "channel": "Nikhil Kamath",
+  "channel_id": "UCnC8SAZzQiBGYVSKZ_S3y4Q",
+  "tier": "official",
+  "channel_subs": 2390000,
+  "published": "2026-02-25T14:10:50Z",
+  "duration": 50,
+  "views": 18238,
+  "likes": 442,
+  "comments": 2,
+  "lang": "en",
+  "embeddable": true,
+  "description": "#NikhilKamath Co-founder of Zerodha and Gruhas \nHost of 'WTF is' & 'People By WTF' Podcast \nTwitter: https://x.com/nikhilkamathcio/  \nInstagram:  https://www.instagram.com/nikhilkamathcio/\nLinkedIn: https://www.linkedin.com/in/nikhilkamathcio?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app\nFacebook: https://www.facebook.com/nikhilkamathcio/\n\n#WTFiswithnikhilkamath  #PeopleByWTF",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q103335665"
+  ],
+  "reason": "Short · named as the speaker in the title",
   "full": null
  },
  {
@@ -4861,7 +3941,7 @@
   "channel_subs": 258000,
   "published": "2026-09-23T20:00:02Z",
   "duration": 97,
-  "views": 1931,
+  "views": 1932,
   "likes": 22,
   "comments": 1,
   "lang": "en",
@@ -4987,7 +4067,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -4999,7 +4079,7 @@
   "channel_subs": 140000,
   "published": "2014-09-05T08:33:30Z",
   "duration": 133,
-  "views": 206233,
+  "views": 206231,
   "likes": 1018,
   "comments": 86,
   "lang": "en",
@@ -5010,7 +4090,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5033,7 +4113,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5056,7 +4136,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5068,7 +4148,7 @@
   "channel_subs": 140000,
   "published": "2023-12-20T15:00:35Z",
   "duration": 25,
-  "views": 71637,
+  "views": 71636,
   "likes": 1267,
   "comments": 135,
   "lang": "en",
@@ -5079,7 +4159,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5102,7 +4182,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5125,7 +4205,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5148,7 +4228,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5171,30 +4251,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "QB74GCrCpHs",
-  "title": "Majestic in Mallorca! In love with Son Bunyola's pool",
-  "channel": "Richard Branson",
-  "channel_id": "UCza0aKF6sBN8OYQBHqz_YNQ",
-  "tier": "official",
-  "channel_subs": 140000,
-  "published": "2023-06-27T07:59:46Z",
-  "duration": 8,
-  "views": 39352,
-  "likes": 226,
-  "comments": 9,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Son Bunyola is our beautiful new @VirginLimitedEdition hotel in Mallorca. \n\nTransforming the 16th century finca, which sits on a UNESCO world heritage site was 20 years in the making, but it was well worth the wait. I just loved spending a few days there, celebrating with the team and exploring the 1,300 acre estate. We cycled, hiked, swam, and had Spanish BBQ’s at sunset, with cicadas humming in the background. Thank you once more to everyone who took so much care to bring this piece of history back to life. Here's more: https://virg.in/UeJJ\n\n#youtubeshorts #ytshort",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q194419"
-  ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5217,7 +4274,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5240,7 +4297,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5263,7 +4320,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5286,7 +4343,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5309,7 +4366,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5332,7 +4389,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5355,7 +4412,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5378,7 +4435,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5401,7 +4458,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5424,7 +4481,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5447,7 +4504,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5470,7 +4527,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5493,7 +4550,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5516,7 +4573,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5539,7 +4596,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5562,7 +4619,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5585,7 +4642,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5608,7 +4665,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5631,7 +4688,7 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5654,7 +4711,30 @@
   "people": [
    "Q194419"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
+  "full": null
+ },
+ {
+  "id": "wRQY6EKEuGk",
+  "title": "Record breaking kitesurf across the channel",
+  "channel": "Richard Branson",
+  "channel_id": "UCza0aKF6sBN8OYQBHqz_YNQ",
+  "tier": "official",
+  "channel_subs": 140000,
+  "published": "2012-07-03T13:21:53Z",
+  "duration": 130,
+  "views": 8730,
+  "likes": 60,
+  "comments": 5,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Video by Ben Byford and Chris Skone Roberts\nMusic by Fancy Mike - freemusicarchive.org/music/Fancy_Mike\n\nThanks to Flexifoil, GoPro and everyone who came down on the day to help and support",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q194419"
+  ],
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5666,8 +4746,8 @@
   "channel_subs": 3210000,
   "published": "2026-03-30T20:06:38Z",
   "duration": 53,
-  "views": 40881965,
-  "likes": 177480,
+  "views": 40882269,
+  "likes": 177478,
   "comments": 192,
   "lang": "en",
   "embeddable": true,
@@ -5677,7 +4757,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5700,7 +4780,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5712,8 +4792,8 @@
   "channel_subs": 3210000,
   "published": "2026-04-09T19:24:03Z",
   "duration": 46,
-  "views": 26245861,
-  "likes": 74363,
+  "views": 26246696,
+  "likes": 74355,
   "comments": 671,
   "lang": "en",
   "embeddable": true,
@@ -5723,7 +4803,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5746,7 +4826,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5758,8 +4838,8 @@
   "channel_subs": 3210000,
   "published": "2026-04-13T16:01:59Z",
   "duration": 29,
-  "views": 23516612,
-  "likes": 90075,
+  "views": 23516982,
+  "likes": 90074,
   "comments": 325,
   "lang": "en",
   "embeddable": true,
@@ -5769,7 +4849,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5792,7 +4872,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5804,8 +4884,8 @@
   "channel_subs": 3210000,
   "published": "2026-04-27T19:23:33Z",
   "duration": 46,
-  "views": 15000207,
-  "likes": 87204,
+  "views": 15000475,
+  "likes": 87203,
   "comments": 71,
   "lang": "en",
   "embeddable": true,
@@ -5815,7 +4895,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5865,29 +4945,6 @@
   "full": "HnIo7DbZw9A"
  },
  {
-  "id": "n6g7UeabkZo",
-  "title": "The Best Principle to Deal with Pain",
-  "channel": "Principles by Ray Dalio",
-  "channel_id": "UCqvaXJ1K3HheTPNjH-KpwXQ",
-  "tier": "official",
-  "channel_subs": 3210000,
-  "published": "2025-11-10T14:39:31Z",
-  "duration": 69,
-  "views": 11666140,
-  "likes": 18559,
-  "comments": 16,
-  "lang": "en",
-  "embeddable": true,
-  "description": "Don't just react to pain — reflect on it. To overcome any obstacle, you must think deeply about how reality works and develop principles to guide your actions. That's the only way to learn from your mistakes so you don’t repeat them. The pain is the signal! @TheDiaryOfACEO",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q7297378"
-  ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
   "id": "xt8oGCrDBOc",
   "title": "The Monetary Order Is Breaking Down",
   "channel": "Principles by Ray Dalio",
@@ -5907,7 +4964,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5930,7 +4987,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5953,7 +5010,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -5999,7 +5056,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6011,7 +5068,7 @@
   "channel_subs": 3210000,
   "published": "2025-05-21T19:55:34Z",
   "duration": 97,
-  "views": 1690070,
+  "views": 1690075,
   "likes": 38856,
   "comments": 839,
   "lang": "en",
@@ -6022,7 +5079,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6080,7 +5137,7 @@
   "channel_subs": 3210000,
   "published": "2023-02-23T19:03:11Z",
   "duration": 146,
-  "views": 1271655,
+  "views": 1271654,
   "likes": 23019,
   "comments": 829,
   "lang": "en",
@@ -6091,7 +5148,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6114,7 +5171,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6126,7 +5183,7 @@
   "channel_subs": 3210000,
   "published": "2022-06-08T22:15:25Z",
   "duration": 28,
-  "views": 765848,
+  "views": 765833,
   "likes": 22954,
   "comments": 373,
   "lang": "en",
@@ -6137,7 +5194,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6160,7 +5217,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6172,7 +5229,7 @@
   "channel_subs": 3210000,
   "published": "2018-05-08T09:54:42Z",
   "duration": 174,
-  "views": 675573,
+  "views": 675575,
   "likes": 9215,
   "comments": 117,
   "lang": "en",
@@ -6183,30 +5240,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
-  "full": null
- },
- {
-  "id": "uQvSI0cc_5U",
-  "title": "How Japan Dealt With Their Debt Problem",
-  "channel": "Principles by Ray Dalio",
-  "channel_id": "UCqvaXJ1K3HheTPNjH-KpwXQ",
-  "tier": "official",
-  "channel_subs": 3210000,
-  "published": "2025-07-18T13:07:46Z",
-  "duration": 105,
-  "views": 534505,
-  "likes": 12702,
-  "comments": 351,
-  "lang": "en",
-  "embeddable": true,
-  "description": "What happens when a country mismanages its debt?\n\nIn 1990, Japanese policymakers decided to deal with its debt obligations by printing a lot of money to buy bonds. They further devalued the currency by giving bondholders significantly lower interest rates than in the US.\n\nAs a result, Japanese bonds lost 45% relative to US bonds and 60% relative to gold over the next few years. \n\nThat had a real impact on the average Japanese worker, who lost a significant amount of buying power — and those impacts are still felt today.\n\nMy new book, How Countries Go Broke: The Big Cycle, breaks it all down fo",
-  "stats_at": "2026-12-07",
-  "upcoming": false,
-  "people": [
-   "Q7297378"
-  ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6218,7 +5252,7 @@
   "channel_subs": 3210000,
   "published": "2023-01-12T20:21:53Z",
   "duration": 27,
-  "views": 477576,
+  "views": 477573,
   "likes": 23009,
   "comments": 326,
   "lang": "en",
@@ -6229,7 +5263,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6252,7 +5286,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6275,7 +5309,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6298,7 +5332,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6321,7 +5355,7 @@
   "people": [
    "Q7297378"
   ],
-  "reason": "Short · channel host is a billionaire",
+  "reason": "Short · the billionaire's own channel",
   "full": null
  },
  {
@@ -6346,6 +5380,52 @@
   ],
   "reason": "Short · clip of a full conversation in the catalog",
   "full": "cePUx1W-AS4"
+ },
+ {
+  "id": "JExJzAgr7LY",
+  "title": "My Thoughts on ChatGPT",
+  "channel": "Principles by Ray Dalio",
+  "channel_id": "UCqvaXJ1K3HheTPNjH-KpwXQ",
+  "tier": "official",
+  "channel_subs": 3210000,
+  "published": "2023-02-24T18:50:38Z",
+  "duration": 113,
+  "views": 327692,
+  "likes": 10361,
+  "comments": 534,
+  "lang": "en",
+  "embeddable": true,
+  "description": "My thoughts on #ChatGPT. #raydalio #principles #AI #artificialintelligence",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q7297378"
+  ],
+  "reason": "Short · the billionaire's own channel",
+  "full": null
+ },
+ {
+  "id": "jTE2E42mpHo",
+  "title": "Principles for Success | An ultra mini series adventure in 30 minutes and in 8 episodes",
+  "channel": "Principles by Ray Dalio",
+  "channel_id": "UCqvaXJ1K3HheTPNjH-KpwXQ",
+  "tier": "official",
+  "channel_subs": 3210000,
+  "published": "2018-05-08T12:50:34Z",
+  "duration": 31,
+  "views": 325764,
+  "likes": 1457,
+  "comments": 18,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Ray Dalio's bestselling book Principles is now a 30 minute ultra mini series adventure and a free app in the iOs app store. \n\nFor more from Ray:\nPrinciples | #1 New York Times Bestseller: https://amzn.to/2JMewHb \nBuy his new book, Principles for Success: https://amzn.to/34lgnNJ\nConnect with him on Facebook: https://www.facebook.com/raydalio\nFollow him on Twitter: https://www.twitter.com/raydalio\nFollow him on Linkedin: https://www.linkedin.com/raydalio\nFollow him on Instagram: https://www.instagram.com/raydalio/\nDownload his free iOs app: https://principles.app.link/PFS",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "people": [
+   "Q7297378"
+  ],
+  "reason": "Short · the billionaire's own channel",
+  "full": null
  },
  {
   "id": "QdlwXGN_KA8",
@@ -6494,7 +5574,7 @@
   "channel_subs": 32700,
   "published": "2026-04-29T15:24:06Z",
   "duration": 114,
-  "views": 16504,
+  "views": 16511,
   "likes": 55,
   "comments": 0,
   "lang": "en",
@@ -6885,7 +5965,7 @@
   "channel_subs": 1180000,
   "published": "2025-11-03T01:38:04Z",
   "duration": 80,
-  "views": 3038161,
+  "views": 3038165,
   "likes": 60030,
   "comments": 4389,
   "lang": "en",
@@ -6908,7 +5988,7 @@
   "channel_subs": 1180000,
   "published": "2025-07-28T16:27:31Z",
   "duration": 40,
-  "views": 2652731,
+  "views": 2652733,
   "likes": 35008,
   "comments": 557,
   "lang": "en",
@@ -7023,7 +6103,7 @@
   "channel_subs": 1180000,
   "published": "2025-07-24T22:00:12Z",
   "duration": 63,
-  "views": 369561,
+  "views": 369557,
   "likes": 4966,
   "comments": 90,
   "lang": "en",
@@ -7069,7 +6149,7 @@
   "channel_subs": 1180000,
   "published": "2025-10-02T16:19:23Z",
   "duration": 55,
-  "views": 234571,
+  "views": 234622,
   "likes": 3670,
   "comments": 115,
   "lang": "en",
@@ -7253,7 +6333,7 @@
   "channel_subs": 1180000,
   "published": "2026-09-15T20:15:34Z",
   "duration": 71,
-  "views": 53549,
+  "views": 53557,
   "likes": 874,
   "comments": 27,
   "lang": "en",
@@ -7483,7 +6563,7 @@
   "channel_subs": 1180000,
   "published": "2025-07-09T21:26:33Z",
   "duration": 71,
-  "views": 30081,
+  "views": 30080,
   "likes": 469,
   "comments": 15,
   "lang": "en",
@@ -7805,7 +6885,7 @@
   "channel_subs": 1490000,
   "published": "2025-11-26T19:04:41Z",
   "duration": 59,
-  "views": 2408196,
+  "views": 2408202,
   "likes": 43419,
   "comments": 2072,
   "lang": "en",
@@ -7828,8 +6908,8 @@
   "channel_subs": 1490000,
   "published": "2025-11-28T20:40:37Z",
   "duration": 124,
-  "views": 1917666,
-  "likes": 32808,
+  "views": 1917687,
+  "likes": 32809,
   "comments": 874,
   "lang": "en",
   "embeddable": true,
@@ -7897,8 +6977,8 @@
   "channel_subs": 1490000,
   "published": "2025-11-27T21:14:12Z",
   "duration": 118,
-  "views": 630278,
-  "likes": 12581,
+  "views": 630287,
+  "likes": 12582,
   "comments": 302,
   "lang": "en",
   "embeddable": true,
@@ -8150,7 +7230,7 @@
   "channel_subs": 1490000,
   "published": "2026-04-17T19:00:14Z",
   "duration": 48,
-  "views": 147833,
+  "views": 147835,
   "likes": 1898,
   "comments": 174,
   "lang": "en",
@@ -8242,7 +7322,7 @@
   "channel_subs": 1490000,
   "published": "2026-02-23T20:36:27Z",
   "duration": 61,
-  "views": 118674,
+  "views": 118677,
   "likes": 1776,
   "comments": 55,
   "lang": "en",
@@ -8357,7 +7437,7 @@
   "channel_subs": 1490000,
   "published": "2026-03-02T20:08:00Z",
   "duration": 25,
-  "views": 51855,
+  "views": 51861,
   "likes": 639,
   "comments": 64,
   "lang": "en",
@@ -8380,7 +7460,7 @@
   "channel_subs": 1490000,
   "published": "2023-12-15T17:00:08Z",
   "duration": 118,
-  "views": 45140,
+  "views": 45135,
   "likes": 394,
   "comments": 60,
   "lang": "en",
@@ -8518,7 +7598,7 @@
   "channel_subs": 47700,
   "published": "2023-06-11T12:33:43Z",
   "duration": 25,
-  "views": 11568,
+  "views": 11566,
   "likes": 97,
   "comments": 0,
   "lang": "en",
@@ -8955,7 +8035,7 @@
   "channel_subs": 2450000,
   "published": "2026-10-14T18:44:27Z",
   "duration": 85,
-  "views": 131350,
+  "views": 131362,
   "likes": 2504,
   "comments": 78,
   "lang": "en",
@@ -9760,7 +8840,7 @@
   "channel_subs": 550000,
   "published": "2026-01-11T21:02:19Z",
   "duration": 23,
-  "views": 397803,
+  "views": 397815,
   "likes": 3051,
   "comments": 636,
   "lang": "en",
@@ -9806,7 +8886,7 @@
   "channel_subs": 550000,
   "published": "2026-03-10T21:32:05Z",
   "duration": 90,
-  "views": 160525,
+  "views": 160526,
   "likes": 2036,
   "comments": 183,
   "lang": "en",
@@ -9829,7 +8909,7 @@
   "channel_subs": 550000,
   "published": "2026-01-11T15:05:49Z",
   "duration": 45,
-  "views": 95150,
+  "views": 95097,
   "likes": 1111,
   "comments": 88,
   "lang": "en",
@@ -9944,8 +9024,8 @@
   "channel_subs": 550000,
   "published": "2026-09-26T23:01:34Z",
   "duration": 67,
-  "views": 25158,
-  "likes": 444,
+  "views": 25163,
+  "likes": 445,
   "comments": 50,
   "lang": "en",
   "embeddable": true,
@@ -10358,7 +9438,7 @@
   "channel_subs": 550000,
   "published": "2026-10-03T20:40:53Z",
   "duration": 48,
-  "views": 4662,
+  "views": 4661,
   "likes": 78,
   "comments": 8,
   "lang": "en",
@@ -10542,9 +9622,9 @@
   "channel_subs": 5240000,
   "published": "2026-11-09T20:19:42Z",
   "duration": 123,
-  "views": 2010208,
-  "likes": 31287,
-  "comments": 1811,
+  "views": 2010284,
+  "likes": 31288,
+  "comments": 1812,
   "lang": "en",
   "embeddable": true,
   "description": "In an interview filmed less than a month ago, Nvidia CEO Jensen Huang defended engaging with China and criticized US chip restrictions. \n\nHe has since acknowledged having an affair, and US intelligence officials reportedly suspect the woman was recruited by Beijing to influence him. Nvidia’s board is now investigating, and Huang said he would \"cooperate fully.\" \n\nHe spoke with Bloomberg’s Emily Chang for an upcoming episode of The Circuit.\n\n--------\nLike this video? Subscribe: http://www.youtube.com/Bloomberg?sub_confirmation=1\n\nGet unlimited access to Bloomberg.com for just $1.99 your first m",
@@ -10588,7 +9668,7 @@
   "channel_subs": 5240000,
   "published": "2026-06-18T16:00:23Z",
   "duration": 177,
-  "views": 268919,
+  "views": 268966,
   "likes": 5786,
   "comments": 336,
   "lang": "en",
@@ -10657,7 +9737,7 @@
   "channel_subs": 5240000,
   "published": "2026-06-10T19:00:15Z",
   "duration": 110,
-  "views": 87731,
+  "views": 87757,
   "likes": 1817,
   "comments": 44,
   "lang": "en",
@@ -10726,7 +9806,7 @@
   "channel_subs": 5240000,
   "published": "2026-10-26T20:00:25Z",
   "duration": 77,
-  "views": 15712,
+  "views": 15713,
   "likes": 319,
   "comments": 8,
   "lang": "en",
@@ -12428,8 +11508,8 @@
   "channel_subs": 112000,
   "published": "2025-05-08T04:00:11Z",
   "duration": 50,
-  "views": 14958,
-  "likes": 212,
+  "views": 14954,
+  "likes": 211,
   "comments": 4,
   "lang": "en",
   "embeddable": true,
@@ -12681,7 +11761,7 @@
   "channel_subs": 978000,
   "published": "2026-01-27T16:30:01Z",
   "duration": 45,
-  "views": 3088849,
+  "views": 3088840,
   "likes": 29433,
   "comments": 483,
   "lang": "en",
@@ -12704,7 +11784,7 @@
   "channel_subs": 978000,
   "published": "2026-10-17T22:43:10Z",
   "duration": 51,
-  "views": 269887,
+  "views": 269885,
   "likes": 1929,
   "comments": 33,
   "lang": "en",
@@ -12727,7 +11807,7 @@
   "channel_subs": 978000,
   "published": "2026-03-22T19:10:03Z",
   "duration": 45,
-  "views": 254018,
+  "views": 254016,
   "likes": 1883,
   "comments": 19,
   "lang": "en",
@@ -12957,8 +12037,8 @@
   "channel_subs": 327000,
   "published": "2026-09-22T01:52:08Z",
   "duration": 118,
-  "views": 497466,
-  "likes": 6531,
+  "views": 497833,
+  "likes": 6533,
   "comments": 227,
   "lang": "en",
   "embeddable": true,
@@ -12980,7 +12060,7 @@
   "channel_subs": 327000,
   "published": "2014-10-21T22:35:59Z",
   "duration": 107,
-  "views": 474253,
+  "views": 474260,
   "likes": 2457,
   "comments": 540,
   "lang": "en",
@@ -13003,8 +12083,8 @@
   "channel_subs": 327000,
   "published": "2026-09-22T01:51:14Z",
   "duration": 76,
-  "views": 443978,
-  "likes": 8944,
+  "views": 444279,
+  "likes": 8949,
   "comments": 183,
   "lang": "en",
   "embeddable": true,
@@ -13026,7 +12106,7 @@
   "channel_subs": 327000,
   "published": "2014-09-12T20:43:47Z",
   "duration": 87,
-  "views": 261887,
+  "views": 261888,
   "likes": 733,
   "comments": 60,
   "lang": "en",
@@ -13095,7 +12175,7 @@
   "channel_subs": 327000,
   "published": "2026-09-22T01:54:11Z",
   "duration": 180,
-  "views": 152950,
+  "views": 152976,
   "likes": 3200,
   "comments": 56,
   "lang": "en",
@@ -13118,7 +12198,7 @@
   "channel_subs": 327000,
   "published": "2026-09-22T01:55:16Z",
   "duration": 79,
-  "views": 115983,
+  "views": 116008,
   "likes": 1616,
   "comments": 37,
   "lang": "en",
@@ -13141,8 +12221,8 @@
   "channel_subs": 327000,
   "published": "2026-12-05T15:29:06Z",
   "duration": 19,
-  "views": 111626,
-  "likes": 1118,
+  "views": 111722,
+  "likes": 1117,
   "comments": 10,
   "lang": "en",
   "embeddable": true,

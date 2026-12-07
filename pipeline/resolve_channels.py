@@ -21,7 +21,7 @@ def main():
         for row in rows or []:
             h = row["handle"]
             if h in cache and cache[h].get("id"):
-                cache[h].update(tier=tier, hosts=row.get("hosts", []), note=row.get("note", ""), lang=row.get("lang", ""), raw=row.get("raw", False))
+                cache[h].update(tier=tier, hosts=row.get("hosts", []), note=row.get("note", ""), lang=row.get("lang", ""), raw=row.get("raw", False), solo=row.get("solo", False))
                 continue
             ch = yt.channel_by_handle(h)
             if not ch:
@@ -32,7 +32,7 @@ def main():
                         "uploads": ch["contentDetails"]["relatedPlaylists"]["uploads"],
                         "subs": int(ch["statistics"].get("subscriberCount", 0) or 0),
                         "videos": int(ch["statistics"].get("videoCount", 0) or 0),
-                        "hosts": row.get("hosts", []), "note": row.get("note", ""), "lang": row.get("lang", ""), "raw": row.get("raw", False)}
+                        "hosts": row.get("hosts", []), "note": row.get("note", ""), "lang": row.get("lang", ""), "raw": row.get("raw", False), "solo": row.get("solo", False)}
             print(f"{tier:8} {h:32} {cache[h]['title'][:40]:40} subs={cache[h]['subs']:>10,} vids={cache[h]['videos']}")
     # drop handles removed from yaml
     live = {r["handle"] for rows in cfg.values() for r in rows or []}
