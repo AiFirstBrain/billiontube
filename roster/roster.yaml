@@ -2510,6 +2510,24 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q1359151
   wikipedia: https://en.wikipedia.org/wiki/Lloyd_Blankfein
+- qid: Q14086
+  name: Marissa Mayer
+  aliases:
+  - Marissa Ann Mayer
+  status: living
+  died: null
+  net_worth_usd: 1300000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1388799432
+  net_worth_date: '2025'
+  peak_net_worth_usd: 1300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1975
+  legend: false
+  videos: 3
+  wikidata: https://www.wikidata.org/wiki/Q14086
+  wikipedia: https://en.wikipedia.org/wiki/Marissa_Mayer
 - qid: Q336520
   name: Alan Sugar
   aliases:
@@ -3019,23 +3037,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q918630
   wikipedia: https://en.wikipedia.org/wiki/Charlie_Munger
-- qid: Q2685
-  name: Arnold Schwarzenegger
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1947
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q2685
-  wikipedia: https://en.wikipedia.org/wiki/Arnold_Schwarzenegger
 - qid: Q215506
   name: Jerry Seinfeld
   aliases:
@@ -4060,45 +4061,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q3290675
   wikipedia: https://en.wikipedia.org/wiki/Dan_Gilbert
-- qid: Q4898286
-  name: Betsy DeVos
-  aliases:
-  - Elisabeth "Betsy" DeVos
-  - Elisabeth Dee "Betsy" DeVos
-  - Elisabeth Dee DeVos
-  - Elisabeth Dee Prince
-  status: living
-  died: null
-  net_worth_usd: 5400000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Betsy_DeVos&oldid=1388116290
-  net_worth_date: '2016'
-  peak_net_worth_usd: 5400000000.0
-  industry: Diversified
-  self_made: false
-  birth_year: 1958
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q4898286
-  wikipedia: https://en.wikipedia.org/wiki/Betsy_DeVos
-- qid: Q14086
-  name: Marissa Mayer
-  aliases:
-  - Marissa Ann Mayer
-  status: living
-  died: null
-  net_worth_usd: 1300000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1388799432
-  net_worth_date: '2025'
-  peak_net_worth_usd: 1300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1975
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q14086
-  wikipedia: https://en.wikipedia.org/wiki/Marissa_Mayer
 - qid: Q16189531
   name: Tom Steyer
   aliases:

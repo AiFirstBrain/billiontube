@@ -30,10 +30,13 @@ def people_pool():
     drop = set(ov.get("exclude", []) or [])
     keep = set(ov.get("include", []) or [])
     import re as _re
-    office = _re.compile(r"\b(King|Queen|Emir|Sultan|Grand Duke|Crown Prince|monarch|President of|Prime Minister|Chancellor of|ruler of|Prince of|head of state|dictator)\b")
+    office = _re.compile(r"\b(King|Queen|Emir|Sultan|Grand Duke|Crown Prince|monarch|President of|Prime Minister|Chancellor of|ruler of|Prince of|head of state|dictator|Supreme Leader|politician|militant|mercenary)\b")
+    crime = _re.compile(r"sex offender|drug lord|drug traffick|terroris|convicted|fraudster|crime boss|mobster|cartel", _re.I)
     biz = _re.compile(r"business|investor|entrepreneur|industrialist|tycoon|magnate|executive|founder", _re.I)
     # heads of state/government and monarchs are out by default (their speaking is office business); see overrides `include`
-    pool = [p for p in pool if p["qid"] not in drop and (p["qid"] in keep or not (office.search(p.get("desc") or "") and not biz.search(p.get("desc") or "")))]
+    pool = [p for p in pool if p["qid"] not in drop and (p["qid"] in keep or (
+        not (office.search(p.get("desc") or "") and not biz.search(p.get("desc") or ""))
+        and not crime.search(p.get("desc") or "")))]
     by = {p["qid"]: p for p in pool}
     for q, patch in (ov.get("people", {}) or {}).items():
         if q in by:

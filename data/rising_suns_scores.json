@@ -48,11 +48,11 @@
   "rising": false
  },
  "Q16233063": {
-  "score": 0.654,
+  "score": 0.653,
   "rising": true
  },
  "Q7146257": {
-  "score": 0.52,
+  "score": 0.521,
   "rising": true
  },
  "Q15439301": {
@@ -176,7 +176,7 @@
   "rising": false
  },
  "Q98115159": {
-  "score": 0.938,
+  "score": 0.937,
   "rising": true
  },
  "Q15109625": {
@@ -208,7 +208,7 @@
   "rising": false
  },
  "Q7034852": {
-  "score": 0.274,
+  "score": 0.275,
   "rising": false
  },
  "Q61109081": {
@@ -359,10 +359,6 @@
   "score": 0.115,
   "rising": false
  },
- "Q2685": {
-  "score": 0.0,
-  "rising": false
- },
  "Q6777103": {
   "score": 0.235,
   "rising": false
@@ -505,10 +501,6 @@
  },
  "Q3290675": {
   "score": 0.2,
-  "rising": false
- },
- "Q4898286": {
-  "score": 0.0,
   "rising": false
  },
  "Q293365": {
@@ -916,7 +908,7 @@
   "rising": false
  },
  "Q5218235": {
-  "score": 0.441,
+  "score": 0.442,
   "rising": true
  },
  "Q107071509": {

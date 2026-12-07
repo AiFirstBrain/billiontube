@@ -43807,5 +43807,55 @@
   "found_by": "search",
   "reviewed": "2026-12-07",
   "raw_channel": false
+ },
+ {
+  "id": "PMnkxdWUvLw",
+  "title": "Marissa Mayer on Life and Leadership Lessons",
+  "channel": "Stanford Graduate School of Business",
+  "channel_id": "UCGwuxdEeCf0TIA2RbPOj-8g",
+  "tier": "show",
+  "channel_subs": 2820000,
+  "published": "2017-02-03T20:49:57Z",
+  "duration": 2420,
+  "views": 188036,
+  "likes": 0,
+  "comments": 0,
+  "lang": "en",
+  "embeddable": true,
+  "description": "On making career decisions: Look for the smartest people and do something you feel a little unprepared to do, advised Yahoo CEO Marissa Mayer during her View From The Top talk at Stanford GSB on Thursday, January 26, 2017. Read more takeaways from her talk on Twitter: http://stanford.io/2kN5m0h",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "raw_channel": false,
+  "people": [
+   "Q14086"
+  ],
+  "reason": "Known show · 40 min · named in title",
+  "added": "2026-12-07",
+  "found_by": "search"
+ },
+ {
+  "id": "I6K34CYuKuE",
+  "title": "Marissa Mayer: You Are the Query of Search Engines",
+  "channel": "World Economic Forum",
+  "channel_id": "UCw-kH-Od73XDAt7qtH9uBYA",
+  "tier": "show",
+  "channel_subs": 1080000,
+  "published": "2018-08-08T16:00:02Z",
+  "duration": 1829,
+  "views": 27932,
+  "likes": 229,
+  "comments": 0,
+  "lang": "en",
+  "embeddable": true,
+  "description": "Former Yahoo! CEO Marissa Mayer sits down to discuss the mobile revolution and how search engines became the giant moneymakers they are today. Erik Schatzker of Bloomberg Television conducted this interview on February 15th, 2013.",
+  "stats_at": "2026-12-07",
+  "upcoming": false,
+  "raw_channel": false,
+  "people": [
+   "Q14086"
+  ],
+  "reason": "Known show · 30 min · named in title",
+  "added": "2026-12-07",
+  "found_by": "search"
  }
 ]

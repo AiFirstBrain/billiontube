@@ -130,30 +130,60 @@ def run_searches(pool, pool_by, n, published_after=None):
         for q in v["people"]:
             have[q] = have.get(q, 0) + 1
 
+    BIZ = ("business", "entrepreneur", "investor", "executive", "financier", "industrialist", "engineer", "banker",
+           "chief executive", "founder", "manager", "venture", "computer scientist", "programmer", "inventor")
+
+    def is_biz(p):
+        occ = " ".join(p.get("occupations") or []).lower() + " " + (p.get("desc") or "").lower()
+        return any(b in occ for b in BIZ)
+
     def prio(p):
+        """Search order: (1) the most famous business names never searched, (2) Rising Suns never searched,
+        (3) other business people never searched, thinnest coverage first, (4) everyone else never searched,
+        (5) then everyone again, least recently searched first (recent window only)."""
         q = p["qid"]
         last = log.get(q, "")
+        biz = is_biz(p)
         r = rs.get(q, {}).get("score", 0) + (5 if q in boost else 0)
-        never = 1 if not last else 0
-        thin = 1 if have.get(q, 0) < 3 else 0   # people we barely cover come first
-        return (-(never * 2 + (1 if r > 0 else 0) + thin), -r, last, -p.get("sitelinks", 0))
-    order = sorted([p for p in pool if p.get("living", True) or p.get("legend")], key=prio)
-    items = []
-    for p in order[:n]:
-        q = f"\"{p['name']}\" interview|podcast|keynote|conversation|speech|lecture"
-        # never-searched people get a full-history search (backfill); others only the recent window
+        if not last:
+            if biz and p.get("sitelinks", 0) >= 80:
+                band = 0
+            elif q in boost:
+                band = 1
+            elif biz:
+                band = 2
+            else:
+                band = 3
+        else:
+            band = 4
+        return (band, last, have.get(q, 0) if band == 2 else 0, -r, -p.get("sitelinks", 0))
+    order = sorted(pool, key=prio)
+    items, used = [], 0
+    for p in order:
+        if used >= n:
+            break
+        # never-searched people get a full-history search (backfill); others only the recent window.
+        # The most famous get three differently-worded searches the first time (one returns only 50 results).
         after = published_after if log.get(p["qid"]) else None
+        famous = not log.get(p["qid"]) and p.get("sitelinks", 0) >= 80 and is_biz(p)
+        queries = ([f"\"{p['name']}\" interview", f"\"{p['name']}\" podcast|conversation|fireside",
+                    f"\"{p['name']}\" keynote|speech|lecture|commencement"] if famous
+                   else [f"\"{p['name']}\" interview|podcast|keynote|conversation|speech|lecture"])
+        got = 0
         try:
-            res = yt.search(q, published_after=after)
+            for q in queries[:max(1, n - used)]:
+                res = yt.search(q, published_after=after)
+                used += 1
+                for r in res:
+                    r["tier"] = None
+                    r["searched_for"] = p["qid"]
+                items += res
+                got += len(res)
         except yt.QuotaExceeded as ex:
             print("search budget:", ex, file=sys.stderr)
             break
         log[p["qid"]] = TODAY
-        for r in res:
-            r["tier"] = None
-            r["searched_for"] = p["qid"]
-        items += res
-        print(f"  search {p['name']:30} {len(res)}", file=sys.stderr)
+        print(f"  search {p['name']:30} {got} ({len(queries)} queries)", file=sys.stderr)
     store.save("state/search_log.json", log)
     return items
 

@@ -14,6 +14,11 @@ exclude:
   - Q57655     # Mohammed bin Rashid Al Maktoum (ruler of Dubai)
   - Q6892571   # Mohammed bin Salman (crown prince)
   - Q187447    # Pablo Escobar (fortune from drug trafficking)
+  - Q11860     # Silvio Berlusconi (prime minister)
+  - Q152378    # Ismail Haniyeh
+  - Q306       # Sebastián Piñera (president)
+  - Q57492     # Ali Khamenei
+  - Q1572285   # Yevgeny Prigozhin
   - Q1872970   # "Luca Ferrari": this QID is a 17th-century painter, mislinked in a list
 people: {}
 # people:
