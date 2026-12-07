@@ -131,124 +131,153 @@ function shelf(list, title, more) {
   return `<section class="shelf"><div class="shelf-h"><h2>▮ ${title}</h2>${more ? `<a href="${more}" data-link>See all ›</a>` : ""}</div>
     <div class="shelf-row">${list.map(scard).join("")}</div></section>`;
 }
-let shortObs = null, ytPlayer = null, ytReady = null, curShort = null;
-// Sound. "soundWanted" is the viewer's preference (default ON, remembered across visits). Browsers only
-// allow sound after the page has been tapped; arriving from a shelf tap counts. If the browser still starts
-// a short muted, the first tap anywhere on the feed unmutes it, and every next short then plays with sound
-// because we keep ONE player and swap videos in it.
+/* Shorts viewer: built like a Reels/Shorts app.
+   - Full-screen layer (position:fixed), so page scrolling can never interfere.
+   - ONE persistent YouTube player. Swiping swaps the video inside it (loadVideoById), so once sound is
+     allowed it stays on for every next short.
+   - The player never receives touches: a transparent gesture layer on top handles drag-to-swipe
+     (the card follows the finger, then snaps), taps (pause/play, or unmute), wheel and arrow keys.
+   - Sound is on by default. Browsers block sound until the page has been touched once; arriving by a
+     tap inside the site counts. If a browser still starts muted, the first tap anywhere unmutes. */
+let ytPlayer = null, ytReady = null, SV = null;
 let soundWanted = LS.get("sound", true);
 const isMuted = () => { try { return !ytPlayer || !ytPlayer.isMuted || ytPlayer.isMuted(); } catch { return true; } };
-function syncSoundUI() {
-  const muted = isMuted();
-  $$(".ssound").forEach(b => b.textContent = muted ? "🔇 Tap to unmute" : "🔊 Sound on");
-  $("#sunmute")?.classList.toggle("on", muted && soundWanted);
-}
-function unmuteNow() { if (ytPlayer && ytPlayer.unMute) { ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); } soundWanted = true; LS.set("sound", true); setTimeout(syncSoundUI, 150); }
-function muteNow() { ytPlayer?.mute?.(); soundWanted = false; LS.set("sound", false); setTimeout(syncSoundUI, 150); }
 function loadYT() {
   if (ytReady) return ytReady;
   ytReady = new Promise(res => {
     if (window.YT && YT.Player) return res();
-    window.onYouTubeIframeAPIReady = () => res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { prev && prev(); res(); };
     const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(sc);
   });
   return ytReady;
 }
-function placeStage(slide) {
-  const stage = $("#sstage"), box = slide && $(".splayer", slide), wrap = $("#swrap");
-  if (!stage || !box || !wrap) return;
-  const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-  const pos = { left: (r.left - w.left) + "px", top: (r.top - w.top) + "px", width: r.width + "px", height: r.height + "px" };
-  Object.assign(stage.style, pos);
-  const sh = $("#sshield"); if (sh) Object.assign(sh.style, pos);
+function syncSoundUI() {
+  if (!SV) return;
+  const muted = isMuted();
+  $("#svSound").textContent = muted ? "🔇" : "🔊";
+  $("#svUnmute").classList.toggle("on", muted);
 }
-async function playShort(slide) {
-  const id = slide.dataset.id; if (curShort === id) return; curShort = id;
-  placeStage(slide);
-  lists.history = lists.history.filter(h => h[0] !== id); lists.history.push([id, Date.now()]); saveList("history");
+function unmuteNow() {
+  soundWanted = true; LS.set("sound", true);
+  if (ytPlayer && ytPlayer.unMute) { ytPlayer.unMute(); ytPlayer.setVolume(100); if (ytPlayer.getPlayerState() !== 1) ytPlayer.playVideo(); }
+  setTimeout(syncSoundUI, 200);
+}
+function muteNow() { soundWanted = false; LS.set("sound", false); ytPlayer?.mute?.(); setTimeout(syncSoundUI, 200); }
+function svCard(x, cls) {
+  const p = x.p.map(q => P[q]).filter(Boolean), full = x.f && byId.get(x.f);
+  return `<div class="svcard ${cls}" data-id="${x.i}"><img class="svimg" src="${sthumb(x.i)}" alt="" onerror="this.onerror=null;this.src='${thumb(x.i)}'">
+    <div class="svinfo"><div class="who">${p.map(pp => `<a href="/p/${pp.s}/" data-link>${esc(pp.n)}</a>${pp.nw ? ` <span class="nw">${fmtUSD(pp.nw)}</span>` : ""}`).join(" · ")}</div>
+      <div class="stitle">${esc(x.t)}</div><div class="smeta">${esc(x.c)} · ${fmtN(x.v)} views · ${ago(x._ts)}</div>
+      ${full ? `<a class="pill sfull" href="/watch/${full.i}" data-link>▶ Full conversation · ${fmtDur(full.d)}</a>` : ""}</div></div>`;
+}
+function svRender() {
+  const { list, k } = SV, track = $("#svTrack");
+  const at = i => list[(i + list.length) % list.length];
+  track.innerHTML = svCard(at(k - 1), "prev") + svCard(at(k), "cur") + svCard(at(k + 1), "next");
+  track.style.transition = "none"; track.style.transform = "translateY(0)";
+  const x = at(k);
+  $("#svInfo").innerHTML = $(".svcard.cur .svinfo", track).innerHTML;   // clickable copy above the gesture layer
+  $("#svLike").classList.toggle("on", lists.liked.has(x.i));
+  $("#svYT").href = `https://www.youtube.com/shorts/${x.i}`;
+  $("#svCount").textContent = `${k + 1} / ${list.length}`;
+  [2, 3].forEach(d => { const im = new Image(); im.src = sthumb(at(k + d).i); });   // preload ahead
   const f = readFilters();
-  history.replaceState(null, "", "/shorts?" + new URLSearchParams(Object.assign({}, f.person ? { person: f.person } : {}, { s: id })).toString());
+  history.replaceState(null, "", "/shorts?" + new URLSearchParams(Object.assign({}, f.person ? { person: f.person } : {}, { s: x.i })).toString());
+  lists.history = lists.history.filter(h => h[0] !== x.i); lists.history.push([x.i, Date.now()]); saveList("history");
+  svPlay(x.i);
+}
+async function svPlay(id) {
+  $("#svStage").classList.remove("ready");
   await loadYT();
-  if (curShort !== id) return;
-  if (ytPlayer && ytPlayer.loadVideoById) {
+  if (!SV || SV.list[SV.k].i !== id) return;
+  if (ytPlayer && ytPlayer.loadVideoById && document.getElementById("svPlayer")) {
     ytPlayer.loadVideoById(id);
     if (soundWanted) { ytPlayer.unMute(); ytPlayer.setVolume(100); } else ytPlayer.mute();
-    setTimeout(syncSoundUI, 600);
     return;
   }
-  $("#sstage").innerHTML = `<div id="ytshort"></div>`;
-  ytPlayer = new YT.Player("ytshort", {
+  $("#svStage").innerHTML = `<div id="svPlayer"></div>`;
+  ytPlayer = new YT.Player("svPlayer", {
     host: "https://www.youtube-nocookie.com", videoId: id, width: "100%", height: "100%",
-    playerVars: { autoplay: 1, mute: 0, playsinline: 1, rel: 0, modestbranding: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
+    playerVars: { autoplay: 1, mute: 0, playsinline: 1, rel: 0, modestbranding: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, cc_load_policy: 0, origin: location.origin },
     events: {
-      onReady: e => { if (soundWanted) { e.target.unMute(); e.target.setVolume(100); } else e.target.mute(); e.target.playVideo(); setTimeout(syncSoundUI, 600); },
+      onReady: e => { if (soundWanted) { e.target.unMute(); e.target.setVolume(100); } else e.target.mute(); e.target.playVideo(); },
       onStateChange: e => {
-        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); }   // loop like Reels
-        if (e.data === YT.PlayerState.PLAYING) syncSoundUI();
-        // the browser refused to start with sound: start muted now, the next tap unmutes
-        if (e.data === YT.PlayerState.UNSTARTED || e.data === YT.PlayerState.CUED) {
-          const vid = curShort;
-          setTimeout(() => { const st = ytPlayer.getPlayerState(); if (vid === curShort && (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED)) { ytPlayer.mute(); ytPlayer.playVideo(); setTimeout(syncSoundUI, 300); } }, 1200);
+        const st = e.data, vid = SV && SV.list[SV.k].i;
+        if (st === 1) { $("#svStage").classList.add("ready"); $("#svPaused").classList.remove("on"); syncSoundUI(); }
+        if (st === 2) $("#svPaused").classList.add("on");
+        if (st === 0) { e.target.seekTo(0); e.target.playVideo(); }            // loop like Reels
+        if (st === -1 || st === 5) {                                           // not starting: the browser blocked sound
+          setTimeout(() => { if (SV && SV.list[SV.k].i === vid && [-1, 5].includes(ytPlayer.getPlayerState())) { ytPlayer.mute(); ytPlayer.playVideo(); setTimeout(syncSoundUI, 300); } }, 1200);
         }
       },
+      onError: e => { if ([100, 101, 150].includes(e.data)) { const vid = SV && SV.list[SV.k].i; setTimeout(() => { if (SV && SV.list[SV.k].i === vid) svGo(1); }, 700); } },   // removed / not embeddable: skip
     },
   });
 }
-function shortsFeed(list, start) {
-  if (!list.length) { main.innerHTML = `<p class="empty">No shorts yet.</p>`; return; }
-  const top = Object.values(P).filter(p => p.sh).sort((a, b) => b.sh - a.sh).slice(0, 14);
-  const f = readFilters();
-  ytPlayer = null; curShort = null;
-  main.innerHTML = `<div class="chips schips"><button class="chip ${!f.person ? "on" : ""}" data-sperson="">All</button>${top.map(p => `<button class="chip ${f.person === p.q ? "on" : ""}" data-sperson="${p.q}">${esc(p.n)}</button>`).join("")}</div>
-    <div class="swrap" id="swrap"><div class="sstage" id="sstage"></div><div class="sshield" id="sshield" aria-label="Swipe up or down for the next short, tap to pause"></div><button class="sunmute" id="sunmute" data-sound>🔇 Tap to unmute</button><div class="sfeed" id="sfeed">${list.map((x, k) => {
-      const p = x.p.map(q => P[q]).filter(Boolean);
-      const full = x.f && byId.get(x.f);
-      return `<section class="slide" data-id="${x.i}" data-k="${k}"><div class="sbox">
-        <div class="splayer" data-vid="${x.i}"><img src="${sthumb(x.i)}" alt="" onerror="this.onerror=null;this.src='${thumb(x.i)}'"></div>
-        <div class="sinfo"><div class="who">${p.map(pp => `<a href="/p/${pp.s}/" data-link>${esc(pp.n)}</a>${pp.nw ? ` <span class="nw">${fmtUSD(pp.nw)}</span>` : ""}`).join(" · ")}</div>
-          <div class="stitle">${esc(x.t)}</div><div class="smeta">${esc(x.c)} · ${fmtN(x.v)} views · ${ago(x._ts)}</div>
-          ${full ? `<a class="pill sfull" href="/watch/${full.i}" data-link>▶ Watch the full conversation (${fmtDur(full.d)})</a>` : ""}
-          <div class="sacts"><button class="pill ssound" data-sound>🔊 Sound</button><button class="pill ${lists.liked.has(x.i) ? "on" : ""}" data-act="liked" data-id="${x.i}">♥</button>
-          <a class="pill" href="https://www.youtube.com/shorts/${x.i}" target="_blank" rel="noopener">YouTube ↗</a></div>
-          <div class="srsn">${esc(x.r)}</div></div></div></section>`;
-    }).join("")}</div></div>`;
-  document.title = "Shorts · BillionTube";
-  const feed = $("#sfeed");
-  // The video sits under a non-interactive layer so swipes always scroll the feed. Our own controls:
-  // tap the video = unmute (if muted) or pause/play.
-  const tapVideo = () => {
-    if (!ytPlayer || !ytPlayer.getPlayerState) return;
-    if (isMuted()) return unmuteNow();
-    ytPlayer.getPlayerState() === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
-  };
-  const step = d => {
-    const k = Math.round(feed.scrollTop / feed.clientHeight) + d;
-    feed.scrollTo({ top: Math.max(0, k) * feed.clientHeight, behavior: "smooth" });
-  };
-  feed.addEventListener("click", e => { if (!e.target.closest("a,button")) tapVideo(); });
-  // A transparent shield sits over the video and handles gestures itself, because a YouTube iframe
-  // swallows touches on phones. Swipe = next/previous short, tap = unmute or pause/play.
-  const shield = $("#sshield");
-  let y0 = null, t0 = 0;
-  shield.addEventListener("pointerdown", e => { y0 = e.clientY; t0 = Date.now(); shield.setPointerCapture?.(e.pointerId); });
-  shield.addEventListener("pointerup", e => {
-    if (y0 === null) return;
-    const dy = e.clientY - y0; y0 = null;
-    if (Math.abs(dy) > 35) step(dy < 0 ? 1 : -1);
-    else if (Date.now() - t0 < 500) tapVideo();
-  });
-  shield.addEventListener("pointercancel", () => { y0 = null; });
-  let wheelLock = 0;
-  shield.addEventListener("wheel", e => { e.preventDefault(); if (Date.now() - wheelLock < 450) return; wheelLock = Date.now(); step(e.deltaY > 0 ? 1 : -1); }, { passive: false });
-  let t;
-  feed.addEventListener("scroll", () => { $("#sstage").classList.add("moving"); clearTimeout(t); t = setTimeout(() => $("#sstage")?.classList.remove("moving"), 160); }, { passive: true });
-  shortObs?.disconnect();
-  shortObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > 0.6) playShort(e.target); }), { root: feed, threshold: [0.6] });
-  $$(".slide", feed).forEach(sl => shortObs.observe(sl));
-  window.addEventListener("resize", () => { const s = $(`.slide[data-id="${curShort}"]`); if (s) placeStage(s); });
-  const first = start ? $(`.slide[data-id="${start}"]`, feed) : null;
-  if (first) first.scrollIntoView({ block: "start" });
+function svGo(d) {
+  if (!SV || SV.busy) return;
+  SV.busy = true;
+  const track = $("#svTrack"), h = $("#svView").clientHeight;
+  $("#sv").classList.add("dragging");
+  track.style.transition = "transform .28s cubic-bezier(.2,.8,.2,1)";
+  track.style.transform = `translateY(${-d * h}px)`;
+  setTimeout(() => { if (!SV) return; SV.k = (SV.k + d + SV.list.length) % SV.list.length; SV.busy = false; $("#sv").classList.remove("dragging"); svRender(); }, 290);
 }
+function svTap() {
+  if (!ytPlayer || !ytPlayer.getPlayerState) return;
+  if (isMuted()) return unmuteNow();
+  ytPlayer.getPlayerState() === 1 ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+}
+function shortsView(list, startId) {
+  if (!list.length) { main.innerHTML = `<p class="empty">No shorts yet.</p>`; return; }
+  const top = Object.values(P).filter(p => p.sh).sort((a, b) => b.sh - a.sh).slice(0, 16);
+  const f = readFilters();
+  const k = Math.max(0, list.findIndex(x => x.i === startId));
+  SV = { list, k, busy: false };
+  ytPlayer = null;
+  document.body.classList.add("svmode");
+  main.innerHTML = `<div class="sv" id="sv">
+    <div class="svtop"><a class="svback" href="/" data-link aria-label="Back">‹</a>
+      <div class="chips svchips"><button class="chip ${!f.person ? "on" : ""}" data-sperson="">All</button>${top.map(p => `<button class="chip ${f.person === p.q ? "on" : ""}" data-sperson="${p.q}">${esc(p.n)}</button>`).join("")}</div></div>
+    <div class="svview" id="svView">
+      <div class="svtrack" id="svTrack"></div>
+      <div class="svstage" id="svStage"></div>
+      <div class="svgest" id="svGest"></div>
+      <div class="svinfo svlive" id="svInfo"></div>
+      <button class="svunmute" id="svUnmute" data-svunmute>🔇 Tap for sound</button>
+      <div class="svpaused" id="svPaused">❚❚</div>
+      <div class="svside">
+        <button class="svbtn" id="svSound" data-svsound aria-label="Sound">🔊</button>
+        <button class="svbtn" id="svLike" data-svlike aria-label="Like">♥</button>
+        <a class="svbtn" id="svYT" target="_blank" rel="noopener" aria-label="Open on YouTube">↗</a>
+        <button class="svbtn" data-svgo="-1" aria-label="Previous">▲</button>
+        <button class="svbtn" data-svgo="1" aria-label="Next">▼</button>
+        <span class="svcount" id="svCount"></span>
+      </div>
+    </div></div>`;
+  document.title = "Shorts · BillionTube";
+  svRender();
+  // gestures: the card follows the finger, release past 18% of the height (or a quick flick) = next/previous
+  const g = $("#svGest"), track = $("#svTrack"), view = $("#svView");
+  let y0 = null, t0 = 0, dy = 0;
+  g.addEventListener("pointerdown", e => { if (SV.busy) return; y0 = e.clientY; t0 = Date.now(); dy = 0; g.setPointerCapture?.(e.pointerId); track.style.transition = "none"; });
+  g.addEventListener("pointermove", e => { if (y0 === null) return; dy = e.clientY - y0; track.style.transform = `translateY(${dy}px)`; if (Math.abs(dy) > 8) $("#sv").classList.add("dragging"); });
+  const end = () => {
+    if (y0 === null) return;
+    const dt = Date.now() - t0, h = view.clientHeight, fast = Math.abs(dy) > 40 && dt < 250;
+    y0 = null; $("#sv").classList.remove("dragging");
+    if (Math.abs(dy) > h * 0.18 || fast) return svGo(dy < 0 ? 1 : -1);
+    track.style.transition = "transform .2s"; track.style.transform = "translateY(0)";
+    if (Math.abs(dy) < 8 && dt < 400) svTap();
+  };
+  g.addEventListener("pointerup", end);
+  g.addEventListener("pointercancel", end);
+  let wheelAt = 0;
+  view.addEventListener("wheel", e => { e.preventDefault(); if (Math.abs(e.deltaY) < 8 || Date.now() - wheelAt < 500) return; wheelAt = Date.now(); svGo(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+}
+// first touch anywhere unmutes when the viewer wants sound (browsers need one tap before sound)
+document.addEventListener("pointerdown", () => { if (SV && soundWanted && ytPlayer && isMuted()) unmuteNow(); }, true);
 
 /* ---------- rendering helpers ---------- */
 function personBadge(v) {
@@ -342,8 +371,7 @@ const views = {
     let list = f.person ? S.filter(x => x.p.includes(f.person)) : S.slice();
     const start = q.get("s");
     if (start && shortById.get(start) && !list.some(x => x.i === start)) list.unshift(shortById.get(start));
-    if (start) { const k = list.findIndex(x => x.i === start); if (k > 0) list = list.slice(k).concat(list.slice(0, k)); }
-    shortsFeed(list, start);
+    shortsView(list, start);
   },
   trending() { renderGrid("Trending", "Views gained over the last 7 days, per day. Videos from the last month only.", V.filter(v => Date.now() - v._ts < 30 * 864e5), { sort: "trending" }); },
   rising() {
@@ -465,6 +493,7 @@ function sidebar() {
 }
 function route() {
   document.body.classList.remove("nav");
+  if (SV && !/^\/shorts/.test(location.pathname)) { SV = null; try { ytPlayer?.destroy?.(); } catch {} ytPlayer = null; document.body.classList.remove("svmode"); }
   const path = location.pathname.replace(/\/+$/, "") || "/";
   const q = readFilters().q;
   let m;
@@ -490,7 +519,10 @@ document.addEventListener("click", e => {
   if (t.dataset.act) { const id = t.dataset.id || t.closest("[data-id]")?.dataset.id; toggle(t.dataset.act, id); }
   else if ("why" in t.dataset) t.closest(".card").classList.toggle("showwhy");
   else if ("more" in t.dataset) more();
-  else if ("sound" in t.dataset) { isMuted() ? unmuteNow() : muteNow(); }
+  else if ("svsound" in t.dataset) { isMuted() ? unmuteNow() : muteNow(); }
+  else if ("svunmute" in t.dataset) unmuteNow();
+  else if ("svlike" in t.dataset && SV) { const id = SV.list[SV.k].i; lists.liked.has(id) ? lists.liked.delete(id) : lists.liked.add(id); saveList("liked"); t.classList.toggle("on", lists.liked.has(id)); toast(lists.liked.has(id) ? "Liked" : "Removed"); }
+  else if (t.dataset.svgo) svGo(+t.dataset.svgo);
   else if (t.dataset.sperson !== undefined) { history.replaceState(null, "", "/shorts" + (t.dataset.sperson ? "?person=" + t.dataset.sperson : "")); route(); }
   else if (t.dataset.chip !== undefined) { const f = readFilters(); f.chip = t.dataset.chip; writeFilters(f); route(); }
   else if ("reset" in t.dataset) { history.replaceState(null, "", location.pathname); route(); }
@@ -525,10 +557,13 @@ document.addEventListener("keydown", e => {
     case "/": e.preventDefault(); $("#q").focus(); break;
     case "?": $("#help").classList.toggle("on"); break;
     case "Escape": $("#help").classList.remove("on"); document.body.classList.remove("nav"); break;
-    case "j": case "k": {
-      const feed = $("#sfeed");
-      if (feed) { feed.scrollBy({ top: (e.key === "j" ? 1 : -1) * feed.clientHeight, behavior: "smooth" }); break; }
-      select(e.key === "j" ? 1 : -1); break; }
+    case "j": case "k": case "ArrowDown": case "ArrowUp": {
+      const d = (e.key === "j" || e.key === "ArrowDown") ? 1 : -1;
+      if (SV) { e.preventDefault(); svGo(d); break; }
+      if (e.key.startsWith("Arrow")) break;
+      select(d); break; }
+    case " ": if (SV) { e.preventDefault(); svTap(); } break;
+    case "m": if (SV) isMuted() ? unmuteNow() : muteNow(); break;
     case "Enter": case "o": if (cur) go("/watch/" + cur.dataset.id); break;
     case "l": if (cur) toggle("liked", cur.dataset.id); else if (/^\/watch\//.test(location.pathname)) toggle("liked", location.pathname.split("/")[2]); break;
     case "w": if (cur) toggle("later", cur.dataset.id); else if (/^\/watch\//.test(location.pathname)) toggle("later", location.pathname.split("/")[2]); break;

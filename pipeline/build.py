@@ -12,7 +12,10 @@ ROOT = store.ROOT
 SITE = ROOT / "site"
 NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.date()
-VER = NOW.strftime("%Y%m%d%H%M")
+import hashlib as _h
+# asset version = hash of the actual files, so every change to app.js/style.css busts browser caches
+VER = _h.sha1(b"".join((Path(__file__).resolve().parents[1] / "site" / f).read_bytes()
+                      for f in ("app.js", "style.css", "config.js"))).hexdigest()[:10]
 E = html.escape
 
 # ---------------------------------------------------------------- helpers
