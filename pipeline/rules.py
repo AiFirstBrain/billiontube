@@ -38,6 +38,7 @@ def fmt_dur(sec):
     return f"{h}h {m:02d}m" if h else f"{m} min"
 
 
+PERFORMANCE = re.compile(r"official (music )?video|lyric|\blive (at|from|in)\b|\bconcert\b|\btour\b|\bperformance\b|\bft\.|\bfeat\.|\(audio\)|\bremix\b|\bmusic\b|\bsong\b|\balbum\b|\bchallenge\b|\bprank\b|\$\d+,?\d* vs|\bsurvive\b|\blast to\b", re.I)
 NEWS_LIVE = re.compile(r"\U0001F534|\U0001F7E1|\U0001F535|\bLIVE\b|\blivestream|\bstreaming now\b")
 CONTROVERSY = re.compile(r"\b(apologi[sz]e[sd]?|denies|denied|accused|allegations?|alleged|scandal|affairs?|controvers\w*|probe|lawsuit|sued|fired|ousted|resigns?|spy|investigat\w*|refuses?|closed\ doors|indicted|charged|subpoena\w*)\b", re.I)
 
@@ -88,6 +89,8 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
     if tier in ("official", "show"):
         if len(full_title) == 1 and dur >= (600 if tier == "official" else 900):
             return "approve", full_title, f"{base} · named in title"
+        if not full_title and hosts_here and PERFORMANCE.search(t):
+            return "reject", [], "music/performance video, not them speaking"
         if not full_title and hosts_here and dur >= 1200 and not desc_hits:
             return "approve", hosts_here, f"{base} · channel host is a billionaire"
         if not full_title and hosts_here and dur >= 600:
@@ -101,7 +104,9 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
     if tier == "news":
         # News channels: live coverage and multi-hour shows are mostly anchors talking around the person.
         # Unedited feeds (C-SPAN, marked raw in channels.yaml) are exempt.
-        if not v.get("raw_channel"):
+        # exception: full shareholder/annual meetings ARE the person talking for hours (e.g. Berkshire on Yahoo/CNBC)
+        meeting = re.search(r"\b(annual (shareholders? )?meeting|shareholders? meeting|\bagm\b)", t, re.I)
+        if not v.get("raw_channel") and not meeting:
             if dur > 6000:
                 return "reject", [], "long news broadcast: mostly anchors and filler"
             if NEWS_LIVE.search(t):

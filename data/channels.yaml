@@ -6,6 +6,10 @@
 # Channel IDs are resolved from handles with channels.list(forHandle) and cached
 # in data/channels_resolved.json. Add a channel = add a line; the next run picks it up.
 official:
+  - {handle: "@Apple", note: "Apple events (Jobs-era keynotes are elsewhere)"}
+  - {handle: "@neuralink"}
+  - {handle: "@Infosys", note: "Narayana Murthy, Nandan Nilekani"}
+  - {handle: "@AxelSpringer"}
   - {handle: "@tesla", note: "Tesla events, shareholder meetings"}
   - {handle: "@SpaceX"}
   - {handle: "@NVIDIA", note: "Jensen Huang keynotes"}
@@ -40,6 +44,15 @@ official:
   - {handle: "@Dropbox"}
   - {handle: "@anduril"}
 show:
+  - {handle: "@ComputerHistory", note: "oral histories: Jobs, Gates, Ellison..."}
+  - {handle: "@allthingsd", note: "D conference: Jobs, Gates, Bezos"}
+  - {handle: "@CharlieRose", note: "Charlie Rose interview archive"}
+  - {handle: "@SXSW"}
+  - {handle: "@MIT"}
+  - {handle: "@Harvard"}
+  - {handle: "@CambridgeUniversity"}
+  - {handle: "@kelloggschool"}
+  - {handle: "@BBCHARDtalk"}
   - {handle: "@tombilyeu", note: "Impact Theory: real interviews under clickbait titles; commentary caught by rules"}
   - {handle: "@lexfridman"}
   - {handle: "@allin", note: "Chamath credited only when named: summit talks are hosted by others"}
@@ -77,6 +90,7 @@ show:
   - {handle: "@IndiaTodayConclave"}
   - {handle: "@NDTVProfitIndia"}
 news:
+  - {handle: "@TheVerge"}
   - {handle: "@TBPNLive", note: "daily tech news show; guest segments need an interview signal"}
   - {handle: "@VALUETAINMENT", note: "mostly commentary: needs interview signal"}
   - {handle: "@TechCrunch"}

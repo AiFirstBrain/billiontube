@@ -47,10 +47,22 @@ def channels_all(pool_by):
         c["hosts"] = [h if re.fullmatch(r"Q\d+", h) else by_name.get(h.lower()) for h in c.get("hosts", [])]
         c["hosts"] = [h for h in c["hosts"] if h]
     own = store.load("state/own_channels.json", {})
-    for cid, c in own.items():
+    import yaml
+    ov = yaml.safe_load((store.ROOT / "roster" / "overrides.yaml").read_text()) or {}
+    skip_people = set(ov.get("skip_own_channel", []) or [])
+    skip_desc = re.compile(r"football|soccer|cricketer|boxer|wrestler|politician|governor|senator|secretary of|minister|singer|musician|rapper|songwriter|\bband\b|youtuber|"
+                           r"actor|actress|footballer|athlete|basketball|tennis|golfer|racing driver|model\b", re.I)
+    for cid, c in list(own.items()):
+        hosts = [h for h in c.get("hosts", []) if h in pool_by]
+        # A person's own channel is only useful when they're a business voice; artists' and politicians'
+        # channels are performances and campaigns.
+        if not hosts or set(hosts) & skip_people or re.search(r"VEVO|- Topic|Governor|Senator", c.get("title", "")) or \
+                any(skip_desc.search(pool_by[h].get("desc") or "") for h in hosts):
+            continue
+        c = dict(c, hosts=hosts, own=True)
         if cid in chans:
             chans[cid]["hosts"] = list(dict.fromkeys(chans[cid].get("hosts", []) + c["hosts"]))
-            chans[cid]["tier"] = "official" if chans[cid]["tier"] != "official" else "official"
+            chans[cid]["tier"] = "official"
         else:
             chans[cid] = c
     return chans
@@ -245,6 +257,8 @@ def process(items, pool, pool_by, chans):
         rec["people"], rec["reason"], rec["added"] = people, reason, TODAY
         if it.get("searched_for"):
             rec["found_by"] = "search"
+        if c.get("own") and status == "review":
+            status, reason = "reject", "own channel: only clear, titled appearances are kept"
         if status == "approve" and tier != "official" and any(q in matcher.obscure for q in people):
             status, rec["reason"] = "review", reason + " · less-known name: check it is the right person"
         if not rec["embeddable"] and status == "approve":
@@ -256,6 +270,19 @@ def process(items, pool, pool_by, chans):
             review[vid] = rec
         elif status == "reject":
             rejected[vid] = {"t": rec["title"][:120], "c": rec["channel"], "r": reason, "d": TODAY}
+    # A billionaire's own channel can hold thousands of uploads. Credit at most HOST_CAP host-only
+    # approvals per channel (most viewed first) so one person can't flood the site.
+    HOST_CAP = 20
+    per = {}
+    own_ids = {cid for cid, c in chans.items() if c.get("own")}
+    for v in videos.values():
+        if v["channel_id"] in own_ids and not v.get("reviewed"):
+            per.setdefault(v["channel_id"], []).append(v)
+    for cid, vs in per.items():
+        vs.sort(key=lambda v: -v["views"])
+        for v in vs[HOST_CAP:]:
+            videos.pop(v["id"], None)
+            stats["approve"] -= 1
     print("triage:", stats, file=sys.stderr)
     store.save("videos.json", list(videos.values()))
     store.save("review_queue.json", list(review.values()))

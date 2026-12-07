@@ -16,10 +16,19 @@ exclude:
   - Q187447    # Pablo Escobar (fortune from drug trafficking)
   - Q11860     # Silvio Berlusconi (prime minister)
   - Q152378    # Ismail Haniyeh
+  - Q19840320  # Guo Wengui (convicted of fraud, 2024)
+  - Q202339    # Vadim Rabinovich (politician; channel is political)
   - Q306       # Sebastián Piñera (president)
   - Q57492     # Ali Khamenei
   - Q1572285   # Yevgeny Prigozhin
   - Q1872970   # "Luca Ferrari": this QID is a 17th-century painter, mislinked in a list
+# skip_own_channel: people whose own YouTube channel is mostly politics/campaigning (their other videos still count)
+skip_own_channel:
+  - Q27881473  # Vivek Ramaswamy
+  - Q4442359   # German Sterligov
+  - Q664097    # Ricardo Salinas Pliego
+  - Q716830    # Terry Gou (campaign livestreams)
+  - Q138543331 # Rick Jackson (governor campaign)
 # include: people kept even though the automatic politician/royalty filter would drop them
 include:
   - Q2685      # Arnold Schwarzenegger (actor/entrepreneur; former governor)

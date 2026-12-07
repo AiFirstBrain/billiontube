@@ -249,7 +249,7 @@ queue that is cleared weekly. Transcripts are never scraped.</p>
 quarter for likes per view but the bottom half for views. <b>Evergreen</b> is older than 3 years and still in the top 20% for views/day.
 <b>Like ratio</b> is likes per view. YouTube no longer publishes dislikes.</p>
 <h2>Update schedule</h2>
-<p>A GitHub Actions job runs every day at 02:30 UTC. It checks every curated channel's feed, runs up to 80 searches (Rising Suns first),
+<p>A GitHub Actions job runs every day at 08:10 UTC (13:40 IST). It checks every curated channel's feed, runs up to 80 searches (Rising Suns first),
 refreshes the statistics of every stored video (each figure is never more than 30 days old) and removes videos that have
 disappeared from YouTube. A weekly digest is written every Monday.</p>
 <h2>Privacy</h2>

@@ -5798,7 +5798,8 @@
     "television producer"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Ted_Turner",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q57655",
@@ -8054,6 +8055,14 @@
      "date": "",
      "source": "Wikipedia: Category:British billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:British_billionaires"
+    },
+    {
+     "usd": 1000000000.0,
+     "amount": 1000000000.0,
+     "ccy": "USD",
+     "date": "2009",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aga_Khan_IV&oldid=1388329856"
     }
    ],
    "human": true,
@@ -8087,7 +8096,8 @@
    "living": false,
    "labels_other": [
     "आगा खां चतुर्थ"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q233581",
@@ -10823,7 +10833,8 @@
     "Özlem Tureci"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/%C3%96zlem_T%C3%BCreci",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q467215",
@@ -11859,6 +11870,14 @@
      "date": "",
      "source": "Wikipedia: Category:German billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:German_billionaires"
+    },
+    {
+     "usd": 7220000000.0,
+     "amount": 7220000000.0,
+     "ccy": "USD",
+     "date": "2022",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Uğur_Şahin&oldid=1380656771"
     }
    ],
    "human": true,
@@ -11881,7 +11900,8 @@
    "living": true,
    "labels_other": [
     "ऊर शाहीन"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q356351",
@@ -13123,7 +13143,8 @@
     "programmer"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Bill_Joy",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q739315",
@@ -17251,6 +17272,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 2500000000.0,
+     "amount": 2500000000.0,
+     "ccy": "USD",
+     "date": "2020",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Brian_Acton&oldid=1370456232"
     }
    ],
    "human": true,
@@ -17267,7 +17296,8 @@
    "living": true,
    "labels_other": [
     "ब्रायन एक्टन"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q7612894",
@@ -29466,7 +29496,8 @@
     "Glenn Russell Dubin"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Glenn_Dubin",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q14949405",
@@ -29492,7 +29523,8 @@
     "inventor"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Noubar_Afeyan",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q719679",
@@ -31969,7 +32001,8 @@
     "venture capitalist"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Arthur_Rock",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q10364008",
@@ -34563,7 +34596,8 @@
     "presenter"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Yang_Lan",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q2546985",
@@ -49253,7 +49287,8 @@
     "Thomas Scott Kaplan"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Thomas_Kaplan",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q13540150",
@@ -63404,7 +63439,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Ted_Waitt",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q11685391",
@@ -63571,7 +63607,8 @@
     "Cao Xingcheng"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Robert_Tsao",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q8997986",
@@ -73730,7 +73767,8 @@
     "Donald Baird Marron"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Donald_B._Marron_Sr.",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q506267",
@@ -106187,6 +106225,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 1200000000.0,
+     "amount": 1200000000.0,
+     "ccy": "USD",
+     "date": "2021",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Matthew_Roszak&oldid=1344622360"
     }
    ],
    "human": true,
@@ -106197,7 +106243,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Matthew_Roszak",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q55631675",

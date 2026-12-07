@@ -70,7 +70,7 @@ python pipeline/serve.py                          # http://localhost:8000
 
 ## Daily automation
 
-`.github/workflows/daily.yml` runs at 02:30 UTC (08:00 IST). It runs `update.py daily`, then `refresh.py`, `build.py` and `embed.py`,
+`.github/workflows/daily.yml` runs at 08:10 UTC (13:40 IST), right after the YouTube search quota resets. It runs `update.py daily`, then `refresh.py`, `build.py` and `embed.py`,
 and commits the results. Cloudflare Pages is connected to the repo and redeploys on every commit. On Sundays it also
 refreshes the billionaire pool from Wikipedia and Wikidata. You can start it by hand from the Actions tab.
 

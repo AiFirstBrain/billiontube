@@ -41,13 +41,18 @@ pipeline/rules.py first. Then:
    one-sentence factual summary (<=30 words) from the title and description only: who speaks,
    where, and the stated topics. No opinions, no invented claims. Save to data/summaries.json.
 
-5. Rising Suns: read data/rising_suns_scores.json and the Rising Suns page. Add obviously missing
+5. Catalog audit (monthly is enough): group data/videos.json by person and have subagents list
+   videos to remove where the speaker is a different person with the same name, the person is only
+   discussed, it was uploaded after their death and isn't archival, or it is a performance, clip or
+   campaign video. Remove them into data/rejected.json with reason "audit: ...".
+
+6. Rising Suns: read data/rising_suns_scores.json and the Rising Suns page. Add obviously missing
    new billionaires to rising_suns.yaml `boost`, and anyone wrongly included to `exclude`.
 
-6. Check channels: if a channel keeps producing rejected items, move it to a lower tier or
+7. Check channels: if a channel keeps producing rejected items, move it to a lower tier or
    remove it in data/channels.yaml. Add good new channels you noticed.
 
-7. Rebuild: `python pipeline/build.py && python pipeline/embed.py`. Commit with message
+8. Rebuild: `python pipeline/build.py && python pipeline/embed.py`. Commit with message
    "Weekly review YYYY-MM-DD" and push. Report: approved/rejected counts, new people, and
    anything that needs a human decision.
 ```

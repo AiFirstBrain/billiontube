@@ -1,9 +1,10 @@
 name: daily-update
-# Runs every day at 02:30 UTC (08:00 IST); can also be started by hand
+# Runs every day at 08:10 UTC (13:40 IST), just after YouTube's daily search quota resets at
+# midnight Pacific; can also be started by hand
 # (Actions tab -> daily-update -> Run workflow).
 on:
   schedule:
-    - cron: "30 2 * * *"
+    - cron: "10 8 * * *"
   workflow_dispatch:
     inputs:
       mode:

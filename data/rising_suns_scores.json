@@ -1,6 +1,6 @@
 {
  "Q305177": {
-  "score": 0.796,
+  "score": 0.8,
   "rising": true
  },
  "Q21712134": {
@@ -12,7 +12,7 @@
   "rising": false
  },
  "Q5284": {
-  "score": 0.262,
+  "score": 0.0,
   "rising": false
  },
  "Q55174": {
@@ -24,11 +24,11 @@
   "rising": false
  },
  "Q20684647": {
-  "score": 0.522,
+  "score": 0.525,
   "rising": true
  },
  "Q92759": {
-  "score": 0.277,
+  "score": 0.28,
   "rising": false
  },
  "Q450628": {
@@ -36,7 +36,7 @@
   "rising": false
  },
  "Q1521908": {
-  "score": 0.757,
+  "score": 0.761,
   "rising": true
  },
  "Q18352311": {
@@ -48,11 +48,11 @@
   "rising": false
  },
  "Q16233063": {
-  "score": 0.653,
+  "score": 0.656,
   "rising": true
  },
  "Q7146257": {
-  "score": 0.521,
+  "score": 0.525,
   "rising": true
  },
  "Q15439301": {
@@ -76,12 +76,12 @@
   "rising": false
  },
  "Q62882": {
-  "score": 0.507,
+  "score": 0.51,
   "rising": true
  },
  "Q134516712": {
   "score": 0.32,
-  "rising": true
+  "rising": false
  },
  "Q64705310": {
   "score": 1.0,
@@ -96,11 +96,11 @@
   "rising": true
  },
  "Q36215": {
-  "score": 0.367,
+  "score": 0.368,
   "rising": true
  },
  "Q119721378": {
-  "score": 0.874,
+  "score": 0.875,
   "rising": true
  },
  "Q50505362": {
@@ -108,11 +108,11 @@
   "rising": true
  },
  "Q318503": {
-  "score": 0.3,
+  "score": 0.302,
   "rising": false
  },
  "Q7836291": {
-  "score": 0.227,
+  "score": 0.231,
   "rising": false
  },
  "Q136774101": {
@@ -148,11 +148,11 @@
   "rising": false
  },
  "Q19560940": {
-  "score": 0.556,
+  "score": 0.559,
   "rising": true
  },
  "Q4963341": {
-  "score": 0.478,
+  "score": 0.483,
   "rising": true
  },
  "Q19560551": {
@@ -176,7 +176,7 @@
   "rising": false
  },
  "Q98115159": {
-  "score": 0.937,
+  "score": 0.905,
   "rising": true
  },
  "Q15109625": {
@@ -184,7 +184,7 @@
   "rising": false
  },
  "Q317521": {
-  "score": 0.286,
+  "score": 0.288,
   "rising": false
  },
  "Q738005": {
@@ -200,7 +200,7 @@
   "rising": false
  },
  "Q3018737": {
-  "score": 0.454,
+  "score": 0.459,
   "rising": true
  },
  "Q335552": {
@@ -208,7 +208,7 @@
   "rising": false
  },
  "Q7034852": {
-  "score": 0.274,
+  "score": 0.279,
   "rising": false
  },
  "Q61109081": {
@@ -224,7 +224,7 @@
   "rising": false
  },
  "Q105729183": {
-  "score": 0.738,
+  "score": 0.743,
   "rising": false
  },
  "Q55138692": {
@@ -240,19 +240,19 @@
   "rising": true
  },
  "Q194419": {
-  "score": 0.264,
+  "score": 0.266,
   "rising": false
  },
  "Q7297378": {
-  "score": 0.256,
+  "score": 0.258,
   "rising": false
  },
  "Q552465": {
-  "score": 0.26,
+  "score": 0.262,
   "rising": false
  },
  "Q3195170": {
-  "score": 0.254,
+  "score": 0.257,
   "rising": false
  },
  "Q1225": {
@@ -284,11 +284,11 @@
   "rising": false
  },
  "Q1586871": {
-  "score": 0.582,
+  "score": 0.584,
   "rising": true
  },
  "Q312556": {
-  "score": 0.315,
+  "score": 0.316,
   "rising": false
  },
  "Q16734050": {
@@ -316,11 +316,11 @@
   "rising": false
  },
  "Q901670": {
-  "score": 0.526,
+  "score": 0.529,
   "rising": true
  },
  "Q6160001": {
-  "score": 0.335,
+  "score": 0.337,
   "rising": true
  },
  "Q16194176": {
@@ -344,8 +344,8 @@
   "rising": false
  },
  "Q705525": {
-  "score": 0.205,
-  "rising": false
+  "score": 0.45,
+  "rising": true
  },
  "Q4745214": {
   "score": 0.0,
@@ -355,12 +355,8 @@
   "score": 0.0,
   "rising": false
  },
- "Q26876": {
-  "score": 0.115,
-  "rising": false
- },
  "Q6777103": {
-  "score": 0.235,
+  "score": 0.238,
   "rising": false
  },
  "Q215506": {
@@ -373,10 +369,6 @@
  },
  "Q357468": {
   "score": 0.0,
-  "rising": false
- },
- "Q36159": {
-  "score": 0.09,
   "rising": false
  },
  "Q370217": {
@@ -400,7 +392,11 @@
   "rising": false
  },
  "Q9079904": {
-  "score": 0.269,
+  "score": 0.271,
+  "rising": false
+ },
+ "Q36159": {
+  "score": 0.09,
   "rising": false
  },
  "Q42574": {
@@ -408,7 +404,7 @@
   "rising": false
  },
  "Q112629173": {
-  "score": 0.927,
+  "score": 0.928,
   "rising": true
  },
  "Q4273954": {
@@ -428,7 +424,7 @@
   "rising": false
  },
  "Q1557944": {
-  "score": 0.261,
+  "score": 0.263,
   "rising": false
  },
  "Q12071778": {
@@ -452,8 +448,8 @@
   "rising": false
  },
  "Q463877": {
-  "score": 0.2,
-  "rising": false
+  "score": 0.374,
+  "rising": true
  },
  "Q922169": {
   "score": 0.2,
@@ -468,19 +464,15 @@
   "rising": false
  },
  "Q918376": {
-  "score": 0.366,
+  "score": 0.37,
   "rising": true
- },
- "Q170419": {
-  "score": 0.0,
-  "rising": false
  },
  "Q134183": {
   "score": 0.0,
   "rising": false
  },
  "Q38222": {
-  "score": 0.257,
+  "score": 0.259,
   "rising": false
  },
  "Q562917": {
@@ -504,15 +496,15 @@
   "rising": false
  },
  "Q293365": {
-  "score": 0.554,
-  "rising": true
+  "score": 0.2,
+  "rising": false
  },
  "Q1359151": {
   "score": 0.2,
   "rising": false
  },
  "Q14086": {
-  "score": 0.413,
+  "score": 0.416,
   "rising": true
  },
  "Q6103950": {
@@ -523,24 +515,16 @@
   "score": 0.0,
   "rising": false
  },
- "Q265852": {
-  "score": 0.2,
-  "rising": false
- },
  "Q16189531": {
   "score": 0.0,
   "rising": false
  },
- "Q336520": {
-  "score": 0.0,
-  "rising": false
- },
- "Q8877": {
-  "score": 0.529,
-  "rising": true
- },
  "Q749887": {
   "score": 0.015,
+  "rising": false
+ },
+ "Q336520": {
+  "score": 0.0,
   "rising": false
  },
  "Q7612894": {
@@ -555,14 +539,6 @@
   "score": 0.0,
   "rising": false
  },
- "Q1137062": {
-  "score": 0.0,
-  "rising": false
- },
- "Q9535": {
-  "score": 0.2,
-  "rising": false
- },
  "Q7876966": {
   "score": 0.0,
   "rising": false
@@ -572,11 +548,15 @@
   "rising": false
  },
  "Q23761601": {
-  "score": 0.814,
+  "score": 0.816,
   "rising": true
  },
+ "Q9535": {
+  "score": 0.2,
+  "rising": false
+ },
  "Q55800": {
-  "score": 0.32,
+  "score": 0.321,
   "rising": false
  },
  "Q36153": {
@@ -596,10 +576,14 @@
   "rising": false
  },
  "Q607": {
-  "score": 0.253,
+  "score": 0.256,
   "rising": false
  },
  "Q298547": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q170419": {
   "score": 0.0,
   "rising": false
  },
@@ -620,7 +604,7 @@
   "rising": true
  },
  "Q47464392": {
-  "score": 0.535,
+  "score": 0.539,
   "rising": true
  },
  "Q3181628": {
@@ -628,7 +612,7 @@
   "rising": false
  },
  "Q5107961": {
-  "score": 0.283,
+  "score": 0.286,
   "rising": false
  },
  "Q90959587": {
@@ -640,7 +624,7 @@
   "rising": false
  },
  "Q23939846": {
-  "score": 0.28,
+  "score": 0.285,
   "rising": false
  },
  "Q23761814": {
@@ -676,7 +660,7 @@
   "rising": false
  },
  "Q102649624": {
-  "score": 0.769,
+  "score": 0.77,
   "rising": true
  },
  "Q50358648": {
@@ -684,11 +668,11 @@
   "rising": true
  },
  "Q50082669": {
-  "score": 0.483,
+  "score": 0.485,
   "rising": true
  },
  "Q140068658": {
-  "score": 0.172,
+  "score": 0.176,
   "rising": false
  },
  "Q1066551": {
@@ -720,7 +704,7 @@
   "rising": false
  },
  "Q107414226": {
-  "score": 0.506,
+  "score": 0.509,
   "rising": true
  },
  "Q69873545": {
@@ -748,15 +732,11 @@
   "rising": false
  },
  "Q32885488": {
-  "score": 0.193,
+  "score": 0.197,
   "rising": false
  },
  "Q5132528": {
   "score": 0.2,
-  "rising": false
- },
- "Q7807093": {
-  "score": 0.0,
   "rising": false
  },
  "Q21062607": {
@@ -772,7 +752,7 @@
   "rising": false
  },
  "Q1301476": {
-  "score": 0.455,
+  "score": 0.458,
   "rising": true
  },
  "Q67225000": {
@@ -780,7 +760,7 @@
   "rising": false
  },
  "Q90005": {
-  "score": 0.286,
+  "score": 0.288,
   "rising": false
  },
  "Q20962718": {
@@ -808,7 +788,7 @@
   "rising": false
  },
  "Q9614196": {
-  "score": 0.378,
+  "score": 0.382,
   "rising": true
  },
  "Q5217973": {
@@ -908,7 +888,7 @@
   "rising": false
  },
  "Q5218235": {
-  "score": 0.442,
+  "score": 0.446,
   "rising": true
  },
  "Q107071509": {
@@ -932,7 +912,7 @@
   "rising": false
  },
  "Q136480349": {
-  "score": 0.969,
+  "score": 0.973,
   "rising": true
  },
  "Q6228096": {
@@ -953,10 +933,6 @@
  },
  "Q933721": {
   "score": 0.2,
-  "rising": false
- },
- "Q76183501": {
-  "score": 0.175,
   "rising": false
  },
  "Q6833106": {
@@ -1007,9 +983,17 @@
   "score": 0.0,
   "rising": false
  },
+ "Q26876": {
+  "score": 0.115,
+  "rising": false
+ },
  "Q83287": {
   "score": 0.13,
   "rising": false
+ },
+ "Q8877": {
+  "score": 0.529,
+  "rising": true
  },
  "Q9671": {
   "score": 0.015,
@@ -1035,6 +1019,10 @@
   "score": 0.045,
   "rising": false
  },
+ "Q1137062": {
+  "score": 0.0,
+  "rising": false
+ },
  "Q6078": {
   "score": 0.0,
   "rising": false
@@ -1045,6 +1033,10 @@
  },
  "Q62766": {
   "score": 0.305,
+  "rising": false
+ },
+ "Q265852": {
+  "score": 0.2,
   "rising": false
  },
  "Q55114633": {
@@ -1075,6 +1067,10 @@
   "score": 0.28,
   "rising": false
  },
+ "Q7807093": {
+  "score": 0.0,
+  "rising": false
+ },
  "Q1508188": {
   "score": 0.2,
   "rising": false
@@ -1085,6 +1081,10 @@
  },
  "Q2427296": {
   "score": 0.2,
+  "rising": false
+ },
+ "Q76183501": {
+  "score": 0.179,
   "rising": false
  },
  "Q4766106": {
@@ -1133,6 +1133,190 @@
  },
  "Q2685": {
   "score": 0.0,
+  "rising": false
+ },
+ "Q49819": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q3181165": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q296647": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q3066193": {
+  "score": 0.275,
+  "rising": false
+ },
+ "Q25189455": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q14949405": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q16189009": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q1394965": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q8061829": {
+  "score": 0.326,
+  "rising": false
+ },
+ "Q7211799": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q8564253": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q8998330": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q21153567": {
+  "score": 0.23,
+  "rising": false
+ },
+ "Q5226199": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q16132585": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q106041977": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q8926583": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q3157158": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q2505089": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q92379963": {
+  "score": 0.005,
+  "rising": false
+ },
+ "Q7154092": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q15778935": {
+  "score": 0.03,
+  "rising": false
+ },
+ "Q33092670": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q215284": {
+  "score": 0.01,
+  "rising": false
+ },
+ "Q47005455": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q12988436": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q5232332": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q16924425": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q19538950": {
+  "score": 0.285,
+  "rising": false
+ },
+ "Q104804477": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q6769848": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q4800159": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q65344": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q335047": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q6381629": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q7791441": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q7693845": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q4096251": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q42666281": {
+  "score": 0.04,
+  "rising": false
+ },
+ "Q8048424": {
+  "score": 0.01,
+  "rising": false
+ },
+ "Q7143985": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q321125": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q6511841": {
+  "score": 0.2,
+  "rising": false
+ },
+ "Q557305": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q4964404": {
+  "score": 0.0,
+  "rising": false
+ },
+ "Q7489980": {
+  "score": 0.2,
   "rising": false
  }
 }
