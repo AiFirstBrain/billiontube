@@ -18,7 +18,7 @@ REJECT_TITLE = re.compile(r"""(
   \bstock\ (price|forecast)\b | \bpredicts?\b.*\bcrash\b | \bshorts?\b\s*$ | \btrailer\b | \bteaser\b |
   \bclip\ ?\#?\d+\b | \bpart\ \d+\ of\ \d+\b | \bfunny\b | \broast(ed|s)?\b | \bmeme\b | \bimpersonat |
   \bexposed\b | \bcouldn.?t\ believe\b | \bdestroy(s|ed)\b | \bshocking\b | \btruth\ about\b | \byou\ won.?t\ believe\b |
-  \bis\ finished\b | \bjust\ (did|said|revealed|admitted)\b | \bleaked\b | ,\s*more\s*(\||$) | \bthe\ takeout\b | \btakeaways?\b | \bbreaks?\ silence\b | \bwhat\ happened\ to\b |
+  \bis\ finished\b | \bjust\ (did|said|revealed|admitted)\b | \bleaked\b | ,\s*more\s*(\||$) | \bthe\ takeout\b | \bwhat\ to\ know\b | \bprepares?\ (for|to)\b | \bahead\ of\b | \bpreview\b | \bexplainer\b | \brecap\b | \bhere.?s\ (what|why|how)\b | \bwhat\ (he|she)\ said\b | \btakeaways?\b | \bbreaks?\ silence\b | \bwhat\ happened\ to\b |
   \bदेखिए\b | \bकहानी\b
 )""", re.I | re.X)
 

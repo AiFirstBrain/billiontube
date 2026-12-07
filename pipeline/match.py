@@ -24,6 +24,10 @@ def name_variants(person):
     famous = person.get("sitelinks", 0) >= 30
     names = {person["name"]}
     for a in person.get("aliases", []) or []:
+        toks_ = a.split()
+        # skip "M. Gates"-style aliases: an initial plus a surname collides with relatives and namesakes
+        if len(toks_) == 2 and re.fullmatch(r"[A-Z]\.?", toks_[0]):
+            continue
         if len(a) >= 5 and (" " in a.strip() or not a.isascii()):
             names.add(a)
     for a in person.get("labels_other", []) or []:
@@ -80,6 +84,7 @@ class Matcher:
                     self.surname[sn] = p["qid"]
         self.maxn = min(self.maxn, 7)
         self.lowfame = {p["qid"] for p in people if p.get("sitelinks", 0) < 40}
+        self.obscure = {p["qid"] for p in people if p.get("sitelinks", 0) < 10}   # name-collision risk
 
     def find(self, text, with_pos=False):
         """Ordered list of (qid, how[, pos]) with how in {full, surname}."""

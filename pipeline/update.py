@@ -211,7 +211,7 @@ def process(items, pool, pool_by, chans):
         rec["people"], rec["reason"], rec["added"] = people, reason, TODAY
         if it.get("searched_for"):
             rec["found_by"] = "search"
-        if status == "approve" and any(q in matcher.lowfame for q in people):
+        if status == "approve" and tier != "official" and any(q in matcher.obscure for q in people):
             status, rec["reason"] = "review", reason + " · less-known name: check it is the right person"
         if not rec["embeddable"] and status == "approve":
             status, rec["reason"] = "review", reason + " · not embeddable"
