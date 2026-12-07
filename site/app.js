@@ -158,7 +158,9 @@ function placeStage(slide) {
   const stage = $("#sstage"), box = slide && $(".splayer", slide), wrap = $("#swrap");
   if (!stage || !box || !wrap) return;
   const r = box.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-  Object.assign(stage.style, { left: (r.left - w.left) + "px", top: (r.top - w.top) + "px", width: r.width + "px", height: r.height + "px" });
+  const pos = { left: (r.left - w.left) + "px", top: (r.top - w.top) + "px", width: r.width + "px", height: r.height + "px" };
+  Object.assign(stage.style, pos);
+  const sh = $("#sshield"); if (sh) Object.assign(sh.style, pos);
 }
 async function playShort(slide) {
   const id = slide.dataset.id; if (curShort === id) return; curShort = id;
@@ -198,7 +200,7 @@ function shortsFeed(list, start) {
   const f = readFilters();
   ytPlayer = null; curShort = null;
   main.innerHTML = `<div class="chips schips"><button class="chip ${!f.person ? "on" : ""}" data-sperson="">All</button>${top.map(p => `<button class="chip ${f.person === p.q ? "on" : ""}" data-sperson="${p.q}">${esc(p.n)}</button>`).join("")}</div>
-    <div class="swrap" id="swrap"><div class="sstage" id="sstage"></div><button class="sunmute" id="sunmute" data-sound>🔇 Tap to unmute</button><div class="sfeed" id="sfeed">${list.map((x, k) => {
+    <div class="swrap" id="swrap"><div class="sstage" id="sstage"></div><div class="sshield" id="sshield" aria-label="Swipe up or down for the next short, tap to pause"></div><button class="sunmute" id="sunmute" data-sound>🔇 Tap to unmute</button><div class="sfeed" id="sfeed">${list.map((x, k) => {
       const p = x.p.map(q => P[q]).filter(Boolean);
       const full = x.f && byId.get(x.f);
       return `<section class="slide" data-id="${x.i}" data-k="${k}"><div class="sbox">
@@ -214,12 +216,30 @@ function shortsFeed(list, start) {
   const feed = $("#sfeed");
   // The video sits under a non-interactive layer so swipes always scroll the feed. Our own controls:
   // tap the video = unmute (if muted) or pause/play.
-  feed.addEventListener("click", e => {
-    if (e.target.closest("a,button")) return;
+  const tapVideo = () => {
     if (!ytPlayer || !ytPlayer.getPlayerState) return;
     if (isMuted()) return unmuteNow();
     ytPlayer.getPlayerState() === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+  };
+  const step = d => {
+    const k = Math.round(feed.scrollTop / feed.clientHeight) + d;
+    feed.scrollTo({ top: Math.max(0, k) * feed.clientHeight, behavior: "smooth" });
+  };
+  feed.addEventListener("click", e => { if (!e.target.closest("a,button")) tapVideo(); });
+  // A transparent shield sits over the video and handles gestures itself, because a YouTube iframe
+  // swallows touches on phones. Swipe = next/previous short, tap = unmute or pause/play.
+  const shield = $("#sshield");
+  let y0 = null, t0 = 0;
+  shield.addEventListener("pointerdown", e => { y0 = e.clientY; t0 = Date.now(); shield.setPointerCapture?.(e.pointerId); });
+  shield.addEventListener("pointerup", e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0; y0 = null;
+    if (Math.abs(dy) > 35) step(dy < 0 ? 1 : -1);
+    else if (Date.now() - t0 < 500) tapVideo();
   });
+  shield.addEventListener("pointercancel", () => { y0 = null; });
+  let wheelLock = 0;
+  shield.addEventListener("wheel", e => { e.preventDefault(); if (Date.now() - wheelLock < 450) return; wheelLock = Date.now(); step(e.deltaY > 0 ? 1 : -1); }, { passive: false });
   let t;
   feed.addEventListener("scroll", () => { $("#sstage").classList.add("moving"); clearTimeout(t); t = setTimeout(() => $("#sstage")?.classList.remove("moving"), 160); }, { passive: true });
   shortObs?.disconnect();
