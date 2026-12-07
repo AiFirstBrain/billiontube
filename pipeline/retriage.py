@@ -23,7 +23,8 @@ def main():
         th, mentions, head_other = m.roles(v["title"])
         legend = any(by.get(q, {}).get("legend") for q, _ in th)
         hosts = [h for h in c.get("hosts", []) if h in by]
-        status, people, reason = rules.triage(v, th, [], v["tier"], hosts, legend, mentions, head_other)
+        status, people, reason = rules.triage(v, th, [], v["tier"], hosts, legend, mentions, head_other,
+                                              rules.died_cutoff([q for q, _ in th] or v["people"], by))
         if status == "approve" and v["tier"] != "official" and any(q in m.obscure for q in people):
             status = "review"
         if status == "approve":

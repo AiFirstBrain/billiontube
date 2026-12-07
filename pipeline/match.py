@@ -144,7 +144,7 @@ class Matcher:
         speakers, mentions = [], []
         for q, how, pos, end in hits:
             pre = flat[max(0, pos - 14):pos].lower()
-            topic_word = re.search(r"\b(on|about|vs\.?|versus|against|to|slams|blasts|praises|calls|says|responds to|reacts to|why|how|and his|meets?|with|does|did|is|can|will|what|for|of|from|inside|like|than|beat|beats|after|without|investigated|probed|sued|fired|blamed|attacked|criticized|criticises|criticizes|praised|thanks|backs|hires|meets with)\s+$", pre)
+            topic_word = re.search(r"\b(on|about|vs\.?|versus|against|to|slams|blasts|praises|calls|says|responds to|reacts to|why|how|and his|meets?|with|does|did|is|can|will|what|for|of|from|inside|like|than|beat|beats|after|without|changed|shaped|made|defined|remembering|remembers|honoring|tribute to|mourns|the life of|the story of|the mind of|the genius of|secrets of|the rise of|the fall of|biography of|investigated|probed|sued|fired|blamed|attacked|criticized|criticises|criticizes|praised|thanks|backs|hires|meets with)\s+$", pre)
             possessive = re.match(r"(?:'s|’s|')\s+\w", flat[end:end + 5]) is not None   # "Jensen Huang's testimony"
             if possessive:
                 topic_word = topic_word or True

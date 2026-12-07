@@ -132,7 +132,7 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 49
+  videos: 48
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q1521908
@@ -3017,26 +3017,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q4745214
   wikipedia: https://en.wikipedia.org/wiki/Morris_Chang
-- qid: Q918630
-  name: Charlie Munger
-  aliases:
-  - Charles T. Munger
-  - Charles Thomas Munger
-  - Charlie Thomas Munger
-  status: deceased
-  died: '2023-11-28'
-  net_worth_usd: 2600000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Charlie_Munger&oldid=1389934628
-  net_worth_date: ''
-  peak_net_worth_usd: 2600000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1924
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q918630
-  wikipedia: https://en.wikipedia.org/wiki/Charlie_Munger
 - qid: Q215506
   name: Jerry Seinfeld
   aliases:
@@ -3195,23 +3175,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q1137062
   wikipedia: https://en.wikipedia.org/wiki/Jack_Ma
-- qid: Q7286604
-  name: Rakesh Jhunjhunwala
-  aliases: []
-  status: deceased
-  died: '2022-08-14'
-  net_worth_usd: 9300000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Rakesh_Jhunjhunwala&oldid=1389689834
-  net_worth_date: ''
-  peak_net_worth_usd: 9300000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1960
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q7286604
-  wikipedia: https://en.wikipedia.org/wiki/Rakesh_Jhunjhunwala
 - qid: Q51665968
   name: Michelle Zatlyn
   aliases: []
@@ -3775,6 +3738,23 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q120765821
   wikipedia: https://en.wikipedia.org/wiki/Hemant_Taneja
+- qid: Q2685
+  name: Arnold Schwarzenegger
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1947
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q2685
+  wikipedia: https://en.wikipedia.org/wiki/Arnold_Schwarzenegger
 - qid: Q18352311
   name: Aneel Bhusri
   aliases: []
@@ -3899,6 +3879,26 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q472330
   wikipedia: https://en.wikipedia.org/wiki/Howard_Schultz
+- qid: Q918630
+  name: Charlie Munger
+  aliases:
+  - Charles T. Munger
+  - Charles Thomas Munger
+  - Charlie Thomas Munger
+  status: deceased
+  died: '2023-11-28'
+  net_worth_usd: 2600000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Charlie_Munger&oldid=1389934628
+  net_worth_date: ''
+  peak_net_worth_usd: 2600000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1924
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q918630
+  wikipedia: https://en.wikipedia.org/wiki/Charlie_Munger
 - qid: Q357468
   name: Guy Laliberté
   aliases:
@@ -4009,24 +4009,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q3124567
   wikipedia: https://en.wikipedia.org/wiki/Michael_Moritz
-- qid: Q19837
-  name: Steve Jobs
-  aliases:
-  - Steven Paul Jobs
-  status: deceased
-  died: '2011-10-05'
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Technology
-  self_made: true
-  birth_year: 1955
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q19837
-  wikipedia: https://en.wikipedia.org/wiki/Steve_Jobs
 - qid: Q328929
   name: Sean Parker
   aliases: []
@@ -4136,6 +4118,23 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q7876966
   wikipedia: https://en.wikipedia.org/wiki/Uday_Kotak
+- qid: Q7286604
+  name: Rakesh Jhunjhunwala
+  aliases: []
+  status: deceased
+  died: '2022-08-14'
+  net_worth_usd: 9300000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Rakesh_Jhunjhunwala&oldid=1389689834
+  net_worth_date: ''
+  peak_net_worth_usd: 9300000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1960
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q7286604
+  wikipedia: https://en.wikipedia.org/wiki/Rakesh_Jhunjhunwala
 - qid: Q2824374
   name: Adi Godrej
   aliases:

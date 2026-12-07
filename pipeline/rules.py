@@ -44,7 +44,10 @@ CONTROVERSY = re.compile(r"\b(apologi[sz]e[sd]?|denies|denied|accused|allegation
 CLIP = re.compile(r"\bclips?\b|\bhighlights?\b|\bshorts?\b", re.I)
 
 
-def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), head_other=False):
+ARCHIVAL = re.compile(r"\barchiv|\brare\b|\bfootage\b|\blost interview\b|\bvintage\b|\bnewsreel\b|\bclassic\b|\b(19\d\d|200\d|201\d)\b", re.I)
+
+
+def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), head_other=False, died=None):
     """v: dict with title, duration(sec), live (bool).
     title_hits/desc_hits: [(qid, how)].
     Returns (status, people[qid], reason)."""
@@ -64,6 +67,9 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
         return "reject", [], "no roster person named"
     if dur < 240 and not (tier == "archive" and is_legend):
         return "reject", [], f"under 4 min ({dur}s)"
+    # Uploaded well after the person died: only real archival footage can have them speaking.
+    if died and v["published"][:10] > died and tier != "archive" and not ARCHIVAL.search(t):
+        return "reject", [], "uploaded after their death and not archival: a video about them"
     if not title_hits and mentions and not host_qids:
         return "reject", [], "billionaire is mentioned in the title, not speaking"
     if CLIP.search(t) and dur < 1200:
@@ -119,3 +125,12 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
     if full_title and strong and dur >= 600:
         return "review", people, f"{base} · needs corroboration"
     return "reject", [], "unknown channel without strong interview signal"
+
+
+def died_cutoff(people_q, by):
+    """Latest death date + 30 days if EVERY person died, else None (ISO date string)."""
+    import datetime as _dt
+    ds = [by.get(q, {}).get("died") or "" for q in people_q]
+    if not ds or not all(len(d) >= 10 and d[:4].isdigit() for d in ds):
+        return None
+    return (_dt.date.fromisoformat(max(ds)[:10]) + _dt.timedelta(days=30)).isoformat()

@@ -51,6 +51,7 @@ show:
   - {handle: "@TheLoganBartlettShow"}
   - {handle: "@ycombinator"}
   - {handle: "@stanfordgsb"}
+  - {handle: "@stanford", note: "Stanford University: commencements, talks"}
   - {handle: "@eCorner"}
   - {handle: "@LennysPodcast"}
   - {handle: "@joerogan"}

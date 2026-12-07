@@ -208,7 +208,7 @@
   "rising": false
  },
  "Q7034852": {
-  "score": 0.275,
+  "score": 0.274,
   "rising": false
  },
  "Q61109081": {
@@ -772,7 +772,7 @@
   "rising": false
  },
  "Q1301476": {
-  "score": 0.456,
+  "score": 0.455,
   "rising": true
  },
  "Q67225000": {
@@ -1129,6 +1129,10 @@
  },
  "Q55760424": {
   "score": 0.295,
+  "rising": false
+ },
+ "Q2685": {
+  "score": 0.0,
   "rising": false
  }
 }

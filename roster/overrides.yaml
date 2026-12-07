@@ -20,6 +20,9 @@ exclude:
   - Q57492     # Ali Khamenei
   - Q1572285   # Yevgeny Prigozhin
   - Q1872970   # "Luca Ferrari": this QID is a 17th-century painter, mislinked in a list
+# include: people kept even though the automatic politician/royalty filter would drop them
+include:
+  - Q2685      # Arnold Schwarzenegger (actor/entrepreneur; former governor)
 people: {}
 # people:
 #   Q317521: {aliases_add: ["Musk"], industry: Technology, self_made: true}

@@ -1282,5 +1282,18 @@
   "note": "",
   "lang": "",
   "raw": false
+ },
+ "@stanford": {
+  "handle": "@stanford",
+  "tier": "show",
+  "id": "UC-EnprmCZ3OXyAoG7vjVNCA",
+  "title": "Stanford",
+  "uploads": "UU-EnprmCZ3OXyAoG7vjVNCA",
+  "subs": 2220000,
+  "videos": 4244,
+  "hosts": [],
+  "note": "Stanford University: commencements, talks",
+  "lang": "",
+  "raw": false
  }
 }

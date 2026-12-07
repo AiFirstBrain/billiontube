@@ -239,7 +239,8 @@ def process(items, pool, pool_by, chans):
         legend = any(pool_by.get(q, {}).get("legend") for q, _ in th + it["_dh"])
         early = {q for q, _ in matcher.find((it.get("description") or "")[:300])}
         dh = [] if head_other else [x for x in it["_dh"] if x[0] not in mentions and x[0] in early]
-        status, people, reason = rules.triage(rec, th, dh, tier, c.get("hosts", []), legend, mentions, head_other)
+        status, people, reason = rules.triage(rec, th, dh, tier, c.get("hosts", []), legend, mentions, head_other,
+                                              rules.died_cutoff([q for q, _ in th] or [q for q, _ in dh], pool_by))
         stats[status] += 1
         rec["people"], rec["reason"], rec["added"] = people, reason, TODAY
         if it.get("searched_for"):
