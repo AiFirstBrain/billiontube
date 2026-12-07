@@ -145,7 +145,9 @@ class Matcher:
         for q, how, pos, end in hits:
             pre = flat[max(0, pos - 14):pos].lower()
             topic_word = re.search(r"\b(on|about|vs\.?|versus|against|to|slams|blasts|praises|calls|says|responds to|reacts to|why|how|and his|meets?|with|does|did|is|can|will|what|for|of|from|inside|like|than|beat|beats|after|without|changed|shaped|made|defined|remembering|remembers|honoring|tribute to|mourns|the life of|the story of|the mind of|the genius of|secrets of|the rise of|the fall of|biography of|investigated|probed|sued|fired|blamed|attacked|criticized|criticises|criticizes|praised|thanks|backs|hires|meets with)\s+$", pre)
-            possessive = re.match(r"(?:'s|’s|')\s+\w", flat[end:end + 5]) is not None   # "Jensen Huang's testimony"
+            possessive = re.match(r"(?:'s|’s|')\s+\w", flat[end:end + 5]) is not None   # "Musk's pay package" = topic
+            if possessive and re.match(r"(?:'s|’s|')\s+(?:(?:19|20)\d\d\s+)?(?:\w+\s+){0,2}?(address|speech|keynote|interview|talk|lecture|remarks|commencement|conversation|podcast|q&a|fireside|testimony|opening statement|presentation)\b", flat[end:end + 60], re.I):
+                possessive = False   # "Steve Jobs' 2005 Stanford Commencement Address" = he speaks
             if possessive:
                 topic_word = topic_word or True
             in_head = head_end >= 0 and pos < head_end and not topic_word
