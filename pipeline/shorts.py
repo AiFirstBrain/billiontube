@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import store, rules, yt
 
 MAX_SEC = 180
-CAP_PER_CHANNEL = 30
+CAP_PER_CHANNEL = 150
 SHORT_REJECT = re.compile(r"motivat|sigma|mindset|success (rules|tips)|\bedit\b|\bai voice|\breact|\bmeme\b|\bfunny\b|"
                           r"\bprank\b|\bchallenge\b|giveaway|\bwarns?\b|\bshocking\b|\bexposed\b|\bnet worth\b|"
                           r"\blifestyle\b|\bmansion\b|\btrailer\b|\bteaser\b|\bpromo\b|\bad\b|\bcommercial\b|"

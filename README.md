@@ -36,7 +36,10 @@ Built in the spirit of [HackerTube](https://hackertube.org). It costs nothing to
    `official` (the person's or company's own channel), `show` (known podcasts, conferences and universities),
    `news` and `archive`. Billionaires' own channels listed on Wikidata (P2397) are added automatically as `official`.
    Each day the job reads every channel's free RSS feed and runs up to 80 `search.list` calls, rotating through
-   people with Rising Suns first. `update.py backfill` does a deep scan of uploads playlists.
+   people with the most famous business names and Rising Suns first. With the quota left over (about 5,000 units), it also walks
+   deeper into channel archives, picking up where the previous day stopped, so every curated channel's full history gets
+   covered over a few weeks. Outside channels earn trust: once one has 3 reviewed approvals, it is promoted to the "show" tier
+   (`data/state/promoted.json`), so its new uploads are checked automatically.
 3. **Triage without transcripts** (`pipeline/rules.py`). A video is **auto-approved** only when it comes from a trusted
    channel, exactly one roster person is named *as the speaker* in the title, and it runs at least 10 minutes. The title's
    structure separates speakers from people who are only mentioned: in "Guest: topics | Show" or "CEO on Elon Musk",

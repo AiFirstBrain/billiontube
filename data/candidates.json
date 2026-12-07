@@ -6256,6 +6256,14 @@
      "date": "",
      "source": "Wikipedia: Category:Czech billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Czech_billionaires"
+    },
+    {
+     "usd": 4040000000.0,
+     "amount": 4040000000.0,
+     "ccy": "USD",
+     "date": "2020",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Andrej_Babiš&oldid=1389303124"
     }
    ],
    "human": true,
@@ -6277,7 +6285,8 @@
     "Andrej Babis"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Andrej_Babi%C5%A1",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q318204",
@@ -7647,6 +7656,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 1200000000.0,
+     "amount": 1200000000.0,
+     "ccy": "USD",
+     "date": "2015",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vince_McMahon&oldid=1388420134"
     }
    ],
    "human": true,
@@ -7677,7 +7694,8 @@
    "living": true,
    "labels_other": [
     "विन्स मैकमोहन"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q44414",
@@ -7724,7 +7742,8 @@
    "living": true,
    "labels_other": [
     "ट्रे पार्कर"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q46930",
@@ -7805,6 +7824,14 @@
      "date": "",
      "source": "Wikipedia: Category:African-American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:African-American_billionaires"
+    },
+    {
+     "usd": 1000000000.0,
+     "amount": 1000000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tyler_Perry&oldid=1389643587"
     }
    ],
    "human": true,
@@ -7837,7 +7864,8 @@
    "living": true,
    "labels_other": [
     "टायलर पेरी"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q55174",
@@ -7944,7 +7972,8 @@
    "living": true,
    "labels_other": [
     "मैट स्टोन"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q333460",
@@ -9761,7 +9790,8 @@
     "writer"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Jimmy_Buffett",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q61237",
@@ -10229,6 +10259,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 2300000000.0,
+     "amount": 2300000000.0,
+     "ccy": "USD",
+     "date": "2026",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1389889877"
     }
    ],
    "human": true,
@@ -10247,7 +10285,8 @@
     "Steven Witkoff"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Steve_Witkoff",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q336520",
@@ -10789,7 +10828,8 @@
     "Francois-Henri Pinault"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Fran%C3%A7ois-Henri_Pinault",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q92379963",
@@ -10846,6 +10886,14 @@
      "date": "",
      "source": "Wikipedia: Category:Indian billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Indian_billionaires"
+    },
+    {
+     "usd": 3420000000.0,
+     "amount": 3420000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kiran_Mazumdar-Shaw&oldid=1389985150"
     }
    ],
    "human": true,
@@ -10866,7 +10914,8 @@
    "living": true,
    "labels_other": [
     "किरण मजूमदार-शॉ"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q381748",
@@ -11858,7 +11907,8 @@
     "entrepreneur"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Ren_Zhengfei",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q2505089",
@@ -12434,7 +12484,8 @@
     "Li Zhiying"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Jimmy_Lai",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q15737800",
@@ -15533,6 +15584,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 3300000000.0,
+     "amount": 3300000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Haim_Saban&oldid=1389095062"
     }
    ],
    "human": true,
@@ -15560,7 +15619,8 @@
     "Kussa Mahehi"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Haim_Saban",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q274309",
@@ -18106,7 +18166,8 @@
     "entrepreneur"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Michael_O%27Leary_(businessman)",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q1059613",
@@ -18761,7 +18822,8 @@
    "living": true,
    "labels_other": [
     "निक्लास ज़ेनस्ट्रोम"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q44870909",
@@ -22275,6 +22337,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 5300000000.0,
+     "amount": 5300000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Frederick_W._Smith&oldid=1388344437"
     }
    ],
    "human": true,
@@ -22296,7 +22366,8 @@
     "Frederick Wallace Smith"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Frederick_W._Smith",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q65584849",
@@ -22319,7 +22390,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Melanie_Perkins",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q19840320",
@@ -23510,7 +23582,8 @@
     "Zhang Xin (Shynn)"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Zhang_Xin",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q550879",
@@ -24760,6 +24833,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 2800000000.0,
+     "amount": 2800000000.0,
+     "ccy": "USD",
+     "date": "2008",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peter_G._Peterson&oldid=1389626110"
     }
    ],
    "human": true,
@@ -24781,7 +24862,8 @@
     "Peter Petropoulos"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Peter_G._Peterson",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q84699",
@@ -28043,7 +28125,8 @@
    "living": true,
    "labels_other": [
     "निकोलस बर्गरुएन"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q719156",
@@ -29672,7 +29755,8 @@
     "Nicholas D. Woodman"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Nick_Woodman",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q380156",
@@ -29958,7 +30042,8 @@
    "living": true,
    "labels_other": [
     "सचिन बंसल"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q8061952",
@@ -31950,7 +32035,8 @@
     "Jon Meade Huntsman Senior"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Jon_Huntsman_Sr.",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q370092",
@@ -31976,7 +32062,8 @@
     "rancher"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/T._Boone_Pickens",
-   "living": false
+   "living": false,
+   "enriched": true
   },
   {
    "qid": "Q4800159",
@@ -34761,6 +34848,14 @@
      "date": "",
      "source": "Wikipedia: Category:Chinese billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Chinese_billionaires"
+    },
+    {
+     "usd": 1100000000.0,
+     "amount": 1100000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peng_Lei&oldid=1373995661"
     }
    ],
    "human": true,
@@ -34780,7 +34875,8 @@
     "Lucy Peng Lei"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Peng_Lei",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q339141",
@@ -34927,6 +35023,14 @@
      "date": "",
      "source": "Wikipedia: Category:Indian billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Indian_billionaires"
+    },
+    {
+     "usd": 6000000000.0,
+     "amount": 6000000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sridhar_Vembu&oldid=1388096209"
     }
    ],
    "human": true,
@@ -34941,7 +35045,8 @@
    "living": true,
    "labels_other": [
     "श्रीधर वेम्बु"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q18356322",
@@ -37308,7 +37413,8 @@
     "Twiggy Forest"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Andrew_Forrest",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q1279226",
@@ -40143,7 +40249,8 @@
     "Seth Andrew Klarman"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Seth_Klarman",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q541074",
@@ -40239,6 +40346,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 1510000000.0,
+     "amount": 1510000000.0,
+     "ccy": "USD",
+     "date": "2017",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nelson_Peltz&oldid=1384393804"
     }
    ],
    "human": true,
@@ -40255,7 +40370,8 @@
     "Nellie Peltz"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Nelson_Peltz",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q6397255",
@@ -41015,6 +41131,14 @@
      "date": "",
      "source": "Wikipedia: Category:Indian billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Indian_billionaires"
+    },
+    {
+     "usd": 4350000000.0,
+     "amount": 4350000000.0,
+     "ccy": "USD",
+     "date": "2024",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kris_Gopalakrishnan&oldid=1388019798"
     }
    ],
    "human": true,
@@ -41029,7 +41153,8 @@
    "living": true,
    "labels_other": [
     "क्रिस गोपालक्र्श्नन्"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q1355980",
@@ -45643,6 +45768,14 @@
      "date": "",
      "source": "Wikipedia: Category:Hong Kong billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Hong_Kong_billionaires"
+    },
+    {
+     "usd": 1100000000.0,
+     "amount": 1100000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Victor_Koo&oldid=1326608486"
     }
    ],
    "human": true,
@@ -45657,7 +45790,8 @@
     "Koo Wing Cheung"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Victor_Koo",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q6450499",
@@ -49516,7 +49650,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Anastasia_Soare",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q4647507",
@@ -55040,7 +55175,8 @@
     "chief executive officer"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Marc_Lasry",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q7172614",
@@ -55407,7 +55543,8 @@
     "chief executive officer"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/John_Morgridge",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q536229",
@@ -62172,7 +62309,8 @@
     "art collector"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/J._Tomilson_Hill",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q18098272",
@@ -62248,7 +62386,8 @@
     "Henry Allan Engelhardt"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Henry_Engelhardt",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q7325595",
@@ -62689,7 +62828,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Richard_LeFrak",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q7693438",
@@ -62838,7 +62978,8 @@
     "inventor"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/T._J._Rodgers",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q5107961",
@@ -62916,7 +63057,8 @@
     "Nicholas Sloan “Nick” Schorsch"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Nicholas_Schorsch",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q5365995",
@@ -63552,7 +63694,8 @@
     "Clifford Obrecht"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Cliff_Obrecht",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q56855998",
@@ -64753,7 +64896,8 @@
     "entrepreneur"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Jitse_Groen",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q48827641",
@@ -65325,7 +65469,8 @@
     "Ajay Gopikisan Piramal"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Ajay_Piramal",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q5101870",
@@ -73034,6 +73179,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 1750000000.0,
+     "amount": 1750000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arie_Belldegrun&oldid=1388418570"
     }
    ],
    "human": true,
@@ -73047,7 +73200,8 @@
     "urologist"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Arie_Belldegrun",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q18352311",
@@ -73170,7 +73324,8 @@
     "Andy Konwinski"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Andy_Konwinski",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q6210825",
@@ -73182,6 +73337,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 2300000000.0,
+     "amount": 2300000000.0,
+     "ccy": "USD",
+     "date": "2026",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Joe_Lacob&oldid=1390053211"
     }
    ],
    "human": true,
@@ -73193,7 +73356,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Joe_Lacob",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q5344048",
@@ -73584,7 +73748,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Brendan_Kennedy_(businessman)",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q16105760",
@@ -75483,7 +75648,8 @@
     "Sir David Winton Harding"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/David_Harding_(financier)",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q1541936",
@@ -76256,6 +76422,14 @@
      "date": "",
      "source": "Wikipedia: Category:Indian billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Indian_billionaires"
+    },
+    {
+     "usd": 1600000000.0,
+     "amount": 1600000000.0,
+     "ccy": "USD",
+     "date": "2021",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Niranjan_Hiranandani&oldid=1389687655"
     }
    ],
    "human": true,
@@ -76267,7 +76441,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Niranjan_Hiranandani",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q22004940",
@@ -77006,7 +77181,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Jos%C3%A9_Neves",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q4402592",
@@ -78049,7 +78225,8 @@
     "Edward Stack"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Edward_W._Stack",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q24006377",
@@ -84121,7 +84298,8 @@
     "business executive"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Leonard_Schleifer",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q16105202",
@@ -84753,7 +84931,8 @@
     "Samuel Wyly"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Sam_Wyly",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q22077940",
@@ -85019,7 +85198,8 @@
     "James S. Tisch"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/James_Tisch",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q6205498",
@@ -87790,7 +87970,8 @@
     "Silas Kei Fong Chou"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Silas_Chou",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q7230274",
@@ -90448,7 +90629,8 @@
     "tennis player"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/David_Kabiller",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q18619404",
@@ -96693,7 +96875,8 @@
     "Mike Bezos"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Miguel_Bezos",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q5491729",
@@ -97544,7 +97727,8 @@
     "Lowell Jay Milken"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Lowell_Milken",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q45272138",
@@ -100354,6 +100538,14 @@
      "date": "",
      "source": "Wikipedia: Category:Indian billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Indian_billionaires"
+    },
+    {
+     "usd": 2800000000.0,
+     "amount": 2800000000.0,
+     "ccy": "USD",
+     "date": "2021",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Harsh_Mariwala&oldid=1388127659"
     }
    ],
    "human": true,
@@ -100364,7 +100556,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Harsh_Mariwala",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q114837692",
@@ -106197,6 +106390,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 1300000000.0,
+     "amount": 1300000000.0,
+     "ccy": "USD",
+     "date": "2008",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Barry_Rosenstein&oldid=1340900285"
     }
    ],
    "human": true,
@@ -106213,7 +106414,8 @@
     "Barry S. Rosenstein"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Barry_Rosenstein",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q104804477",
@@ -106336,7 +106538,8 @@
     "investment banker"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Ken_Moelis",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q19865706",

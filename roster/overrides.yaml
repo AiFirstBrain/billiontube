@@ -24,6 +24,7 @@ exclude:
   - Q1872970   # "Luca Ferrari": this QID is a 17th-century painter, mislinked in a list
 # skip_own_channel: people whose own YouTube channel is mostly politics/campaigning (their other videos still count)
 skip_own_channel:
+  - Q8926583   # Robert Tsao (political commentary channel)
   - Q27881473  # Vivek Ramaswamy
   - Q4442359   # German Sterligov
   - Q664097    # Ricardo Salinas Pliego

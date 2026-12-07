@@ -6,6 +6,52 @@
 # Channel IDs are resolved from handles with channels.list(forHandle) and cached
 # in data/channels_resolved.json. Add a channel = add a line; the next run picks it up.
 official:
+  - {handle: "@Google"}
+  - {handle: "@Amazon"}
+  - {handle: "@AmazonNews"}
+  - {handle: "@Uber"}
+  - {handle: "@Databricks"}
+  - {handle: "@CrowdStrike"}
+  - {handle: "@JPMorgan"}
+  - {handle: "@BlackRock"}
+  - {handle: "@MahindraRise"}
+  - {handle: "@zomato"}
+  - {handle: "@Paytm"}
+  - {handle: "@OlaElectric"}
+  - {handle: "@Nykaa"}
+  - {handle: "@Flipkart"}
+  - {handle: "@Xiaomi"}
+  - {handle: "@Huawei"}
+  - {handle: "@LVMH"}
+  - {handle: "@Virgin"}
+  - {handle: "@VirginGalactic"}
+  - {handle: "@Dyson"}
+  - {handle: "@SnapInc"}
+  - {handle: "@ServiceNow"}
+  - {handle: "@AMD"}
+  - {handle: "@Intel"}
+  - {handle: "@Qualcomm"}
+  - {handle: "@ARM"}
+  - {handle: "@Broadcom"}
+  - {handle: "@Cisco"}
+  - {handle: "@IBM"}
+  - {handle: "@SAP"}
+  - {handle: "@Siemens"}
+  - {handle: "@Lenovo"}
+  - {handle: "@ByteDance"}
+  - {handle: "@Canva"}
+  - {handle: "@Atlassian"}
+  - {handle: "@Revolut"}
+  - {handle: "@Wise"}
+  - {handle: "@Valve"}
+  - {handle: "@Roblox"}
+  - {handle: "@Figma"}
+  - {handle: "@Notion"}
+  - {handle: "@MorganStanley"}
+  - {handle: "@GoldmanSachs"}
+  - {handle: "@PershingSquare"}
+  - {handle: "@CharlesSchwab"}
+  - {handle: "@Ripple"}
   - {handle: "@Apple", note: "Apple events (Jobs-era keynotes are elsewhere)"}
   - {handle: "@neuralink"}
   - {handle: "@Infosys", note: "Narayana Murthy, Nandan Nilekani"}
@@ -44,6 +90,32 @@ official:
   - {handle: "@Dropbox"}
   - {handle: "@anduril"}
 show:
+  - {handle: "@NoPriorsPodcast"}
+  - {handle: "@LatentSpacePod"}
+  - {handle: "@BigTechnologyPodcast"}
+  - {handle: "@WebSummit"}
+  - {handle: "@WIRED"}
+  - {handle: "@VanityFair"}
+  - {handle: "@TheAtlantic"}
+  - {handle: "@TheEconomist"}
+  - {handle: "@INSEAD"}
+  - {handle: "@LondonBusinessSchool"}
+  - {handle: "@harvardbusinessreview"}
+  - {handle: "@UChicago"}
+  - {handle: "@MITSloan"}
+  - {handle: "@ClintonGlobalInitiative"}
+  - {handle: "@gatesfoundation"}
+  - {handle: "@bigthink"}
+  - {handle: "@BrookingsInstitution"}
+  - {handle: "@davidsenra"}
+  - {handle: "@CNBCEvents"}
+  - {handle: "@SemaforEvents"}
+  - {handle: "@UCLA"}
+  - {handle: "@Caltech"}
+  - {handle: "@CMU"}
+  - {handle: "@GeorgetownUniversity"}
+  - {handle: "@DukeUniversity"}
+  - {handle: "@UTAustin"}
   - {handle: "@ComputerHistory", note: "oral histories: Jobs, Gates, Ellison..."}
   - {handle: "@allthingsd", note: "D conference: Jobs, Gates, Bezos"}
   - {handle: "@CharlieRose", note: "Charlie Rose interview archive"}
@@ -89,6 +161,21 @@ show:
   - {handle: "@BeerBiceps", lang: "hi", note: "The Ranveer Show, Hindi/English"}
   - {handle: "@IndiaTodayConclave"}
 news:
+  - {handle: "@ZeeBusiness"}
+  - {handle: "@CNBCAwaaz"}
+  - {handle: "@BusinessStandard"}
+  - {handle: "@TheEconomicTimes"}
+  - {handle: "@ChannelNewsAsia"}
+  - {handle: "@France24_en"}
+  - {handle: "@NHKWORLDJAPAN"}
+  - {handle: "@NikkeiAsia"}
+  - {handle: "@PBSNewsHour"}
+  - {handle: "@CBSMornings"}
+  - {handle: "@FaceTheNation"}
+  - {handle: "@CNNBusiness"}
+  - {handle: "@Fortune"}
+  - {handle: "@BusinessInsider"}
+  - {handle: "@Forbes"}
   - {handle: "@NDTVProfitIndia"}
   - {handle: "@TheVerge"}
   - {handle: "@TBPNLive", note: "daily tech news show; guest segments need an interview signal"}

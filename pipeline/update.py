@@ -13,7 +13,7 @@ from match import Matcher
 
 NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.date().isoformat()
-BACKFILL_PAGES = {"official": 40, "show": 40, "news": 6, "archive": 0}
+BACKFILL_PAGES = {"official": 60, "show": 80, "news": 10, "archive": 0}
 HUGE = 20000  # channels with more uploads than this are only scanned shallowly
 
 
@@ -46,6 +46,21 @@ def channels_all(pool_by):
     for c in chans.values():  # hosts may be given by name in channels.yaml
         c["hosts"] = [h if re.fullmatch(r"Q\d+", h) else by_name.get(h.lower()) for h in c.get("hosts", [])]
         c["hosts"] = [h for h in c["hosts"] if h]
+    # Channels earn trust: an outside channel with >= 3 human/AI-reviewed approvals is promoted to the
+    # "show" tier, so its future uploads are auto-checked like any known show. Logged in state/promoted.json.
+    won = {}
+    for v in store.load("videos.json", []):
+        if v.get("reviewed") and v.get("tier") == "unknown":
+            won.setdefault(v["channel_id"], []).append(v)
+    promoted = store.load("state/promoted.json", {})
+    for cid, vs in won.items():
+        if len(vs) >= 3 and cid not in chans:
+            promoted.setdefault(cid, {"title": vs[0]["channel"], "since": TODAY, "reviewed_approvals": len(vs)})
+    for cid, p in promoted.items():
+        if cid not in chans:
+            chans[cid] = {"id": cid, "title": p["title"], "tier": "show", "hosts": [], "promoted": True,
+                          "uploads": "UU" + cid[2:], "subs": p.get("subs", 0)}
+    store.save("state/promoted.json", promoted)
     own = store.load("state/own_channels.json", {})
     import yaml
     ov = yaml.safe_load((store.ROOT / "roster" / "overrides.yaml").read_text()) or {}
@@ -120,6 +135,36 @@ def scan_channels(chans, mode, pages=None):
             g["tier"] = c["tier"]
         items += got
         print(f"  {c.get('title', cid)[:40]:40} {len(got):5}", file=sys.stderr)
+    store.save("state/cursors.json", cursors)
+    return items
+
+
+def rolling_backfill(chans, unit_budget):
+    """Each day, spend spare quota walking deeper into channel archives, resuming where the last run
+    stopped (cursor per channel). Over a few weeks this covers every curated channel's full history."""
+    cursors = store.load("state/cursors.json", {})
+    items, start = [], yt.usage()["units"]
+    order = sorted(chans.items(), key=lambda kv: (cursors.get(kv[0], {}).get("deep_done", False), cursors.get(kv[0], {}).get("deep_at", "")))
+    for cid, c in order:
+        cur = cursors.setdefault(cid, {})
+        if cur.get("deep_done") or not c.get("uploads") or c.get("tier") == "archive":
+            continue
+        if yt.usage()["units"] - start >= unit_budget:
+            break
+        pages = 40 if c.get("tier") != "news" else 20
+        box = {}
+        try:
+            got = list(yt.playlist_items(c["uploads"], pages, start_token=cur.get("deep_next"), cursor=box))
+        except yt.QuotaExceeded:
+            break
+        for g in got:
+            g["tier"] = c["tier"]
+        items += got
+        cur["deep_next"] = box.get("next", "")
+        cur["deep_at"] = TODAY
+        if not cur["deep_next"]:
+            cur["deep_done"] = True
+        print(f"  deep {c.get('title', cid)[:34]:34} +{len(got)}{' (archive complete)' if cur.get('deep_done') else ''}", file=sys.stderr)
     store.save("state/cursors.json", cursors)
     return items
 
@@ -286,7 +331,7 @@ def process(items, pool, pool_by, chans):
             rejected[vid] = {"t": rec["title"][:120], "c": rec["channel"], "r": reason, "d": TODAY}
     # A billionaire's own channel can hold thousands of uploads. Credit at most HOST_CAP host-only
     # approvals per channel (most viewed first) so one person can't flood the site.
-    HOST_CAP = 20
+    HOST_CAP = 50
     per = {}
     own_ids = {cid for cid, c in chans.items() if c.get("own")}
     for v in videos.values():
@@ -322,6 +367,8 @@ def main():
         items += json.loads(backlog.read_text())
     if mode in ("daily", "backfill"):
         items += scan_channels(chans, mode, arg)
+    if mode == "daily":
+        items += rolling_backfill(chans, int(__import__("os").environ.get("YT_DEEP_UNITS", 5000)))
     if mode in ("daily", "search"):
         n = arg if (mode == "search" and arg) else yt.DAILY_SEARCH_BUDGET
         after = None if mode == "search" else (NOW - dt.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")

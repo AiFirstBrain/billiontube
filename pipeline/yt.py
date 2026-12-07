@@ -85,9 +85,10 @@ def channels(ids):
     return out
 
 
-def playlist_items(playlist_id, max_pages=1, stop_before=None):
-    """Yield snippet dicts from an uploads playlist (newest first)."""
-    token = None
+def playlist_items(playlist_id, max_pages=1, stop_before=None, start_token=None, cursor=None):
+    """Yield snippet dicts from an uploads playlist (newest first).
+    start_token resumes an earlier scan; cursor (a dict) receives the next page token ("" when finished)."""
+    token = start_token
     for _ in range(max_pages):
         kw = {"pageToken": token} if token else {}
         d = call("playlistItems", part="snippet,contentDetails", playlistId=playlist_id, maxResults=50, **kw)
@@ -100,6 +101,8 @@ def playlist_items(playlist_id, max_pages=1, stop_before=None):
                    "description": s.get("description", ""), "published": pub,
                    "channel_id": s.get("channelId"), "channel": s.get("channelTitle")}
         token = d.get("nextPageToken")
+        if cursor is not None:
+            cursor["next"] = token or ""
         if not token:
             return
 
