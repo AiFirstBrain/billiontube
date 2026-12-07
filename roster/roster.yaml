@@ -93,31 +93,6 @@
   videos: 55
   wikidata: https://www.wikidata.org/wiki/Q7297378
   wikipedia: https://en.wikipedia.org/wiki/Ray_Dalio
-- qid: Q98115159
-  name: Nikhil Kamath
-  aliases:
-  - Kamat, N.
-  - Kamath, N.
-  - Kamath, Nikhil
-  - N Kamat
-  - N Kamath
-  - N. Kamath
-  - Nik Kamat
-  - Nik Kamath
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:Indian billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:Indian_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1970
-  legend: false
-  videos: 52
-  wikidata: https://www.wikidata.org/wiki/Q98115159
-  wikipedia: https://en.wikipedia.org/wiki/Nikhil_Kamath
 - qid: Q317521
   name: Elon Musk
   aliases: []
@@ -154,6 +129,31 @@
   videos: 46
   wikidata: https://www.wikidata.org/wiki/Q1521908
   wikipedia: https://en.wikipedia.org/wiki/Marc_Benioff
+- qid: Q98115159
+  name: Nikhil Kamath
+  aliases:
+  - Kamat, N.
+  - Kamath, N.
+  - Kamath, Nikhil
+  - N Kamat
+  - N Kamath
+  - N. Kamath
+  - Nik Kamat
+  - Nik Kamath
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:Indian billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:Indian_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1970
+  legend: false
+  videos: 42
+  wikidata: https://www.wikidata.org/wiki/Q98115159
+  wikipedia: https://en.wikipedia.org/wiki/Nikhil_Kamath
 - qid: Q64705310
   name: Brian Armstrong
   aliases: []
@@ -1082,28 +1082,6 @@
   videos: 10
   wikidata: https://www.wikidata.org/wiki/Q9079904
   wikipedia: https://en.wikipedia.org/wiki/Steve_Jurvetson
-- qid: Q2599
-  name: Paul McCartney
-  aliases:
-  - Apollo C. Vermouth
-  - Ian Iachimoe
-  - James McCartney
-  - Macca
-  - Paul Ramon
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:English billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:English_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1942
-  legend: false
-  videos: 10
-  wikidata: https://www.wikidata.org/wiki/Q2599
-  wikipedia: https://en.wikipedia.org/wiki/Paul_McCartney
 - qid: Q47464392
   name: Ben Lamm
   aliases: []
@@ -1232,26 +1210,28 @@
   videos: 9
   wikidata: https://www.wikidata.org/wiki/Q922169
   wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
-- qid: Q55800
-  name: Oprah Winfrey
+- qid: Q2599
+  name: Paul McCartney
   aliases:
-  - Oprah
-  - Oprah Gail Winfrey
-  - Orpah Gail Winfrey
+  - Apollo C. Vermouth
+  - Ian Iachimoe
+  - James McCartney
+  - Macca
+  - Paul Ramon
   status: living
   died: null
   net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:African-American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:African-American_billionaires
+  net_worth_source: 'Wikipedia: Category:English billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:English_billionaires
   net_worth_date: ''
   peak_net_worth_usd: 0
   industry: Media & Entertainment
   self_made: true
-  birth_year: 1954
+  birth_year: 1942
   legend: false
   videos: 9
-  wikidata: https://www.wikidata.org/wiki/Q55800
-  wikipedia: https://en.wikipedia.org/wiki/Oprah_Winfrey
+  wikidata: https://www.wikidata.org/wiki/Q2599
+  wikipedia: https://en.wikipedia.org/wiki/Paul_McCartney
 - qid: Q181162
   name: Steve Ballmer
   aliases:
@@ -1933,6 +1913,26 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q34660
   wikipedia: https://en.wikipedia.org/wiki/J._K._Rowling
+- qid: Q55800
+  name: Oprah Winfrey
+  aliases:
+  - Oprah
+  - Oprah Gail Winfrey
+  - Orpah Gail Winfrey
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:African-American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:African-American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1954
+  legend: false
+  videos: 6
+  wikidata: https://www.wikidata.org/wiki/Q55800
+  wikipedia: https://en.wikipedia.org/wiki/Oprah_Winfrey
 - qid: Q62766
   name: Jay-Z
   aliases: []
@@ -2913,28 +2913,6 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q7612894
   wikipedia: https://en.wikipedia.org/wiki/Steve_Huffman
-- qid: Q36153
-  name: Beyoncé
-  aliases:
-  - Beyoncé Giselle Knowles Carter
-  - Harmonies by the Hive
-  - Queen B
-  - Queen Bey
-  - Third Ward Trill
-  status: living
-  died: null
-  net_worth_usd: 1000000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Beyoncé&oldid=1389914243
-  net_worth_date: '2026'
-  peak_net_worth_usd: 1000000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1981
-  legend: false
-  videos: 3
-  wikidata: https://www.wikidata.org/wiki/Q36153
-  wikipedia: https://en.wikipedia.org/wiki/Beyonc%C3%A9
 - qid: Q16194777
   name: Marc Rowan
   aliases: []
@@ -4164,6 +4142,28 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q11571
   wikipedia: https://en.wikipedia.org/wiki/Cristiano_Ronaldo
+- qid: Q36153
+  name: Beyoncé
+  aliases:
+  - Beyoncé Giselle Knowles Carter
+  - Harmonies by the Hive
+  - Queen B
+  - Queen Bey
+  - Third Ward Trill
+  status: living
+  died: null
+  net_worth_usd: 1000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Beyoncé&oldid=1389914243
+  net_worth_date: '2026'
+  peak_net_worth_usd: 1000000000.0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1981
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q36153
+  wikipedia: https://en.wikipedia.org/wiki/Beyonc%C3%A9
 - qid: Q9671
   name: Michael Schumacher
   aliases:

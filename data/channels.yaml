@@ -88,8 +88,8 @@ show:
   - {handle: "@RajShamani", lang: "hi", note: "Raj Shamani, mostly Hindi"}
   - {handle: "@BeerBiceps", lang: "hi", note: "The Ranveer Show, Hindi/English"}
   - {handle: "@IndiaTodayConclave"}
-  - {handle: "@NDTVProfitIndia"}
 news:
+  - {handle: "@NDTVProfitIndia"}
   - {handle: "@TheVerge"}
   - {handle: "@TBPNLive", note: "daily tech news show; guest segments need an interview signal"}
   - {handle: "@VALUETAINMENT", note: "mostly commentary: needs interview signal"}

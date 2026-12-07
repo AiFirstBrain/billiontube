@@ -231,6 +231,13 @@ historical titans appear only there, and only in real archival footage.</p>
 news outlets, plus a small number of searches each day. A video is added automatically only when it comes from a trusted
 channel, names exactly one billionaire in its title and runs at least 10 minutes. Everything else goes to a human review
 queue that is cleared weekly. Transcripts are never scraped.</p>
+<h2>Shorts</h2>
+<p>Short clips (up to 3 minutes) live in their own vertical feed, never in the main grid. The rules are stricter, because short
+clips are where fan edits, AI voices and "motivation" reposts live. A short comes only from a curated official channel or known
+show, never from news channels or unknown uploaders. The billionaire must be the speaker named at the start of the title, the
+channel's billionaire host, or the short must be a clip of a full conversation already in the catalog. When it is, a "Watch the
+full conversation" button takes you there. Each channel can contribute at most 30 shorts, and the feed never shows the same
+person or channel twice in a row.</p>
 <h2>How "Best first" ranks videos</h2>
 <pre>best = 0.35 × recency          (e^(−age_days / 180))
      + 0.30 × performance      (percentile of log10(views/day) − ½·log10(channel subscribers))
@@ -372,7 +379,46 @@ def main():
     stats = {"videos": len(out_v), "people": len(people_out), "hours": round(sum(v["d"] for v in out_v) / 3600),
              "channels": len({v["ci"] for v in out_v}), "new7": sum(1 for v in out_v if (TODAY - dt.date.fromisoformat(v["u"])).days <= 7),
              "langs": len({v["la"] for v in out_v})}
-    catalog = {"gen": TODAY.isoformat(), "model": "Xenova/all-MiniLM-L6-v2", "people": people_out, "videos": out_v,
+    # shorts: separate vertical feed; ranked by recency + views/day, Rising Suns boosted
+    shorts_out = []
+    live_ids = {v["i"] for v in out_v}
+    for sh in store.load("shorts.json", []):
+        if not any(q in people_out or q in by for q in sh["people"]):
+            continue
+        a = age_days(sh)
+        rs_b = max((rs.get(q, {}).get("score", 0) for q in sh["people"] if rs.get(q, {}).get("rising")), default=0)
+        sc = 0.5 * math.exp(-a / 120) + 0.4 * min(math.log10(1 + sh["views"] / a) / 5, 1) + 0.1 * rs_b
+        shorts_out.append({"i": sh["id"], "t": sh["title"], "c": sh["channel"], "p": sh["people"], "d": sh["duration"],
+                           "u": sh["published"][:10], "v": sh["views"], "r": sh["reason"],
+                           "f": sh.get("full") if sh.get("full") in live_ids else None, "b": round(sc, 4)})
+    shorts_out.sort(key=lambda x: -x["b"])
+    # variety: never the same person or channel within 4 slots of each other (feed feels like a feed, not a channel)
+    pool_s, mixed = shorts_out[:], []
+    while pool_s:
+        recent = mixed[-4:]
+        pick = next((x for x in pool_s if all(x["p"][0] != r["p"][0] and x["c"] != r["c"] for r in recent)), pool_s[0])
+        pool_s.remove(pick); mixed.append(pick)
+    shorts_out = mixed
+    # people who only appear in shorts still need a person entry for badges
+    for sh in shorts_out:
+        for q in sh["p"]:
+            if q not in people_out and q in by:
+                p = by[q]
+                obs = p.get("nw_obs", [])
+                best = max(obs, key=lambda o: (o.get("date") or "", o.get("usd") or 0)) if obs else {}
+                sl = slugify(p["name"])
+                while sl in slugs:
+                    sl += "-" + q.lower()
+                slugs.add(sl)
+                people_out[q] = {"n": p["name"], "s": sl, "nw": best.get("usd") or 0, "nws": best.get("source", ""), "nwu": best.get("url", ""),
+                                 "nwd": best.get("date", ""), "liv": p.get("living", True), "leg": bool(p.get("legend")),
+                                 "ind": bios.get(q, {}).get("industry", ""), "self": bios.get(q, {}).get("self_made"), "by": p.get("birth_year"),
+                                 "d": bios.get(q, {}).get("tagline") or (p.get("desc") or "")[:90], "bio": bios.get(q, {}).get("bio") or auto_bio(p, best, 0),
+                                 "wp": p.get("enwiki", ""), "rs": 0, "rsn": False, "cnt": 0}
+    for q, p in people_out.items():
+        p["sh"] = sum(1 for sh in shorts_out if q in sh["p"])
+    stats["shorts"] = len(shorts_out)
+    catalog = {"gen": TODAY.isoformat(), "shorts": shorts_out, "model": "Xenova/all-MiniLM-L6-v2", "people": people_out, "videos": out_v,
                "cats": cats, "playlists": playlists, "stats": stats, "about_html": ABOUT}
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "data" / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))

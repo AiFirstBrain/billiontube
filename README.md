@@ -47,7 +47,10 @@ Built in the spirit of [HackerTube](https://hackertube.org). It costs nothing to
 5. **Build** (`pipeline/build.py`). This step dedupes reuploads, keeping the original from the best tier or else the earliest upload. It then
    ranks videos, scores Rising Suns, writes the catalog and person pages, writes the weekly digest every Monday to
    `digests/YYYY-MM-DD.md` (ready to paste into a newsletter) and builds the data zip.
-6. **Semantic search** (`pipeline/embed.py`). Videos are embedded with the open-source `all-MiniLM-L6-v2` model. The
+6. **Shorts** (`pipeline/shorts.py`). Clips of up to 3 minutes go to a separate vertical feed under stricter rules: curated
+   official channels and known shows only, the speaker named at the start of the title (or the channel's billionaire host, or a
+   clip of a catalog video), and at most 30 per channel. `python pipeline/shorts.py backfill` re-examines short videos that were set aside.
+7. **Semantic search** (`pipeline/embed.py`). Videos are embedded with the open-source `all-MiniLM-L6-v2` model. The
    browser embeds the query with the same model through transformers.js and ranks results locally.
 
 The ranking formula is explained on the site's About page and in `build.py` (`best_first`, `rising_suns`).

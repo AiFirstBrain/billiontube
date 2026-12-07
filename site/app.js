@@ -23,11 +23,12 @@ const applyTheme = () => document.documentElement.classList.toggle("light", sett
 applyTheme();
 
 /* ---------- data ---------- */
-let C = null, V = [], P = {}, byId = new Map(), bySlug = new Map();
+let C = null, V = [], P = {}, S = [], byId = new Map(), bySlug = new Map(), shortById = new Map();
 async function load() {
   const r = await fetch("/data/catalog.json", { cache: "no-cache" });
   C = await r.json();
-  V = C.videos; P = C.people;
+  V = C.videos; P = C.people; S = C.shorts || [];
+  S.forEach(x => { x._ts = Date.parse(x.u); shortById.set(x.i, x); });
   V.forEach((v, i) => { v._i = i; byId.set(v.i, v); v._ts = Date.parse(v.u); v._lt = (v.t + " " + v.p.map(q => P[q]?.n || "").join(" ") + " " + v.c).toLowerCase(); });
   for (const [q, p] of Object.entries(P)) { p.q = q; bySlug.set(p.s, p); }
 }
@@ -118,6 +119,52 @@ function forYou() {
   function v0(v) { return v.b * 2 + 0.01; }
 }
 
+/* ---------- shorts ---------- */
+const sthumb = id => `https://i.ytimg.com/vi/${id}/oar2.jpg`;   // vertical auto frame
+function scard(x) {
+  const p = P[x.p[0]];
+  return `<a class="scard" href="/shorts?s=${x.i}" data-link><span class="sthumb"><img loading="lazy" src="${sthumb(x.i)}" alt="" onerror="this.onerror=null;this.src='${thumb(x.i)}'"><span class="dur">${fmtDur(x.d)}</span></span>
+    <span class="st">${esc(x.t)}</span><span class="sp">${p ? esc(p.n) : ""} · ${fmtN(x.v)} views</span></a>`;
+}
+function shelf(list, title, more) {
+  if (!list.length) return "";
+  return `<section class="shelf"><div class="shelf-h"><h2>▮ ${title}</h2>${more ? `<a href="${more}" data-link>See all ›</a>` : ""}</div>
+    <div class="shelf-row">${list.map(scard).join("")}</div></section>`;
+}
+let shortObs = null;
+function shortsFeed(list, start) {
+  if (!list.length) { main.innerHTML = `<p class="empty">No shorts yet.</p>`; return; }
+  const top = Object.values(P).filter(p => p.sh).sort((a, b) => b.sh - a.sh).slice(0, 14);
+  const f = readFilters();
+  main.innerHTML = `<div class="chips schips"><button class="chip ${!f.person ? "on" : ""}" data-sperson="">All</button>${top.map(p => `<button class="chip ${f.person === p.q ? "on" : ""}" data-sperson="${p.q}">${esc(p.n)}</button>`).join("")}</div>
+    <div class="sfeed" id="sfeed">${list.map((x, k) => {
+      const p = x.p.map(q => P[q]).filter(Boolean);
+      const full = x.f && byId.get(x.f);
+      return `<section class="slide" data-id="${x.i}" data-k="${k}"><div class="sbox">
+        <div class="splayer" data-vid="${x.i}"><img src="${sthumb(x.i)}" alt="" onerror="this.onerror=null;this.src='${thumb(x.i)}'"><span class="splay">▶</span></div>
+        <div class="sinfo"><div class="who">${p.map(pp => `<a href="/p/${pp.s}/" data-link>${esc(pp.n)}</a>${pp.nw ? ` <span class="nw">${fmtUSD(pp.nw)}</span>` : ""}`).join(" · ")}</div>
+          <div class="stitle">${esc(x.t)}</div><div class="smeta">${esc(x.c)} · ${fmtN(x.v)} views · ${ago(x._ts)}</div>
+          ${full ? `<a class="pill sfull" href="/watch/${full.i}" data-link>▶ Watch the full conversation (${fmtDur(full.d)})</a>` : ""}
+          <div class="sacts"><button class="pill ${lists.liked.has(x.i) ? "on" : ""}" data-act="liked" data-id="${x.i}">♥</button>
+          <a class="pill" href="https://www.youtube.com/shorts/${x.i}" target="_blank" rel="noopener">YouTube ↗</a></div>
+          <div class="srsn">${esc(x.r)}</div></div></div></section>`;
+    }).join("")}</div>`;
+  document.title = "Shorts · BillionTube";
+  const feed = $("#sfeed");
+  const play = slide => {
+    $$(".splayer iframe", feed).forEach(fr => { const box = fr.parentElement; box.innerHTML = `<img src="${sthumb(box.dataset.vid)}" alt=""><span class="splay">▶</span>`; });
+    const box = $(".splayer", slide), id = box.dataset.vid;
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${id}&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Short"></iframe>`;
+    lists.history = lists.history.filter(h => h[0] !== id); lists.history.push([id, Date.now()]); saveList("history");
+    history.replaceState(null, "", "/shorts?" + new URLSearchParams(Object.assign({}, f.person ? { person: f.person } : {}, { s: id })).toString());
+  };
+  shortObs?.disconnect();
+  shortObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > 0.6) play(e.target); }), { root: feed, threshold: [0.6] });
+  $$(".slide", feed).forEach(sl => shortObs.observe(sl));
+  const first = start ? $(`.slide[data-id="${start}"]`, feed) : null;
+  if (first) first.scrollIntoView({ block: "start" });
+}
+
 /* ---------- rendering helpers ---------- */
 function personBadge(v) {
   const p = P[v.p[0]]; if (!p) return "";
@@ -201,8 +248,17 @@ const views = {
     else if (f.chip === "hi") list = list.filter(v => v.la === "hi");
     else if (f.chip === "new") list = list.filter(v => Date.now() - v._ts < 7 * 864e5);
     else if (f.chip) list = list.filter(v => v.ty === f.chip);
-    renderGrid("", "", list, { chips: homeChips(), keepOrder: keep, empty: f.chip === "foryou" ? "Like a few videos and this fills with more like them." : "Nothing matches these filters." });
+    const plain = !f.chip && !["date","type","dur","person","alive","nw","lang","gem","ever"].some(k => f[k]);
+    renderGrid("", "", list, { chips: homeChips(), keepOrder: keep, top: plain ? shelf(S.slice(0, 16), "Shorts", "/shorts") : "", empty: f.chip === "foryou" ? "Like a few videos and this fills with more like them." : "Nothing matches these filters." });
     document.title = "BillionTube: billionaires, in their own words";
+  },
+  shorts() {
+    const f = readFilters(), q = new URLSearchParams(location.search);
+    let list = f.person ? S.filter(x => x.p.includes(f.person)) : S.slice();
+    const start = q.get("s");
+    if (start && shortById.get(start) && !list.some(x => x.i === start)) list.unshift(shortById.get(start));
+    if (start) { const k = list.findIndex(x => x.i === start); if (k > 0) list = list.slice(k).concat(list.slice(0, k)); }
+    shortsFeed(list, start);
   },
   trending() { renderGrid("Trending", "Views gained over the last 7 days, per day. Videos from the last month only.", V.filter(v => Date.now() - v._ts < 30 * 864e5), { sort: "trending" }); },
   rising() {
@@ -233,6 +289,7 @@ const views = {
   person(slug) {
     const p = bySlug.get(slug); if (!p) return views.notfound();
     const vs = V.filter(v => v.p.includes(p.q)).sort((a, b) => b._ts - a._ts);
+    if (!vs.length && !p.sh) return views.notfound();
     const yrs = {}; vs.forEach(v => (yrs[v.u.slice(0, 4)] ||= []).push(v));
     const f = lists.follow.has(p.q);
     main.innerHTML = `<div class="person-head"><div class="av">${esc(initials(p.n))}</div><div style="flex:1;min-width:240px">
@@ -242,6 +299,7 @@ const views = {
       <a class="pill" target="_blank" rel="noopener" href="https://www.youtube.com/watch_videos?video_ids=${vs.slice(0, 50).map(v => v.i).join(",")}">▶ Play all on YouTube</a>
       ${p.wp ? `<a class="pill" href="${esc(p.wp)}" target="_blank" rel="noopener">Wikipedia</a>` : ""}</div></div></div>
       <div class="bio">${(p.bio || "").split(/\n\n+/).map(x => `<p>${esc(x)}</p>`).join("")}</div>
+      ${shelf(S.filter(x => x.p.includes(p.q)).slice(0, 20), "Shorts", `/shorts?person=${p.q}`)}
       <h2 style="font-size:18px;margin-top:26px">Every appearance (${vs.length})</h2>
       <div class="timeline">${Object.keys(yrs).sort().reverse().map(y => `<div class="yr">${y}</div><div class="grid">${yrs[y].map(card).join("")}</div>`).join("")}</div>
       ${signup()}${footer()}`;
@@ -314,7 +372,7 @@ const views = {
 };
 
 /* ---------- router ---------- */
-const NAV = [["/", "⌂", "Home"], ["/trending", "↗", "Trending"], ["/rising", "☀", "Rising Suns"], ["/legends", "◷", "Legends"], ["/people", "☺", "People"], ["/longs", "≡", "Longs (>1h)"], ["-"], ["/liked", "♥", "Liked"], ["/history", "↺", "History"], ["/later", "⏱", "Watch later"], ["-"], ["/categories", "▦", "Categories"], ["/playlists", "▶", "Playlists"], ["/settings", "⚙", "Settings"], ["/about", "ⓘ", "About"]];
+const NAV = [["/", "⌂", "Home"], ["/shorts", "▮", "Shorts"], ["/trending", "↗", "Trending"], ["/rising", "☀", "Rising Suns"], ["/legends", "◷", "Legends"], ["/people", "☺", "People"], ["/longs", "≡", "Longs (>1h)"], ["-"], ["/liked", "♥", "Liked"], ["/history", "↺", "History"], ["/later", "⏱", "Watch later"], ["-"], ["/categories", "▦", "Categories"], ["/playlists", "▶", "Playlists"], ["/settings", "⚙", "Settings"], ["/about", "ⓘ", "About"]];
 function sidebar() {
   const fol = [...lists.follow].map(q => P[q]).filter(Boolean);
   $("#side").innerHTML = NAV.map(n => n[0] === "-" ? "<hr>" : `<a href="${n[0]}" data-link class="${location.pathname === n[0] ? "on" : ""}"><span class="ic">${n[1]}</span>${n[2]}</a>`).join("")
@@ -330,7 +388,7 @@ function route() {
   else if ((m = path.match(/^\/p\/([\w-]+)$/))) views.person(m[1]);
   else if ((m = path.match(/^\/c\/([\w-]+)$/))) views.category(m[1]);
   else if ((m = path.match(/^\/pl\/([\w-]+)$/))) views.playlist(m[1]);
-  else { const k = { "/": "home", "/trending": "trending", "/rising": "rising", "/legends": "legends", "/people": "people", "/longs": "longs", "/liked": "liked", "/history": "history", "/later": "later", "/categories": "categories", "/playlists": "playlists", "/settings": "settings", "/about": "about" }[path]; (views[k] || views.notfound)(); }
+  else { const k = { "/": "home", "/shorts": "shorts", "/trending": "trending", "/rising": "rising", "/legends": "legends", "/people": "people", "/longs": "longs", "/liked": "liked", "/history": "history", "/later": "later", "/categories": "categories", "/playlists": "playlists", "/settings": "settings", "/about": "about" }[path]; (views[k] || views.notfound)(); }
   sidebar(); sel = -1;
   if (!/^\/watch\//.test(path)) window.scrollTo(0, 0);
 }
@@ -347,6 +405,7 @@ document.addEventListener("click", e => {
   if (t.dataset.act) { const id = t.dataset.id || t.closest("[data-id]")?.dataset.id; toggle(t.dataset.act, id); }
   else if ("why" in t.dataset) t.closest(".card").classList.toggle("showwhy");
   else if ("more" in t.dataset) more();
+  else if (t.dataset.sperson !== undefined) { history.replaceState(null, "", "/shorts" + (t.dataset.sperson ? "?person=" + t.dataset.sperson : "")); route(); }
   else if (t.dataset.chip !== undefined) { const f = readFilters(); f.chip = t.dataset.chip; writeFilters(f); route(); }
   else if ("reset" in t.dataset) { history.replaceState(null, "", location.pathname); route(); }
   else if (t.dataset.follow) { const q = t.dataset.follow; lists.follow.has(q) ? lists.follow.delete(q) : lists.follow.add(q); saveList("follow"); route(); }
@@ -380,8 +439,10 @@ document.addEventListener("keydown", e => {
     case "/": e.preventDefault(); $("#q").focus(); break;
     case "?": $("#help").classList.toggle("on"); break;
     case "Escape": $("#help").classList.remove("on"); document.body.classList.remove("nav"); break;
-    case "j": select(1); break;
-    case "k": select(-1); break;
+    case "j": case "k": {
+      const feed = $("#sfeed");
+      if (feed) { feed.scrollBy({ top: (e.key === "j" ? 1 : -1) * feed.clientHeight, behavior: "smooth" }); break; }
+      select(e.key === "j" ? 1 : -1); break; }
     case "Enter": case "o": if (cur) go("/watch/" + cur.dataset.id); break;
     case "l": if (cur) toggle("liked", cur.dataset.id); else if (/^\/watch\//.test(location.pathname)) toggle("liked", location.pathname.split("/")[2]); break;
     case "w": if (cur) toggle("later", cur.dataset.id); else if (/^\/watch\//.test(location.pathname)) toggle("later", location.pathname.split("/")[2]); break;

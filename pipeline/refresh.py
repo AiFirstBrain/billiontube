@@ -16,8 +16,9 @@ MAX_AGE_DAYS = 30
 def main():
     videos = store.load("videos.json", [])
     review = store.load("review_queue.json", [])
+    shorts = store.load("shorts.json", [])
     hist = store.load("state/views_history.json", {})
-    ids = [v["id"] for v in videos + review]
+    ids = [v["id"] for v in videos + review + shorts]
     try:
         meta = yt.videos(ids)
     except yt.QuotaExceeded as ex:
@@ -25,7 +26,7 @@ def main():
         meta = None
     removed = []
     if meta is not None:
-        for lst in (videos, review):
+        for lst in (videos, review, shorts):
             for v in lst:
                 m = meta.get(v["id"])
                 if not m:
@@ -52,6 +53,8 @@ def main():
         store.save("removed.json", log, compact=True)
     videos = [v for v in videos if v["id"] not in gone and v["id"] not in stale]
     review = [v for v in review if v["id"] not in gone]
+    shorts = [v for v in shorts if v["id"] not in gone and v.get("embeddable", True)]
+    store.save("shorts.json", shorts)
     hist = {k: h for k, h in hist.items() if k not in gone}
     store.save("videos.json", videos)
     store.save("review_queue.json", review)

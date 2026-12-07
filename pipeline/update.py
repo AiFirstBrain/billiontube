@@ -225,7 +225,13 @@ def process(items, pool, pool_by, chans):
     videos = {v["id"]: v for v in store.load("videos.json", [])}
     review = {v["id"]: v for v in store.load("review_queue.json", [])}
     rejected = store.load("rejected.json", {})
-    seen = set(videos) | set(review) | set(rejected)
+    import shorts as shorts_mod
+    shorts = {x["id"]: x for x in store.load("shorts.json", [])}
+    vbp = {}
+    for x in videos.values():
+        for q in x["people"]:
+            vbp.setdefault(q, []).append(x)
+    seen = set(videos) | set(review) | set(rejected) | set(shorts)
 
     cand = {}
     for it in items:
@@ -248,6 +254,14 @@ def process(items, pool, pool_by, chans):
         rec = video_record(meta[vid], it, tier, c)
         rec["raw_channel"] = bool(c.get("raw"))
         th, mentions, head_other = matcher.roles(rec["title"])
+        if rec["duration"] <= shorts_mod.MAX_SEC:   # vertical clips go to the separate Shorts feed (stricter rules)
+            full = [q for q, how in th if how == "full"]
+            fm = shorts_mod.match_full(dict(rec, people=full), vbp) if len(full) == 1 else None
+            sp_people, why = shorts_mod.triage_short(rec, th, mentions, tier, c.get("hosts", []), c, matcher, fm)
+            if sp_people and rec["embeddable"]:
+                rec["people"], rec["reason"], rec["full"], rec["added"] = sp_people, f"Short · {why}", fm, TODAY
+                shorts[vid] = rec
+                continue
         legend = any(pool_by.get(q, {}).get("legend") for q, _ in th + it["_dh"])
         early = {q for q, _ in matcher.find((it.get("description") or "")[:300])}
         dh = [] if head_other else [x for x in it["_dh"] if x[0] not in mentions and x[0] in early]
@@ -285,6 +299,7 @@ def process(items, pool, pool_by, chans):
             stats["approve"] -= 1
     print("triage:", stats, file=sys.stderr)
     store.save("videos.json", list(videos.values()))
+    store.save("shorts.json", list(shorts_mod.cap(shorts).values()))
     store.save("review_queue.json", list(review.values()))
     store.save("rejected.json", rejected, compact=True)
 

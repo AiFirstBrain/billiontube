@@ -12,6 +12,7 @@ billionaires speak on camera. It's rebuilt daily. Everything here is plain JSON 
 | `roster/roster.yaml` | People who appear in at least one approved video, with net-worth citations. |
 | `data/channels.yaml` | Curated discovery channels and their trust tier. |
 | `data/channels_resolved.json` | Those channels with IDs, uploads playlists and subscriber counts. |
+| `data/shorts.json` | Approved shorts (≤ 3 min) with full pipeline fields. |
 | `data/review_queue.json` | Videos that are plausible but not yet human-checked. They are **not** in the catalog. |
 | `rising_suns.yaml`, `data/rising_suns_scores.json` | Manual Rising Sun overrides and the computed scores. |
 
@@ -45,6 +46,10 @@ billionaires speak on camera. It's rebuilt daily. Everything here is plain JSON 
     "b": 0.61, "tr": 812.0,             // Best-first score, trending (views/day over the last 7 days)
     "g": 0, "e": 1,                     // hidden gem, evergreen flags
     "dup": [{"i": "…", "t": "…", "c": "…"}]   // reuploads of the same event (not shown in grids)
+  }],
+  "shorts": [{                         // vertical clips <= 3 min, separate feed (/shorts)
+    "i": "id", "t": "title", "c": "channel", "p": ["Q..."], "d": 45, "u": "2026-11-02", "v": 120000,
+    "r": "why it's here", "f": "id of the full-length catalog video it was cut from, or null", "b": 0.7
   }],
   "cats": [{"k": "ind-technology", "n": "Technology", "kind": "industry|type", "count": 12, "ids": ["…"]}],
   "playlists": [{"k": "ai", "n": "AI builders", "d": "description", "ids": ["…"]}],
