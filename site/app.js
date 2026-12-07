@@ -132,11 +132,19 @@ function shelf(list, title, more) {
     <div class="shelf-row">${list.map(scard).join("")}</div></section>`;
 }
 let shortObs = null, ytPlayer = null, ytReady = null, curShort = null;
-// Sound: browsers only allow sound after a tap on the page. One tap on "Tap for sound" (or unmuting in the
-// player) turns it on for the whole session; every next short then starts unmuted. We keep ONE player and
-// swap videos in it (loadVideoById), so the unmuted state carries over from short to short.
-let soundOn = (() => { try { return sessionStorage.getItem("bt:sound") === "1"; } catch { return false; } })();
-const setSound = on => { soundOn = on; try { sessionStorage.setItem("bt:sound", on ? "1" : "0"); } catch {} $$(".ssound").forEach(b => b.textContent = on ? "🔊 Sound on" : "🔇 Tap for sound"); };
+// Sound. "soundWanted" is the viewer's preference (default ON, remembered across visits). Browsers only
+// allow sound after the page has been tapped; arriving from a shelf tap counts. If the browser still starts
+// a short muted, the first tap anywhere on the feed unmutes it, and every next short then plays with sound
+// because we keep ONE player and swap videos in it.
+let soundWanted = LS.get("sound", true);
+const isMuted = () => { try { return !ytPlayer || !ytPlayer.isMuted || ytPlayer.isMuted(); } catch { return true; } };
+function syncSoundUI() {
+  const muted = isMuted();
+  $$(".ssound").forEach(b => b.textContent = muted ? "🔇 Tap to unmute" : "🔊 Sound on");
+  $("#sunmute")?.classList.toggle("on", muted && soundWanted);
+}
+function unmuteNow() { if (ytPlayer && ytPlayer.unMute) { ytPlayer.unMute(); ytPlayer.setVolume(100); ytPlayer.playVideo(); } soundWanted = true; LS.set("sound", true); setTimeout(syncSoundUI, 150); }
+function muteNow() { ytPlayer?.mute?.(); soundWanted = false; LS.set("sound", false); setTimeout(syncSoundUI, 150); }
 function loadYT() {
   if (ytReady) return ytReady;
   ytReady = new Promise(res => {
@@ -162,24 +170,23 @@ async function playShort(slide) {
   if (curShort !== id) return;
   if (ytPlayer && ytPlayer.loadVideoById) {
     ytPlayer.loadVideoById(id);
-    soundOn ? ytPlayer.unMute() : ytPlayer.mute();
+    if (soundWanted) { ytPlayer.unMute(); ytPlayer.setVolume(100); } else ytPlayer.mute();
+    setTimeout(syncSoundUI, 600);
     return;
   }
   $("#sstage").innerHTML = `<div id="ytshort"></div>`;
   ytPlayer = new YT.Player("ytshort", {
     host: "https://www.youtube-nocookie.com", videoId: id, width: "100%", height: "100%",
-    playerVars: { autoplay: 1, mute: soundOn ? 0 : 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1, origin: location.origin },
+    playerVars: { autoplay: 1, mute: 0, playsinline: 1, rel: 0, modestbranding: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
     events: {
-      onReady: e => { soundOn ? e.target.unMute() : e.target.mute(); e.target.playVideo(); },
+      onReady: e => { if (soundWanted) { e.target.unMute(); e.target.setVolume(100); } else e.target.mute(); e.target.playVideo(); setTimeout(syncSoundUI, 600); },
       onStateChange: e => {
         if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); }   // loop like Reels
-        // user unmuted with YouTube's own speaker button: remember it for the next shorts
-        if (e.data === YT.PlayerState.PLAYING && !soundOn && !e.target.isMuted()) setSound(true);
-        // If the browser refuses to start this one with sound, play it muted rather than show a frozen frame.
-        // The sound preference stays on, so the next short tries with sound again.
-        if (e.data === YT.PlayerState.UNSTARTED && soundOn) {
+        if (e.data === YT.PlayerState.PLAYING) syncSoundUI();
+        // the browser refused to start with sound: start muted now, the next tap unmutes
+        if (e.data === YT.PlayerState.UNSTARTED || e.data === YT.PlayerState.CUED) {
           const vid = curShort;
-          setTimeout(() => { const st = ytPlayer.getPlayerState(); if (vid === curShort && (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED)) { ytPlayer.mute(); ytPlayer.playVideo(); } }, 3000);
+          setTimeout(() => { const st = ytPlayer.getPlayerState(); if (vid === curShort && (st === YT.PlayerState.UNSTARTED || st === YT.PlayerState.CUED)) { ytPlayer.mute(); ytPlayer.playVideo(); setTimeout(syncSoundUI, 300); } }, 1200);
         }
       },
     },
@@ -191,7 +198,7 @@ function shortsFeed(list, start) {
   const f = readFilters();
   ytPlayer = null; curShort = null;
   main.innerHTML = `<div class="chips schips"><button class="chip ${!f.person ? "on" : ""}" data-sperson="">All</button>${top.map(p => `<button class="chip ${f.person === p.q ? "on" : ""}" data-sperson="${p.q}">${esc(p.n)}</button>`).join("")}</div>
-    <div class="swrap" id="swrap"><div class="sstage" id="sstage"></div><div class="sfeed" id="sfeed">${list.map((x, k) => {
+    <div class="swrap" id="swrap"><div class="sstage" id="sstage"></div><button class="sunmute" id="sunmute" data-sound>🔇 Tap to unmute</button><div class="sfeed" id="sfeed">${list.map((x, k) => {
       const p = x.p.map(q => P[q]).filter(Boolean);
       const full = x.f && byId.get(x.f);
       return `<section class="slide" data-id="${x.i}" data-k="${k}"><div class="sbox">
@@ -199,12 +206,20 @@ function shortsFeed(list, start) {
         <div class="sinfo"><div class="who">${p.map(pp => `<a href="/p/${pp.s}/" data-link>${esc(pp.n)}</a>${pp.nw ? ` <span class="nw">${fmtUSD(pp.nw)}</span>` : ""}`).join(" · ")}</div>
           <div class="stitle">${esc(x.t)}</div><div class="smeta">${esc(x.c)} · ${fmtN(x.v)} views · ${ago(x._ts)}</div>
           ${full ? `<a class="pill sfull" href="/watch/${full.i}" data-link>▶ Watch the full conversation (${fmtDur(full.d)})</a>` : ""}
-          <div class="sacts"><button class="pill ssound" data-sound>${soundOn ? "🔊 Sound on" : "🔇 Tap for sound"}</button><button class="pill ${lists.liked.has(x.i) ? "on" : ""}" data-act="liked" data-id="${x.i}">♥</button>
+          <div class="sacts"><button class="pill ssound" data-sound>🔊 Sound</button><button class="pill ${lists.liked.has(x.i) ? "on" : ""}" data-act="liked" data-id="${x.i}">♥</button>
           <a class="pill" href="https://www.youtube.com/shorts/${x.i}" target="_blank" rel="noopener">YouTube ↗</a></div>
           <div class="srsn">${esc(x.r)}</div></div></div></section>`;
     }).join("")}</div></div>`;
   document.title = "Shorts · BillionTube";
   const feed = $("#sfeed");
+  // The video sits under a non-interactive layer so swipes always scroll the feed. Our own controls:
+  // tap the video = unmute (if muted) or pause/play.
+  feed.addEventListener("click", e => {
+    if (e.target.closest("a,button")) return;
+    if (!ytPlayer || !ytPlayer.getPlayerState) return;
+    if (isMuted()) return unmuteNow();
+    ytPlayer.getPlayerState() === YT.PlayerState.PLAYING ? ytPlayer.pauseVideo() : ytPlayer.playVideo();
+  });
   let t;
   feed.addEventListener("scroll", () => { $("#sstage").classList.add("moving"); clearTimeout(t); t = setTimeout(() => $("#sstage")?.classList.remove("moving"), 160); }, { passive: true });
   shortObs?.disconnect();
@@ -455,7 +470,7 @@ document.addEventListener("click", e => {
   if (t.dataset.act) { const id = t.dataset.id || t.closest("[data-id]")?.dataset.id; toggle(t.dataset.act, id); }
   else if ("why" in t.dataset) t.closest(".card").classList.toggle("showwhy");
   else if ("more" in t.dataset) more();
-  else if ("sound" in t.dataset) { setSound(!soundOn); if (ytPlayer && ytPlayer.unMute) { soundOn ? (ytPlayer.unMute(), ytPlayer.setVolume(100), ytPlayer.playVideo()) : ytPlayer.mute(); } }
+  else if ("sound" in t.dataset) { isMuted() ? unmuteNow() : muteNow(); }
   else if (t.dataset.sperson !== undefined) { history.replaceState(null, "", "/shorts" + (t.dataset.sperson ? "?person=" + t.dataset.sperson : "")); route(); }
   else if (t.dataset.chip !== undefined) { const f = readFilters(); f.chip = t.dataset.chip; writeFilters(f); route(); }
   else if ("reset" in t.dataset) { history.replaceState(null, "", location.pathname); route(); }
