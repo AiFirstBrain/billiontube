@@ -21571,6 +21571,14 @@
      "date": "",
      "source": "Wikipedia: Category:Chinese billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:Chinese_billionaires"
+    },
+    {
+     "usd": 8500000000.0,
+     "amount": 8500000000.0,
+     "ccy": "USD",
+     "date": "",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Justin_Sun&oldid=1389528093"
     }
    ],
    "human": true,
@@ -21583,7 +21591,8 @@
     "business executive"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Justin_Sun",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q1332383",
