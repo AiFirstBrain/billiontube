@@ -16,7 +16,7 @@
   self_made: true
   birth_year: 1963
   legend: false
-  videos: 118
+  videos: 119
   wikidata: https://www.wikidata.org/wiki/Q305177
   wikipedia: https://en.wikipedia.org/wiki/Jensen_Huang
 - qid: Q5284
@@ -39,7 +39,7 @@
   self_made: true
   birth_year: 1955
   legend: false
-  videos: 90
+  videos: 92
   wikidata: https://www.wikidata.org/wiki/Q5284
   wikipedia: https://en.wikipedia.org/wiki/Bill_Gates
 - qid: Q47213
@@ -63,6 +63,23 @@
   videos: 84
   wikidata: https://www.wikidata.org/wiki/Q47213
   wikipedia: https://en.wikipedia.org/wiki/Warren_Buffett
+- qid: Q317521
+  name: Elon Musk
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 790000000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q317521#P2218
+  net_worth_date: '2026-06-12'
+  peak_net_worth_usd: 907000000000.0
+  industry: Automotive
+  self_made: true
+  birth_year: 1971
+  legend: false
+  videos: 81
+  wikidata: https://www.wikidata.org/wiki/Q317521
+  wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q62882
   name: Marc Andreessen
   aliases:
@@ -82,23 +99,6 @@
   videos: 80
   wikidata: https://www.wikidata.org/wiki/Q62882
   wikipedia: https://en.wikipedia.org/wiki/Marc_Andreessen
-- qid: Q317521
-  name: Elon Musk
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 790000000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q317521#P2218
-  net_worth_date: '2026-06-12'
-  peak_net_worth_usd: 907000000000.0
-  industry: Automotive
-  self_made: true
-  birth_year: 1971
-  legend: false
-  videos: 80
-  wikidata: https://www.wikidata.org/wiki/Q317521
-  wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q7407093
   name: Sam Altman
   aliases: []
@@ -113,7 +113,7 @@
   self_made: true
   birth_year: 1985
   legend: false
-  videos: 76
+  videos: 77
   wikidata: https://www.wikidata.org/wiki/Q7407093
   wikipedia: https://en.wikipedia.org/wiki/Sam_Altman
 - qid: Q7297378
@@ -455,6 +455,66 @@
   videos: 27
   wikidata: https://www.wikidata.org/wiki/Q15109625
   wikipedia: https://en.wikipedia.org/wiki/Howard_Marks_(investor)
+- qid: Q312556
+  name: Jeff Bezos
+  aliases:
+  - Jeff Jorgensen
+  - Jeffrey Jorgensen
+  status: living
+  died: null
+  net_worth_usd: 224000000000.0
+  net_worth_source: 'Wikipedia: The World''s Billionaires'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1389881856
+  net_worth_date: '2026'
+  peak_net_worth_usd: 241000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1964
+  legend: false
+  videos: 27
+  wikidata: https://www.wikidata.org/wiki/Q312556
+  wikipedia: https://en.wikipedia.org/wiki/Jeff_Bezos
+- qid: Q922169
+  name: Jamie Dimon
+  aliases:
+  - James "Jamie" Dimon
+  - James Dimon
+  status: living
+  died: null
+  net_worth_usd: 3000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jamie_Dimon&oldid=1387406226
+  net_worth_date: '2025'
+  peak_net_worth_usd: 3000000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1956
+  legend: false
+  videos: 27
+  wikidata: https://www.wikidata.org/wiki/Q922169
+  wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
+- qid: Q92759
+  name: Larry Ellison
+  aliases:
+  - Larry J Ellison
+  - Lawrence Ellison
+  - Lawrence J. Ellison
+  - Lawrence Joseph "Larry" Ellison
+  - Lawrence Joseph Ellison
+  status: living
+  died: null
+  net_worth_usd: 190000000000.0
+  net_worth_source: 'Wikipedia: The World''s Billionaires'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1389881856
+  net_worth_date: '2026'
+  peak_net_worth_usd: 276000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1944
+  legend: false
+  videos: 26
+  wikidata: https://www.wikidata.org/wiki/Q92759
+  wikipedia: https://en.wikipedia.org/wiki/Larry_Ellison
 - qid: Q108871755
   name: Dylan Field
   aliases:
@@ -474,44 +534,6 @@
   videos: 26
   wikidata: https://www.wikidata.org/wiki/Q108871755
   wikipedia: https://en.wikipedia.org/wiki/Dylan_Field
-- qid: Q312556
-  name: Jeff Bezos
-  aliases:
-  - Jeff Jorgensen
-  - Jeffrey Jorgensen
-  status: living
-  died: null
-  net_worth_usd: 224000000000.0
-  net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1389881856
-  net_worth_date: '2026'
-  peak_net_worth_usd: 241000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1964
-  legend: false
-  videos: 26
-  wikidata: https://www.wikidata.org/wiki/Q312556
-  wikipedia: https://en.wikipedia.org/wiki/Jeff_Bezos
-- qid: Q922169
-  name: Jamie Dimon
-  aliases:
-  - James "Jamie" Dimon
-  - James Dimon
-  status: living
-  died: null
-  net_worth_usd: 3000000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jamie_Dimon&oldid=1387406226
-  net_worth_date: '2025'
-  peak_net_worth_usd: 3000000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1956
-  legend: false
-  videos: 26
-  wikidata: https://www.wikidata.org/wiki/Q922169
-  wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q2685
   name: Arnold Schwarzenegger
   aliases: []
@@ -603,28 +625,6 @@
   videos: 24
   wikidata: https://www.wikidata.org/wiki/Q5527865
   wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
-- qid: Q92759
-  name: Larry Ellison
-  aliases:
-  - Larry J Ellison
-  - Lawrence Ellison
-  - Lawrence J. Ellison
-  - Lawrence Joseph "Larry" Ellison
-  - Lawrence Joseph Ellison
-  status: living
-  died: null
-  net_worth_usd: 190000000000.0
-  net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1389881856
-  net_worth_date: '2026'
-  peak_net_worth_usd: 276000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1944
-  legend: false
-  videos: 23
-  wikidata: https://www.wikidata.org/wiki/Q92759
-  wikipedia: https://en.wikipedia.org/wiki/Larry_Ellison
 - qid: Q103335665
   name: Dario Amodei
   aliases: []
@@ -849,6 +849,26 @@
   videos: 18
   wikidata: https://www.wikidata.org/wiki/Q3503829
   wikipedia: https://en.wikipedia.org/wiki/Sundar_Pichai
+- qid: Q907936
+  name: Bill H. Gross
+  aliases:
+  - Bill Gross
+  - William H. Gross
+  - William Hunt Gross
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1944
+  legend: false
+  videos: 18
+  wikidata: https://www.wikidata.org/wiki/Q907936
+  wikipedia: https://en.wikipedia.org/wiki/Bill_H._Gross
 - qid: Q7146257
   name: Patrick Collison
   aliases: []
@@ -974,26 +994,6 @@
   videos: 17
   wikidata: https://www.wikidata.org/wiki/Q50082669
   wikipedia: https://en.wikipedia.org/wiki/George_Kurtz
-- qid: Q907936
-  name: Bill H. Gross
-  aliases:
-  - Bill Gross
-  - William H. Gross
-  - William Hunt Gross
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1944
-  legend: false
-  videos: 17
-  wikidata: https://www.wikidata.org/wiki/Q907936
-  wikipedia: https://en.wikipedia.org/wiki/Bill_H._Gross
 - qid: Q335552
   name: Jack Dorsey
   aliases:
@@ -1274,6 +1274,27 @@
   videos: 14
   wikidata: https://www.wikidata.org/wiki/Q8877
   wikipedia: https://en.wikipedia.org/wiki/Steven_Spielberg
+- qid: Q1137062
+  name: Jack Ma
+  aliases:
+  - Jack Ma Yun
+  - Ma Yun
+  - Mǎ Yún
+  - Teacher Ma Yun
+  status: living
+  died: null
+  net_worth_usd: 22800000000.0
+  net_worth_source: 'Wikipedia: List of Chinese by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Chinese_by_net_worth&oldid=1387033021
+  net_worth_date: '2022'
+  peak_net_worth_usd: 37300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1964
+  legend: false
+  videos: 14
+  wikidata: https://www.wikidata.org/wiki/Q1137062
+  wikipedia: https://en.wikipedia.org/wiki/Jack_Ma
 - qid: Q8061829
   name: Yusaku Maezawa
   aliases:
@@ -1473,27 +1494,6 @@
   videos: 13
   wikidata: https://www.wikidata.org/wiki/Q1359151
   wikipedia: https://en.wikipedia.org/wiki/Lloyd_Blankfein
-- qid: Q1137062
-  name: Jack Ma
-  aliases:
-  - Jack Ma Yun
-  - Ma Yun
-  - Mǎ Yún
-  - Teacher Ma Yun
-  status: living
-  died: null
-  net_worth_usd: 22800000000.0
-  net_worth_source: 'Wikipedia: List of Chinese by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Chinese_by_net_worth&oldid=1387033021
-  net_worth_date: '2022'
-  peak_net_worth_usd: 37300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1964
-  legend: false
-  videos: 13
-  wikidata: https://www.wikidata.org/wiki/Q1137062
-  wikipedia: https://en.wikipedia.org/wiki/Jack_Ma
 - qid: Q119721378
   name: Daniela Amodei
   aliases: []
@@ -1695,6 +1695,25 @@
   videos: 10
   wikidata: https://www.wikidata.org/wiki/Q901670
   wikipedia: https://en.wikipedia.org/wiki/Daniel_Ek
+- qid: Q1380459
+  name: John Doerr
+  aliases:
+  - L. John Doerr
+  - Louis John Doerr
+  status: living
+  died: null
+  net_worth_usd: 16100000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q1380459#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 16100000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1951
+  legend: false
+  videos: 10
+  wikidata: https://www.wikidata.org/wiki/Q1380459
+  wikipedia: https://en.wikipedia.org/wiki/John_Doerr
 - qid: Q9079904
   name: Steve Jurvetson
   aliases: []
@@ -1864,25 +1883,6 @@
   videos: 9
   wikidata: https://www.wikidata.org/wiki/Q16734050
   wikipedia: https://en.wikipedia.org/wiki/Chamath_Palihapitiya
-- qid: Q1380459
-  name: John Doerr
-  aliases:
-  - L. John Doerr
-  - Louis John Doerr
-  status: living
-  died: null
-  net_worth_usd: 16100000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q1380459#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 16100000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1951
-  legend: false
-  videos: 9
-  wikidata: https://www.wikidata.org/wiki/Q1380459
-  wikipedia: https://en.wikipedia.org/wiki/John_Doerr
 - qid: Q7612894
   name: Steve Huffman
   aliases:
@@ -2016,6 +2016,25 @@
   videos: 8
   wikidata: https://www.wikidata.org/wiki/Q15439301
   wikipedia: https://en.wikipedia.org/wiki/Evan_Spiegel
+- qid: Q50505362
+  name: Nik Storonsky
+  aliases:
+  - Nik Storonsky
+  - Nikolay Storonsky
+  status: living
+  died: null
+  net_worth_usd: 18800000000.0
+  net_worth_source: 'Wikipedia: List of British billionaires by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_British_billionaires_by_net_worth&oldid=1385502511
+  net_worth_date: '2026'
+  peak_net_worth_usd: 18800000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1984
+  legend: false
+  videos: 8
+  wikidata: https://www.wikidata.org/wiki/Q50505362
+  wikipedia: https://en.wikipedia.org/wiki/Nik_Storonsky
 - qid: Q105729183
   name: Daniel Dines
   aliases:
@@ -2254,25 +2273,6 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q7624176
   wikipedia: https://en.wikipedia.org/wiki/Strive_Masiyiwa
-- qid: Q50505362
-  name: Nik Storonsky
-  aliases:
-  - Nik Storonsky
-  - Nikolay Storonsky
-  status: living
-  died: null
-  net_worth_usd: 18800000000.0
-  net_worth_source: 'Wikipedia: List of British billionaires by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_British_billionaires_by_net_worth&oldid=1385502511
-  net_worth_date: '2026'
-  peak_net_worth_usd: 18800000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1984
-  legend: false
-  videos: 7
-  wikidata: https://www.wikidata.org/wiki/Q50505362
-  wikipedia: https://en.wikipedia.org/wiki/Nik_Storonsky
 - qid: Q18165291
   name: Joseph Tsai
   aliases:
@@ -2920,6 +2920,24 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q381748
   wikipedia: https://en.wikipedia.org/wiki/Anil_Ambani
+- qid: Q12730959
+  name: Ion Stoica
+  aliases:
+  - Ion Lucrețiu Stoica
+  status: living
+  died: null
+  net_worth_usd: 1600000000.0
+  net_worth_source: 'Wikipedia: List of Romanians by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Romanians_by_net_worth&oldid=1388620531
+  net_worth_date: ''
+  peak_net_worth_usd: 1600000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1965
+  legend: false
+  videos: 5
+  wikidata: https://www.wikidata.org/wiki/Q12730959
+  wikipedia: https://en.wikipedia.org/wiki/Ion_Stoica
 - qid: Q27881473
   name: Vivek Ramaswamy
   aliases:
@@ -3818,6 +3836,23 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q2505089
   wikipedia: https://en.wikipedia.org/wiki/U%C4%9Fur_%C5%9Eahin
+- qid: Q8048424
+  name: Yang Lan
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:Billionaires from Beijing'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:Billionaires_from_Beijing
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1968
+  legend: false
+  videos: 4
+  wikidata: https://www.wikidata.org/wiki/Q8048424
+  wikipedia: https://en.wikipedia.org/wiki/Yang_Lan
 - qid: Q557305
   name: Phil Knight
   aliases:
@@ -4604,23 +4639,6 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q92379963
   wikipedia: https://en.wikipedia.org/wiki/%C3%96zlem_T%C3%BCreci
-- qid: Q8048424
-  name: Yang Lan
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:Billionaires from Beijing'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:Billionaires_from_Beijing
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1968
-  legend: false
-  videos: 3
-  wikidata: https://www.wikidata.org/wiki/Q8048424
-  wikipedia: https://en.wikipedia.org/wiki/Yang_Lan
 - qid: Q4964404
   name: Brian L. Roberts
   aliases:
@@ -4805,6 +4823,23 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q88917
   wikipedia: https://en.wikipedia.org/wiki/Nicolas_Berggruen
+- qid: Q370092
+  name: T. Boone Pickens
+  aliases: []
+  status: deceased
+  died: '2019-09-11'
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1928
+  legend: false
+  videos: 3
+  wikidata: https://www.wikidata.org/wiki/Q370092
+  wikipedia: https://en.wikipedia.org/wiki/T._Boone_Pickens
 - qid: Q55183313
   name: Harsh Mariwala
   aliases: []
@@ -4877,24 +4912,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q137206729
   wikipedia: https://en.wikipedia.org/wiki/Luana_Lopes_Lara
-- qid: Q12730959
-  name: Ion Stoica
-  aliases:
-  - Ion Lucrețiu Stoica
-  status: living
-  died: null
-  net_worth_usd: 1600000000.0
-  net_worth_source: 'Wikipedia: List of Romanians by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Romanians_by_net_worth&oldid=1388620531
-  net_worth_date: ''
-  peak_net_worth_usd: 1600000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1965
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q12730959
-  wikipedia: https://en.wikipedia.org/wiki/Ion_Stoica
 - qid: Q55138692
   name: Fred Luddy
   aliases: []
@@ -5702,6 +5719,23 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q4800159
   wikipedia: https://en.wikipedia.org/wiki/Arthur_Rock
+- qid: Q335047
+  name: Bill Joy
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Technology
+  self_made: true
+  birth_year: 1954
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q335047
+  wikipedia: https://en.wikipedia.org/wiki/Bill_Joy
 - qid: Q6381629
   name: Ted Leonsis
   aliases:
@@ -6225,6 +6259,26 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q6107281
   wikipedia: https://en.wikipedia.org/wiki/J._Tomilson_Hill
+- qid: Q710924
+  name: Jeffrey Skoll
+  aliases:
+  - Jeffrey Skoll
+  - Jeffrey Stuart Skoll
+  - Jeff Skoll
+  status: living
+  died: null
+  net_worth_usd: 5400000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q710924#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 5400000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1965
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q710924
+  wikipedia: https://en.wikipedia.org/wiki/Jeffrey_Skoll
 - qid: Q1391723
   name: Naguib Sawiris
   aliases:
@@ -7271,23 +7325,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q65344
   wikipedia: https://en.wikipedia.org/wiki/Andy_Bechtolsheim
-- qid: Q335047
-  name: Bill Joy
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Technology
-  self_made: true
-  birth_year: 1954
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q335047
-  wikipedia: https://en.wikipedia.org/wiki/Bill_Joy
 - qid: Q5294809
   name: Donald B. Marron Sr.
   aliases:
@@ -8402,23 +8439,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q6142713
   wikipedia: https://en.wikipedia.org/wiki/James_Tisch
-- qid: Q370092
-  name: T. Boone Pickens
-  aliases: []
-  status: deceased
-  died: '2019-09-11'
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1928
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q370092
-  wikipedia: https://en.wikipedia.org/wiki/T._Boone_Pickens
 - qid: Q97748633
   name: Miguel Bezos
   aliases:
@@ -8596,26 +8616,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q23418611
   wikipedia: https://en.wikipedia.org/wiki/Neil_Shen
-- qid: Q710924
-  name: Jeffrey Skoll
-  aliases:
-  - Jeffrey Skoll
-  - Jeffrey Stuart Skoll
-  - Jeff Skoll
-  status: living
-  died: null
-  net_worth_usd: 5400000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q710924#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 5400000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1965
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q710924
-  wikipedia: https://en.wikipedia.org/wiki/Jeffrey_Skoll
 - qid: Q5301728
   name: Douglas Leone
   aliases:
@@ -9124,3 +9124,20 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q3522726
   wikipedia: https://en.wikipedia.org/wiki/Shiv_Nadar
+- qid: Q4272092
+  name: John Abele
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 1900000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=John_Abele&oldid=1388959953
+  net_worth_date: '2010'
+  peak_net_worth_usd: 1900000000.0
+  industry: ''
+  self_made: null
+  birth_year: 1941
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q4272092
+  wikipedia: https://en.wikipedia.org/wiki/John_Abele

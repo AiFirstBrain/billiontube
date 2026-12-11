@@ -37071,6 +37071,14 @@
      "date": "",
      "source": "Wikipedia: Category:American billionaires",
      "url": "https://en.wikipedia.org/wiki/Category:American_billionaires"
+    },
+    {
+     "usd": 1900000000.0,
+     "amount": 1900000000.0,
+     "ccy": "USD",
+     "date": "2010",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=John_Abele&oldid=1388959953"
     }
    ],
    "human": true,
@@ -37082,7 +37090,8 @@
     "businessperson"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/John_Abele",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q1161288",
