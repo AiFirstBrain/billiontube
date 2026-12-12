@@ -29859,6 +29859,14 @@
      "date": "",
      "source": "Wikipedia: Category:Billionaires from Zhejiang",
      "url": "https://en.wikipedia.org/wiki/Category:Billionaires_from_Zhejiang"
+    },
+    {
+     "usd": 2800000000.0,
+     "amount": 2800000000.0,
+     "ccy": "USD",
+     "date": "2024",
+     "source": "Wikipedia article",
+     "url": "https://en.wikipedia.org/w/index.php?title=Guo_Guangchang&oldid=1372523982"
     }
    ],
    "human": true,
@@ -29874,7 +29882,8 @@
    "living": true,
    "labels_other": [
     "ग्वा ग्वॉन्गचांग"
-   ]
+   ],
+   "enriched": true
   },
   {
    "qid": "Q1752623",
