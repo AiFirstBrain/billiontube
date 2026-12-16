@@ -57,7 +57,7 @@
   self_made: true
   birth_year: 1930
   legend: false
-  videos: 87
+  videos: 88
   wikidata: https://www.wikidata.org/wiki/Q47213
   wikipedia: https://en.wikipedia.org/wiki/Warren_Buffett
 - qid: Q317521
@@ -74,7 +74,7 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 85
+  videos: 86
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q62882
@@ -230,7 +230,7 @@
   self_made: true
   birth_year: 1970
   legend: false
-  videos: 50
+  videos: 51
   wikidata: https://www.wikidata.org/wiki/Q98115159
   wikipedia: https://en.wikipedia.org/wiki/Nikhil_Kamath
 - qid: Q92747
@@ -267,24 +267,6 @@
   videos: 41
   wikidata: https://www.wikidata.org/wiki/Q64705310
   wikipedia: https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)
-- qid: Q8564253
-  name: Folorunso Alakija
-  aliases:
-  - Folorunsho Alakija
-  status: living
-  died: null
-  net_worth_usd: 1610000000.0
-  net_worth_source: 'Wikipedia: List of Nigerian billionaires by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Nigerian_billionaires_by_net_worth&oldid=1378781647
-  net_worth_date: '2017'
-  peak_net_worth_usd: 2500000000.0
-  industry: Energy
-  self_made: true
-  birth_year: 1951
-  legend: false
-  videos: 41
-  wikidata: https://www.wikidata.org/wiki/Q8564253
-  wikipedia: https://en.wikipedia.org/wiki/Folorunso_Alakija
 - qid: Q36215
   name: Mark Zuckerberg
   aliases:
@@ -303,9 +285,27 @@
   self_made: true
   birth_year: 1984
   legend: false
-  videos: 40
+  videos: 41
   wikidata: https://www.wikidata.org/wiki/Q36215
   wikipedia: https://en.wikipedia.org/wiki/Mark_Zuckerberg
+- qid: Q8564253
+  name: Folorunso Alakija
+  aliases:
+  - Folorunsho Alakija
+  status: living
+  died: null
+  net_worth_usd: 1610000000.0
+  net_worth_source: 'Wikipedia: List of Nigerian billionaires by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Nigerian_billionaires_by_net_worth&oldid=1378781647
+  net_worth_date: '2017'
+  peak_net_worth_usd: 2500000000.0
+  industry: Energy
+  self_made: true
+  birth_year: 1951
+  legend: false
+  videos: 41
+  wikidata: https://www.wikidata.org/wiki/Q8564253
+  wikipedia: https://en.wikipedia.org/wiki/Folorunso_Alakija
 - qid: Q211098
   name: Reid Hoffman
   aliases:
@@ -680,6 +680,23 @@
   videos: 22
   wikidata: https://www.wikidata.org/wiki/Q3195170
   wikipedia: https://en.wikipedia.org/wiki/Ken_Griffin
+- qid: Q218630
+  name: Michael Dell
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 129000000000.0
+  net_worth_source: 'Wikipedia: List of Americans by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
+  net_worth_date: '2025'
+  peak_net_worth_usd: 129000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1965
+  legend: false
+  videos: 22
+  wikidata: https://www.wikidata.org/wiki/Q218630
+  wikipedia: https://en.wikipedia.org/wiki/Michael_Dell
 - qid: Q3218882
   name: Larry Fink
   aliases:
@@ -735,23 +752,6 @@
   videos: 21
   wikidata: https://www.wikidata.org/wiki/Q16233063
   wikipedia: https://en.wikipedia.org/wiki/John_Collison
-- qid: Q218630
-  name: Michael Dell
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 129000000000.0
-  net_worth_source: 'Wikipedia: List of Americans by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
-  net_worth_date: '2025'
-  peak_net_worth_usd: 129000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1965
-  legend: false
-  videos: 21
-  wikidata: https://www.wikidata.org/wiki/Q218630
-  wikipedia: https://en.wikipedia.org/wiki/Michael_Dell
 - qid: Q265852
   name: Tim Cook
   aliases:
@@ -1607,6 +1607,43 @@
   videos: 12
   wikidata: https://www.wikidata.org/wiki/Q53944
   wikipedia: https://en.wikipedia.org/wiki/Rupert_Murdoch
+- qid: Q7836291
+  name: Travis Kalanick
+  aliases:
+  - Kalanick
+  - Travis C. Kalanick
+  - Travis Cordell Kalanick
+  status: living
+  died: null
+  net_worth_usd: 3600000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Travis_Kalanick&oldid=1387465426
+  net_worth_date: ''
+  peak_net_worth_usd: 3600000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1976
+  legend: false
+  videos: 11
+  wikidata: https://www.wikidata.org/wiki/Q7836291
+  wikipedia: https://en.wikipedia.org/wiki/Travis_Kalanick
+- qid: Q16734050
+  name: Chamath Palihapitiya
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1976
+  legend: false
+  videos: 11
+  wikidata: https://www.wikidata.org/wiki/Q16734050
+  wikipedia: https://en.wikipedia.org/wiki/Chamath_Palihapitiya
 - qid: Q117788077
   name: Brett Adcock
   aliases: []
@@ -1660,6 +1697,26 @@
   videos: 11
   wikidata: https://www.wikidata.org/wiki/Q561960
   wikipedia: https://en.wikipedia.org/wiki/Evan_Williams_(internet_entrepreneur)
+- qid: Q55800
+  name: Oprah Winfrey
+  aliases:
+  - Oprah
+  - Oprah Gail Winfrey
+  - Orpah Gail Winfrey
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:African-American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:African-American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1954
+  legend: false
+  videos: 11
+  wikidata: https://www.wikidata.org/wiki/Q55800
+  wikipedia: https://en.wikipedia.org/wiki/Oprah_Winfrey
 - qid: Q16132585
   name: Amnon Shashua
   aliases:
@@ -1695,43 +1752,6 @@
   videos: 11
   wikidata: https://www.wikidata.org/wiki/Q712802
   wikipedia: https://en.wikipedia.org/wiki/Ren_Zhengfei
-- qid: Q7836291
-  name: Travis Kalanick
-  aliases:
-  - Kalanick
-  - Travis C. Kalanick
-  - Travis Cordell Kalanick
-  status: living
-  died: null
-  net_worth_usd: 3600000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Travis_Kalanick&oldid=1387465426
-  net_worth_date: ''
-  peak_net_worth_usd: 3600000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1976
-  legend: false
-  videos: 10
-  wikidata: https://www.wikidata.org/wiki/Q7836291
-  wikipedia: https://en.wikipedia.org/wiki/Travis_Kalanick
-- qid: Q16734050
-  name: Chamath Palihapitiya
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1976
-  legend: false
-  videos: 10
-  wikidata: https://www.wikidata.org/wiki/Q16734050
-  wikipedia: https://en.wikipedia.org/wiki/Chamath_Palihapitiya
 - qid: Q901670
   name: Daniel Ek
   aliases:
@@ -1827,26 +1847,6 @@
   videos: 10
   wikidata: https://www.wikidata.org/wiki/Q21175252
   wikipedia: https://en.wikipedia.org/wiki/Robert_F._Smith_(investor)
-- qid: Q55800
-  name: Oprah Winfrey
-  aliases:
-  - Oprah
-  - Oprah Gail Winfrey
-  - Orpah Gail Winfrey
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:African-American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:African-American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1954
-  legend: false
-  videos: 10
-  wikidata: https://www.wikidata.org/wiki/Q55800
-  wikipedia: https://en.wikipedia.org/wiki/Oprah_Winfrey
 - qid: Q4465
   name: Peter Jackson
   aliases:
@@ -6186,6 +6186,24 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q17059044
   wikipedia: https://en.wikipedia.org/wiki/Nick_Woodman
+- qid: Q981479
+  name: Carl Icahn
+  aliases:
+  - Carl Celian Icahn
+  status: living
+  died: null
+  net_worth_usd: 17400000000.0
+  net_worth_source: 'Wikidata P2218 (stated in: The World''s Billionaires)'
+  net_worth_url: https://www.wikidata.org/wiki/Q981479#P2218
+  net_worth_date: '2019-01-01'
+  peak_net_worth_usd: 24500000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1936
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q981479
+  wikipedia: https://en.wikipedia.org/wiki/Carl_Icahn
 - qid: Q92985
   name: Robin Li
   aliases:
@@ -8332,24 +8350,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q2276408
   wikipedia: https://en.wikipedia.org/wiki/Shahid_Khan
-- qid: Q981479
-  name: Carl Icahn
-  aliases:
-  - Carl Celian Icahn
-  status: living
-  died: null
-  net_worth_usd: 17400000000.0
-  net_worth_source: 'Wikidata P2218 (stated in: The World''s Billionaires)'
-  net_worth_url: https://www.wikidata.org/wiki/Q981479#P2218
-  net_worth_date: '2019-01-01'
-  peak_net_worth_usd: 24500000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1936
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q981479
-  wikipedia: https://en.wikipedia.org/wiki/Carl_Icahn
 - qid: Q8991047
   name: Liu Qiangdong
   aliases:
