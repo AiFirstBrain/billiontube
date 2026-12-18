@@ -56,7 +56,7 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 88
+  videos: 89
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q47213
@@ -268,7 +268,7 @@
   self_made: true
   birth_year: 1984
   legend: false
-  videos: 42
+  videos: 43
   wikidata: https://www.wikidata.org/wiki/Q36215
   wikipedia: https://en.wikipedia.org/wiki/Mark_Zuckerberg
 - qid: Q64705310
@@ -1329,6 +1329,24 @@
   videos: 14
   wikidata: https://www.wikidata.org/wiki/Q1359151
   wikipedia: https://en.wikipedia.org/wiki/Lloyd_Blankfein
+- qid: Q14086
+  name: Marissa Mayer
+  aliases:
+  - Marissa Ann Mayer
+  status: living
+  died: null
+  net_worth_usd: 1300000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1388799432
+  net_worth_date: '2025'
+  peak_net_worth_usd: 1300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1975
+  legend: false
+  videos: 14
+  wikidata: https://www.wikidata.org/wiki/Q14086
+  wikipedia: https://en.wikipedia.org/wiki/Marissa_Mayer
 - qid: Q5217973
   name: Daniel Lubetzky
   aliases: []
@@ -1493,24 +1511,28 @@
   videos: 13
   wikidata: https://www.wikidata.org/wiki/Q1561837
   wikipedia: https://en.wikipedia.org/wiki/Stewart_Butterfield
-- qid: Q14086
-  name: Marissa Mayer
+- qid: Q53944
+  name: Rupert Murdoch
   aliases:
-  - Marissa Ann Mayer
+  - Keith Murdoch
+  - Keith Rupert Murdoch
+  - Keiþ Murdoch
+  - Keiþ Rupert Murdoch
+  - Murdoch
   status: living
   died: null
-  net_worth_usd: 1300000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1388799432
-  net_worth_date: '2025'
-  peak_net_worth_usd: 1300000000.0
-  industry: Technology
+  net_worth_usd: 7170000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q53944#P2218
+  net_worth_date: '2019-05-28'
+  peak_net_worth_usd: 19400000000.0
+  industry: Media & Entertainment
   self_made: true
-  birth_year: 1975
+  birth_year: 1931
   legend: false
   videos: 13
-  wikidata: https://www.wikidata.org/wiki/Q14086
-  wikipedia: https://en.wikipedia.org/wiki/Marissa_Mayer
+  wikidata: https://www.wikidata.org/wiki/Q53944
+  wikipedia: https://en.wikipedia.org/wiki/Rupert_Murdoch
 - qid: Q119721378
   name: Daniela Amodei
   aliases: []
@@ -1624,28 +1646,6 @@
   videos: 12
   wikidata: https://www.wikidata.org/wiki/Q561960
   wikipedia: https://en.wikipedia.org/wiki/Evan_Williams_(internet_entrepreneur)
-- qid: Q53944
-  name: Rupert Murdoch
-  aliases:
-  - Keith Murdoch
-  - Keith Rupert Murdoch
-  - Keiþ Murdoch
-  - Keiþ Rupert Murdoch
-  - Murdoch
-  status: living
-  died: null
-  net_worth_usd: 7170000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q53944#P2218
-  net_worth_date: '2019-05-28'
-  peak_net_worth_usd: 19400000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1931
-  legend: false
-  videos: 12
-  wikidata: https://www.wikidata.org/wiki/Q53944
-  wikipedia: https://en.wikipedia.org/wiki/Rupert_Murdoch
 - qid: Q16734050
   name: Chamath Palihapitiya
   aliases: []
@@ -4732,6 +4732,25 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q380152
   wikipedia: https://en.wikipedia.org/wiki/Azim_Premji
+- qid: Q16189572
+  name: Steve Witkoff
+  aliases:
+  - Steven Charles Witkoff
+  - Steven Witkoff
+  status: living
+  died: null
+  net_worth_usd: 2300000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1389889877
+  net_worth_date: '2026'
+  peak_net_worth_usd: 2300000000.0
+  industry: Real Estate
+  self_made: true
+  birth_year: 1957
+  legend: false
+  videos: 3
+  wikidata: https://www.wikidata.org/wiki/Q16189572
+  wikipedia: https://en.wikipedia.org/wiki/Steve_Witkoff
 - qid: Q16194372
   name: Jayshree Ullal
   aliases: []
@@ -5810,25 +5829,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q6511841
   wikipedia: https://en.wikipedia.org/wiki/Paul_Singer
-- qid: Q16189572
-  name: Steve Witkoff
-  aliases:
-  - Steven Charles Witkoff
-  - Steven Witkoff
-  status: living
-  died: null
-  net_worth_usd: 2300000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1389889877
-  net_worth_date: '2026'
-  peak_net_worth_usd: 2300000000.0
-  industry: Real Estate
-  self_made: true
-  birth_year: 1957
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q16189572
-  wikipedia: https://en.wikipedia.org/wiki/Steve_Witkoff
 - qid: Q16185577
   name: Leonard Schleifer
   aliases: []
