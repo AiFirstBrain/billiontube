@@ -39,7 +39,7 @@
   self_made: true
   birth_year: 1955
   legend: false
-  videos: 94
+  videos: 95
   wikidata: https://www.wikidata.org/wiki/Q5284
   wikipedia: https://en.wikipedia.org/wiki/Bill_Gates
 - qid: Q317521
@@ -56,7 +56,7 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 89
+  videos: 91
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q47213
@@ -271,6 +271,25 @@
   videos: 43
   wikidata: https://www.wikidata.org/wiki/Q36215
   wikipedia: https://en.wikipedia.org/wiki/Mark_Zuckerberg
+- qid: Q211098
+  name: Reid Hoffman
+  aliases:
+  - Reid G. Hoffman
+  - Reid Garrett Hoffman
+  status: living
+  died: null
+  net_worth_usd: 2700000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Reid_Hoffman&oldid=1389524212
+  net_worth_date: '2026'
+  peak_net_worth_usd: 2700000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1967
+  legend: false
+  videos: 42
+  wikidata: https://www.wikidata.org/wiki/Q211098
+  wikipedia: https://en.wikipedia.org/wiki/Reid_Hoffman
 - qid: Q64705310
   name: Brian Armstrong
   aliases: []
@@ -288,25 +307,6 @@
   videos: 41
   wikidata: https://www.wikidata.org/wiki/Q64705310
   wikipedia: https://en.wikipedia.org/wiki/Brian_Armstrong_(businessman)
-- qid: Q211098
-  name: Reid Hoffman
-  aliases:
-  - Reid G. Hoffman
-  - Reid Garrett Hoffman
-  status: living
-  died: null
-  net_worth_usd: 2700000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Reid_Hoffman&oldid=1389524212
-  net_worth_date: '2026'
-  peak_net_worth_usd: 2700000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1967
-  legend: false
-  videos: 41
-  wikidata: https://www.wikidata.org/wiki/Q211098
-  wikipedia: https://en.wikipedia.org/wiki/Reid_Hoffman
 - qid: Q8564253
   name: Folorunso Alakija
   aliases:
@@ -360,6 +360,25 @@
   videos: 37
   wikidata: https://www.wikidata.org/wiki/Q21153567
   wikipedia: https://en.wikipedia.org/wiki/Igor_Rybakov
+- qid: Q922169
+  name: Jamie Dimon
+  aliases:
+  - James "Jamie" Dimon
+  - James Dimon
+  status: living
+  died: null
+  net_worth_usd: 3000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jamie_Dimon&oldid=1391118914
+  net_worth_date: '2025'
+  peak_net_worth_usd: 3000000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1956
+  legend: false
+  videos: 36
+  wikidata: https://www.wikidata.org/wiki/Q922169
+  wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q194419
   name: Richard Branson
   aliases:
@@ -380,25 +399,6 @@
   videos: 35
   wikidata: https://www.wikidata.org/wiki/Q194419
   wikipedia: https://en.wikipedia.org/wiki/Richard_Branson
-- qid: Q922169
-  name: Jamie Dimon
-  aliases:
-  - James "Jamie" Dimon
-  - James Dimon
-  status: living
-  died: null
-  net_worth_usd: 3000000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jamie_Dimon&oldid=1391118914
-  net_worth_date: '2025'
-  peak_net_worth_usd: 3000000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1956
-  legend: false
-  videos: 34
-  wikidata: https://www.wikidata.org/wiki/Q922169
-  wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q318503
   name: Mark Cuban
   aliases: []
@@ -883,6 +883,24 @@
   videos: 18
   wikidata: https://www.wikidata.org/wiki/Q335552
   wikipedia: https://en.wikipedia.org/wiki/Jack_Dorsey
+- qid: Q23761601
+  name: Vijay Shekhar Sharma
+  aliases:
+  - Vijay Sharma
+  status: living
+  died: null
+  net_worth_usd: 1100000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Vijay_Shekhar_Sharma&oldid=1388504489
+  net_worth_date: '2022'
+  peak_net_worth_usd: 2300000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1978
+  legend: false
+  videos: 18
+  wikidata: https://www.wikidata.org/wiki/Q23761601
+  wikipedia: https://en.wikipedia.org/wiki/Vijay_Shekhar_Sharma
 - qid: Q234653
   name: Sheryl Sandberg
   aliases:
@@ -1032,24 +1050,6 @@
   videos: 17
   wikidata: https://www.wikidata.org/wiki/Q42574
   wikipedia: https://en.wikipedia.org/wiki/James_Cameron
-- qid: Q23761601
-  name: Vijay Shekhar Sharma
-  aliases:
-  - Vijay Sharma
-  status: living
-  died: null
-  net_worth_usd: 1100000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Vijay_Shekhar_Sharma&oldid=1388504489
-  net_worth_date: '2022'
-  peak_net_worth_usd: 2300000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1978
-  legend: false
-  videos: 17
-  wikidata: https://www.wikidata.org/wiki/Q23761601
-  wikipedia: https://en.wikipedia.org/wiki/Vijay_Shekhar_Sharma
 - qid: Q50082669
   name: George Kurtz
   aliases: []
@@ -1124,6 +1124,24 @@
   videos: 16
   wikidata: https://www.wikidata.org/wiki/Q2121029
   wikipedia: https://en.wikipedia.org/wiki/Anand_Mahindra
+- qid: Q181162
+  name: Steve Ballmer
+  aliases:
+  - Steve Anthony Ballmer
+  status: living
+  died: null
+  net_worth_usd: 153000000000.0
+  net_worth_source: 'Wikipedia: List of Americans by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
+  net_worth_date: '2025'
+  peak_net_worth_usd: 153000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1956
+  legend: false
+  videos: 15
+  wikidata: https://www.wikidata.org/wiki/Q181162
+  wikipedia: https://en.wikipedia.org/wiki/Steve_Ballmer
 - qid: Q1391255
   name: Nandan Nilekani
   aliases:
@@ -1223,24 +1241,6 @@
   videos: 15
   wikidata: https://www.wikidata.org/wiki/Q1137062
   wikipedia: https://en.wikipedia.org/wiki/Jack_Ma
-- qid: Q181162
-  name: Steve Ballmer
-  aliases:
-  - Steve Anthony Ballmer
-  status: living
-  died: null
-  net_worth_usd: 153000000000.0
-  net_worth_source: 'Wikipedia: List of Americans by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
-  net_worth_date: '2025'
-  peak_net_worth_usd: 153000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1956
-  legend: false
-  videos: 14
-  wikidata: https://www.wikidata.org/wiki/Q181162
-  wikipedia: https://en.wikipedia.org/wiki/Steve_Ballmer
 - qid: Q93014
   name: Max Levchin
   aliases: []
@@ -2684,6 +2684,24 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q136774101
   wikipedia: https://en.wikipedia.org/wiki/Michael_Truell
+- qid: Q472330
+  name: Howard Schultz
+  aliases:
+  - Howard D. Schultz
+  status: living
+  died: null
+  net_worth_usd: 4200000000.0
+  net_worth_source: 'Wikidata P2218 (stated in: Forbes)'
+  net_worth_url: https://www.wikidata.org/wiki/Q472330#P2218
+  net_worth_date: '2020-10-01'
+  peak_net_worth_usd: 4200000000.0
+  industry: Food & Beverage
+  self_made: true
+  birth_year: 1953
+  legend: false
+  videos: 6
+  wikidata: https://www.wikidata.org/wiki/Q472330
+  wikipedia: https://en.wikipedia.org/wiki/Howard_Schultz
 - qid: Q6777103
   name: Martine Rothblatt
   aliases:
@@ -3012,24 +3030,6 @@
   videos: 5
   wikidata: https://www.wikidata.org/wiki/Q27881473
   wikipedia: https://en.wikipedia.org/wiki/Vivek_Ramaswamy
-- qid: Q472330
-  name: Howard Schultz
-  aliases:
-  - Howard D. Schultz
-  status: living
-  died: null
-  net_worth_usd: 4200000000.0
-  net_worth_source: 'Wikidata P2218 (stated in: Forbes)'
-  net_worth_url: https://www.wikidata.org/wiki/Q472330#P2218
-  net_worth_date: '2020-10-01'
-  peak_net_worth_usd: 4200000000.0
-  industry: Food & Beverage
-  self_made: true
-  birth_year: 1953
-  legend: false
-  videos: 5
-  wikidata: https://www.wikidata.org/wiki/Q472330
-  wikipedia: https://en.wikipedia.org/wiki/Howard_Schultz
 - qid: Q15737800
   name: Jan Koum
   aliases:
@@ -3356,6 +3356,23 @@
   videos: 5
   wikidata: https://www.wikidata.org/wiki/Q315514
   wikipedia: https://en.wikipedia.org/wiki/Oleg_Deripaska
+- qid: Q370092
+  name: T. Boone Pickens
+  aliases: []
+  status: deceased
+  died: '2019-09-11'
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1928
+  legend: false
+  videos: 5
+  wikidata: https://www.wikidata.org/wiki/Q370092
+  wikipedia: https://en.wikipedia.org/wiki/T._Boone_Pickens
 - qid: Q134516712
   name: Anton Osika
   aliases: []
@@ -3803,6 +3820,25 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q193368
   wikipedia: https://en.wikipedia.org/wiki/Ted_Turner
+- qid: Q3181165
+  name: John C. Malone
+  aliases:
+  - John Carl Malone
+  - John Malone
+  status: living
+  died: null
+  net_worth_usd: 11300000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q3181165#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 11300000000.0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1941
+  legend: false
+  videos: 4
+  wikidata: https://www.wikidata.org/wiki/Q3181165
+  wikipedia: https://en.wikipedia.org/wiki/John_C._Malone
 - qid: Q14949405
   name: Noubar Afeyan
   aliases: []
@@ -3942,6 +3978,25 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q41179468
   wikipedia: https://en.wikipedia.org/wiki/Jos%C3%A9_Neves
+- qid: Q1440023
+  name: Jim Ratcliffe
+  aliases:
+  - James Ratcliffe
+  - Sir James Arthur Ratcliffe
+  status: living
+  died: null
+  net_worth_usd: 18400000000.0
+  net_worth_source: 'Wikipedia: List of British billionaires by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_British_billionaires_by_net_worth&oldid=1385502511
+  net_worth_date: '2026'
+  peak_net_worth_usd: 22900000000.0
+  industry: Manufacturing
+  self_made: true
+  birth_year: 1952
+  legend: false
+  videos: 4
+  wikidata: https://www.wikidata.org/wiki/Q1440023
+  wikipedia: https://en.wikipedia.org/wiki/Jim_Ratcliffe
 - qid: Q172724
   name: Bernie Ecclestone
   aliases:
@@ -4068,23 +4123,6 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q3022849
   wikipedia: https://en.wikipedia.org/wiki/Denis_O%27Brien
-- qid: Q370092
-  name: T. Boone Pickens
-  aliases: []
-  status: deceased
-  died: '2019-09-11'
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1928
-  legend: false
-  videos: 4
-  wikidata: https://www.wikidata.org/wiki/Q370092
-  wikipedia: https://en.wikipedia.org/wiki/T._Boone_Pickens
 - qid: Q34579349
   name: Adam Neumann
   aliases:
@@ -4578,25 +4616,6 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q4056654
   wikipedia: https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)
-- qid: Q3181165
-  name: John C. Malone
-  aliases:
-  - John Carl Malone
-  - John Malone
-  status: living
-  died: null
-  net_worth_usd: 11300000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q3181165#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 11300000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1941
-  legend: false
-  videos: 3
-  wikidata: https://www.wikidata.org/wiki/Q3181165
-  wikipedia: https://en.wikipedia.org/wiki/John_C._Malone
 - qid: Q3066193
   name: Tyler Winklevoss
   aliases:
@@ -4768,25 +4787,6 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q16194372
   wikipedia: https://en.wikipedia.org/wiki/Jayshree_Ullal
-- qid: Q1440023
-  name: Jim Ratcliffe
-  aliases:
-  - James Ratcliffe
-  - Sir James Arthur Ratcliffe
-  status: living
-  died: null
-  net_worth_usd: 18400000000.0
-  net_worth_source: 'Wikipedia: List of British billionaires by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_British_billionaires_by_net_worth&oldid=1385502511
-  net_worth_date: '2026'
-  peak_net_worth_usd: 22900000000.0
-  industry: Manufacturing
-  self_made: true
-  birth_year: 1952
-  legend: false
-  videos: 3
-  wikidata: https://www.wikidata.org/wiki/Q1440023
-  wikipedia: https://en.wikipedia.org/wiki/Jim_Ratcliffe
 - qid: Q327514
   name: Jon Huntsman Sr.
   aliases:
