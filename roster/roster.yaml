@@ -74,7 +74,7 @@
   self_made: true
   birth_year: 1930
   legend: false
-  videos: 88
+  videos: 89
   wikidata: https://www.wikidata.org/wiki/Q47213
   wikipedia: https://en.wikipedia.org/wiki/Warren_Buffett
 - qid: Q62882
@@ -103,7 +103,7 @@
   died: null
   net_worth_usd: 2000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Sam_Altman&oldid=1391274284
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Sam_Altman&oldid=1391644802
   net_worth_date: '2024'
   peak_net_worth_usd: 2000000000.0
   industry: Technology
@@ -268,7 +268,7 @@
   self_made: true
   birth_year: 1984
   legend: false
-  videos: 43
+  videos: 44
   wikidata: https://www.wikidata.org/wiki/Q36215
   wikipedia: https://en.wikipedia.org/wiki/Mark_Zuckerberg
 - qid: Q211098
@@ -280,7 +280,7 @@
   died: null
   net_worth_usd: 2700000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Reid_Hoffman&oldid=1389524212
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Reid_Hoffman&oldid=1392252244
   net_worth_date: '2026'
   peak_net_worth_usd: 2700000000.0
   industry: Technology
@@ -325,6 +325,25 @@
   videos: 41
   wikidata: https://www.wikidata.org/wiki/Q8564253
   wikipedia: https://en.wikipedia.org/wiki/Folorunso_Alakija
+- qid: Q922169
+  name: Jamie Dimon
+  aliases:
+  - James "Jamie" Dimon
+  - James Dimon
+  status: living
+  died: null
+  net_worth_usd: 3000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jamie_Dimon&oldid=1391118914
+  net_worth_date: '2025'
+  peak_net_worth_usd: 3000000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1956
+  legend: false
+  videos: 38
+  wikidata: https://www.wikidata.org/wiki/Q922169
+  wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q12908
   name: George Soros
   aliases: []
@@ -360,25 +379,6 @@
   videos: 37
   wikidata: https://www.wikidata.org/wiki/Q21153567
   wikipedia: https://en.wikipedia.org/wiki/Igor_Rybakov
-- qid: Q922169
-  name: Jamie Dimon
-  aliases:
-  - James "Jamie" Dimon
-  - James Dimon
-  status: living
-  died: null
-  net_worth_usd: 3000000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jamie_Dimon&oldid=1391118914
-  net_worth_date: '2025'
-  peak_net_worth_usd: 3000000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1956
-  legend: false
-  videos: 36
-  wikidata: https://www.wikidata.org/wiki/Q922169
-  wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q194419
   name: Richard Branson
   aliases:
@@ -389,7 +389,7 @@
   died: null
   net_worth_usd: 3000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Richard_Branson&oldid=1388641515
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Richard_Branson&oldid=1391706300
   net_worth_date: '2023'
   peak_net_worth_usd: 3000000000.0
   industry: Diversified
@@ -540,7 +540,7 @@
   died: null
   net_worth_usd: 1100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dylan_Field&oldid=1383715570
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dylan_Field&oldid=1392505237
   net_worth_date: '2026'
   peak_net_worth_usd: 1100000000.0
   industry: Technology
@@ -568,6 +568,26 @@
   videos: 26
   wikidata: https://www.wikidata.org/wiki/Q4963341
   wikipedia: https://en.wikipedia.org/wiki/Brian_Chesky
+- qid: Q5527865
+  name: Gautam Adani
+  aliases:
+  - Gautam Shantilal Adani
+  - Gautambhai Adani
+  - Gautambhai Shantilal Adani
+  status: living
+  died: null
+  net_worth_usd: 84000000000.0
+  net_worth_source: 'Wikipedia: List of South Asian people by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_South_Asian_people_by_net_worth&oldid=1311857761
+  net_worth_date: '2024'
+  peak_net_worth_usd: 148700000000.0
+  industry: Diversified
+  self_made: true
+  birth_year: 1962
+  legend: false
+  videos: 26
+  wikidata: https://www.wikidata.org/wiki/Q5527865
+  wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
 - qid: Q2685
   name: Arnold Schwarzenegger
   aliases: []
@@ -602,26 +622,6 @@
   videos: 25
   wikidata: https://www.wikidata.org/wiki/Q23016890
   wikipedia: https://en.wikipedia.org/wiki/Ali_Ghodsi
-- qid: Q5527865
-  name: Gautam Adani
-  aliases:
-  - Gautam Shantilal Adani
-  - Gautambhai Adani
-  - Gautambhai Shantilal Adani
-  status: living
-  died: null
-  net_worth_usd: 84000000000.0
-  net_worth_source: 'Wikipedia: List of South Asian people by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_South_Asian_people_by_net_worth&oldid=1311857761
-  net_worth_date: '2024'
-  peak_net_worth_usd: 148700000000.0
-  industry: Diversified
-  self_made: true
-  birth_year: 1962
-  legend: false
-  videos: 24
-  wikidata: https://www.wikidata.org/wiki/Q5527865
-  wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
 - qid: Q607
   name: Michael Bloomberg
   aliases:
@@ -650,7 +650,7 @@
   died: null
   net_worth_usd: 21600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1391372645
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1392172711
   net_worth_date: '2026'
   peak_net_worth_usd: 21600000000.0
   industry: Technology
@@ -809,24 +809,6 @@
   videos: 19
   wikidata: https://www.wikidata.org/wiki/Q450628
   wikipedia: https://en.wikipedia.org/wiki/Safra_Catz
-- qid: Q20117554
-  name: David Baszucki
-  aliases:
-  - Builderman
-  status: living
-  died: null
-  net_worth_usd: 7000000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q20117554#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 7000000000.0
-  industry: Gaming & Casinos
-  self_made: true
-  birth_year: 1963
-  legend: false
-  videos: 19
-  wikidata: https://www.wikidata.org/wiki/Q20117554
-  wikipedia: https://en.wikipedia.org/wiki/David_Baszucki
 - qid: Q3503829
   name: Sundar Pichai
   aliases:
@@ -845,9 +827,27 @@
   self_made: true
   birth_year: 1972
   legend: false
-  videos: 18
+  videos: 19
   wikidata: https://www.wikidata.org/wiki/Q3503829
   wikipedia: https://en.wikipedia.org/wiki/Sundar_Pichai
+- qid: Q20117554
+  name: David Baszucki
+  aliases:
+  - Builderman
+  status: living
+  died: null
+  net_worth_usd: 7000000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q20117554#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 7000000000.0
+  industry: Gaming & Casinos
+  self_made: true
+  birth_year: 1963
+  legend: false
+  videos: 19
+  wikidata: https://www.wikidata.org/wiki/Q20117554
+  wikipedia: https://en.wikipedia.org/wiki/David_Baszucki
 - qid: Q738005
   name: Vinod Khosla
   aliases: []
@@ -883,6 +883,25 @@
   videos: 18
   wikidata: https://www.wikidata.org/wiki/Q335552
   wikipedia: https://en.wikipedia.org/wiki/Jack_Dorsey
+- qid: Q5307199
+  name: Drew Houston
+  aliases:
+  - Andrew Houston
+  - Andrew W. Houston
+  status: living
+  died: null
+  net_worth_usd: 1040000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q5307199#P2218
+  net_worth_date: '2016-06-29'
+  peak_net_worth_usd: 1040000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1983
+  legend: false
+  videos: 18
+  wikidata: https://www.wikidata.org/wiki/Q5307199
+  wikipedia: https://en.wikipedia.org/wiki/Drew_Houston
 - qid: Q23761601
   name: Vijay Shekhar Sharma
   aliases:
@@ -957,25 +976,6 @@
   videos: 17
   wikidata: https://www.wikidata.org/wiki/Q7146257
   wikipedia: https://en.wikipedia.org/wiki/Patrick_Collison
-- qid: Q5307199
-  name: Drew Houston
-  aliases:
-  - Andrew Houston
-  - Andrew W. Houston
-  status: living
-  died: null
-  net_worth_usd: 1040000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q5307199#P2218
-  net_worth_date: '2016-06-29'
-  peak_net_worth_usd: 1040000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1983
-  legend: false
-  videos: 17
-  wikidata: https://www.wikidata.org/wiki/Q5307199
-  wikipedia: https://en.wikipedia.org/wiki/Drew_Houston
 - qid: Q44870909
   name: Eric Yuan
   aliases:
@@ -1337,7 +1337,7 @@
   died: null
   net_worth_usd: 1300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1388799432
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1391575548
   net_worth_date: '2025'
   peak_net_worth_usd: 1300000000.0
   industry: Technology
@@ -1483,7 +1483,7 @@
   died: null
   net_worth_usd: 1100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kevin_Systrom&oldid=1388725851
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kevin_Systrom&oldid=1391762651
   net_worth_date: '2016'
   peak_net_worth_usd: 1100000000.0
   industry: Technology
@@ -1580,7 +1580,7 @@
   died: null
   net_worth_usd: 1200000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Bruce_Springsteen&oldid=1391228315
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Bruce_Springsteen&oldid=1392459467
   net_worth_date: '2026'
   peak_net_worth_usd: 1200000000.0
   industry: Media & Entertainment
@@ -2075,11 +2075,11 @@
   aliases: []
   status: living
   died: null
-  net_worth_usd: 30200000000.0
+  net_worth_usd: 37100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jack_Clark_(AI)&oldid=1389656272
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Jack_Clark_(AI)&oldid=1392316814
   net_worth_date: '2026'
-  peak_net_worth_usd: 30200000000.0
+  peak_net_worth_usd: 37100000000.0
   industry: Technology
   self_made: true
   birth_year: 1989
@@ -2094,7 +2094,7 @@
   died: null
   net_worth_usd: 3600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Alexandr_Wang&oldid=1391323357
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Alexandr_Wang&oldid=1391911917
   net_worth_date: ''
   peak_net_worth_usd: 3600000000.0
   industry: Technology
@@ -2133,12 +2133,12 @@
   - King of romance
   - SRK
   - Shahrukh Khan
-  - Shahrukh Meer Taj Mohamed Khan
+  - srk
   status: living
   died: null
   net_worth_usd: 1400000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shah_Rukh_Khan&oldid=1390740378
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shah_Rukh_Khan&oldid=1392111501
   net_worth_date: '2025'
   peak_net_worth_usd: 1400000000.0
   industry: Media & Entertainment
@@ -2586,7 +2586,7 @@
   died: null
   net_worth_usd: 1700000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kim_Kardashian&oldid=1390620736
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kim_Kardashian&oldid=1392395346
   net_worth_date: ''
   peak_net_worth_usd: 1700000000.0
   industry: Fashion & Retail
@@ -2801,7 +2801,7 @@
   died: null
   net_worth_usd: 3300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Ryan_Smith_(businessman)&oldid=1386240407
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Ryan_Smith_(businessman)&oldid=1392111012
   net_worth_date: ''
   peak_net_worth_usd: 3300000000.0
   industry: Technology
@@ -2820,7 +2820,7 @@
   died: null
   net_worth_usd: 10700000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=André_Hoffmann_(businessman)&oldid=1387216291
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=André_Hoffmann_(businessman)&oldid=1392217202
   net_worth_date: '2026'
   peak_net_worth_usd: 10700000000.0
   industry: Healthcare
@@ -2908,7 +2908,7 @@
   died: null
   net_worth_usd: 2100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Taylor_Swift&oldid=1391337351
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Taylor_Swift&oldid=1392292350
   net_worth_date: ''
   peak_net_worth_usd: 2100000000.0
   industry: Media & Entertainment
@@ -2926,7 +2926,7 @@
   died: null
   net_worth_usd: 1300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Selena_Gomez&oldid=1391309692
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Selena_Gomez&oldid=1392175210
   net_worth_date: ''
   peak_net_worth_usd: 1300000000.0
   industry: Fashion & Retail
@@ -3020,7 +3020,7 @@
   died: null
   net_worth_usd: 2300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Vivek_Ramaswamy&oldid=1390793036
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Vivek_Ramaswamy&oldid=1392307943
   net_worth_date: '2022'
   peak_net_worth_usd: 2300000000.0
   industry: Healthcare
@@ -3315,6 +3315,7 @@
 - qid: Q44430
   name: Vince McMahon
   aliases:
+  - Mister McMahon
   - Mr. McMahon
   - Mr. Vince McMahon
   - Mr.Vince McMahon
@@ -3322,7 +3323,6 @@
   - Vincent K McMahon
   - Vincent K. McMahon
   - Vincent Kennedy "Vince" McMahon
-  - Vincent Kennedy McMahon
   status: living
   died: null
   net_worth_usd: 1200000000.0
@@ -3738,7 +3738,7 @@
   died: null
   net_worth_usd: 1050000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kevin_Plank&oldid=1388973427
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kevin_Plank&oldid=1391620947
   net_worth_date: '2010'
   peak_net_worth_usd: 1050000000.0
   industry: Fashion & Retail
@@ -3882,7 +3882,7 @@
   died: null
   net_worth_usd: 7220000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Uğur_Şahin&oldid=1391340109
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Uğur_Şahin&oldid=1392507151
   net_worth_date: '2022'
   peak_net_worth_usd: 7220000000.0
   industry: Healthcare
@@ -4246,7 +4246,7 @@
   died: '2023-11-28'
   net_worth_usd: 2600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Charlie_Munger&oldid=1390481053
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Charlie_Munger&oldid=1391558536
   net_worth_date: ''
   peak_net_worth_usd: 2600000000.0
   industry: Finance & Investments
@@ -4388,7 +4388,7 @@
   died: null
   net_worth_usd: 20200000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=André_Esteves&oldid=1376139896
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=André_Esteves&oldid=1392211616
   net_worth_date: '2026'
   peak_net_worth_usd: 20200000000.0
   industry: Finance & Investments
@@ -4479,7 +4479,7 @@
   died: null
   net_worth_usd: 1000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shayne_Coplan&oldid=1385766678
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shayne_Coplan&oldid=1391479767
   net_worth_date: ''
   peak_net_worth_usd: 1000000000.0
   industry: Finance & Investments
@@ -4496,7 +4496,7 @@
   died: null
   net_worth_usd: 1100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Roger_Federer&oldid=1391238639
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Roger_Federer&oldid=1392293251
   net_worth_date: '2026'
   peak_net_worth_usd: 1100000000.0
   industry: Sports
@@ -4760,7 +4760,7 @@
   died: null
   net_worth_usd: 2300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1389889877
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1391594113
   net_worth_date: '2026'
   peak_net_worth_usd: 2300000000.0
   industry: Real Estate
@@ -4920,7 +4920,7 @@
   died: null
   net_worth_usd: 3100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Aneel_Bhusri&oldid=1383600336
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Aneel_Bhusri&oldid=1392374278
   net_worth_date: '2021'
   peak_net_worth_usd: 3100000000.0
   industry: Technology
@@ -4958,7 +4958,7 @@
   died: null
   net_worth_usd: 2600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Luana_Lopes_Lara&oldid=1385134318
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Luana_Lopes_Lara&oldid=1391546670
   net_worth_date: '2026'
   peak_net_worth_usd: 2600000000.0
   industry: Finance & Investments
@@ -5422,7 +5422,7 @@
   died: null
   net_worth_usd: 1000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Beyoncé&oldid=1391147228
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Beyoncé&oldid=1391405105
   net_worth_date: '2026'
   peak_net_worth_usd: 1000000000.0
   industry: Media & Entertainment
@@ -7074,7 +7074,7 @@
   died: '2017-03-20'
   net_worth_usd: 3300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=David_Rockefeller&oldid=1390478731
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=David_Rockefeller&oldid=1391435443
   net_worth_date: ''
   peak_net_worth_usd: 3300000000.0
   industry: Finance & Investments
@@ -8466,7 +8466,7 @@
   died: null
   net_worth_usd: 4040000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Andrej_Babiš&oldid=1390149338
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Andrej_Babiš&oldid=1391810758
   net_worth_date: '2020'
   peak_net_worth_usd: 4040000000.0
   industry: Diversified
@@ -8609,7 +8609,7 @@
   died: null
   net_worth_usd: 1600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Niranjan_Hiranandani&oldid=1389687655
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Niranjan_Hiranandani&oldid=1392342556
   net_worth_date: '2021'
   peak_net_worth_usd: 1600000000.0
   industry: Real Estate
