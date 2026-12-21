@@ -148,7 +148,7 @@
   self_made: true
   birth_year: 1949
   legend: false
-  videos: 59
+  videos: 60
   wikidata: https://www.wikidata.org/wiki/Q3018737
   wikipedia: https://en.wikipedia.org/wiki/David_Rubenstein
 - qid: Q19560940
@@ -341,7 +341,7 @@
   self_made: true
   birth_year: 1956
   legend: false
-  videos: 38
+  videos: 39
   wikidata: https://www.wikidata.org/wiki/Q922169
   wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q12908
@@ -588,6 +588,27 @@
   videos: 26
   wikidata: https://www.wikidata.org/wiki/Q5527865
   wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
+- qid: Q607
+  name: Michael Bloomberg
+  aliases:
+  - Michael R. Bloomberg
+  - Michael Rubens Bloomberg
+  - Mike Bloomberg
+  - Mike R. Bloomberg
+  status: living
+  died: null
+  net_worth_usd: 109000000000.0
+  net_worth_source: 'Wikipedia: List of Americans by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
+  net_worth_date: '2025'
+  peak_net_worth_usd: 109000000000.0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1942
+  legend: false
+  videos: 26
+  wikidata: https://www.wikidata.org/wiki/Q607
+  wikipedia: https://en.wikipedia.org/wiki/Michael_Bloomberg
 - qid: Q2685
   name: Arnold Schwarzenegger
   aliases: []
@@ -622,27 +643,6 @@
   videos: 25
   wikidata: https://www.wikidata.org/wiki/Q23016890
   wikipedia: https://en.wikipedia.org/wiki/Ali_Ghodsi
-- qid: Q607
-  name: Michael Bloomberg
-  aliases:
-  - Michael R. Bloomberg
-  - Michael Rubens Bloomberg
-  - Mike Bloomberg
-  - Mike R. Bloomberg
-  status: living
-  died: null
-  net_worth_usd: 109000000000.0
-  net_worth_source: 'Wikipedia: List of Americans by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
-  net_worth_date: '2025'
-  peak_net_worth_usd: 109000000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1942
-  legend: false
-  videos: 24
-  wikidata: https://www.wikidata.org/wiki/Q607
-  wikipedia: https://en.wikipedia.org/wiki/Michael_Bloomberg
 - qid: Q103335665
   name: Dario Amodei
   aliases: []
@@ -2087,6 +2087,42 @@
   videos: 8
   wikidata: https://www.wikidata.org/wiki/Q135111322
   wikipedia: https://en.wikipedia.org/wiki/Jack_Clark_(AI)
+- qid: Q6831501
+  name: Michael J. Saylor
+  aliases:
+  - Michael Saylor
+  status: living
+  died: null
+  net_worth_usd: 8800000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q6831501#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 8800000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1965
+  legend: false
+  videos: 8
+  wikidata: https://www.wikidata.org/wiki/Q6831501
+  wikipedia: https://en.wikipedia.org/wiki/Michael_J._Saylor
+- qid: Q7435987
+  name: Scott Bessent
+  aliases:
+  - Scott Kenneth Homer Bessent
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1962
+  legend: false
+  videos: 8
+  wikidata: https://www.wikidata.org/wiki/Q7435987
+  wikipedia: https://en.wikipedia.org/wiki/Scott_Bessent
 - qid: Q112629173
   name: Alexandr Wang
   aliases: []
@@ -2312,42 +2348,6 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q149067
   wikipedia: https://en.wikipedia.org/wiki/Pavel_Durov
-- qid: Q6831501
-  name: Michael J. Saylor
-  aliases:
-  - Michael Saylor
-  status: living
-  died: null
-  net_worth_usd: 8800000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q6831501#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 8800000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1965
-  legend: false
-  videos: 7
-  wikidata: https://www.wikidata.org/wiki/Q6831501
-  wikipedia: https://en.wikipedia.org/wiki/Michael_J._Saylor
-- qid: Q7435987
-  name: Scott Bessent
-  aliases:
-  - Scott Kenneth Homer Bessent
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1962
-  legend: false
-  videos: 7
-  wikidata: https://www.wikidata.org/wiki/Q7435987
-  wikipedia: https://en.wikipedia.org/wiki/Scott_Bessent
 - qid: Q4273954
   name: Ben Silbermann
   aliases: []
@@ -2794,6 +2794,30 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q8000233
   wikipedia: https://en.wikipedia.org/wiki/Wilbur_Ross
+- qid: Q6103950
+  name: JB Pritzker
+  aliases:
+  - Governor J.B. Pritzker
+  - Governor Jay Robert Pritzker
+  - Governor Pritzker
+  - J. B. Pritzker
+  - J.B. Pritzker
+  - Jay B. Pritzker
+  - Jay Robert Pritzker
+  status: living
+  died: null
+  net_worth_usd: 3900000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q6103950#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 3900000000.0
+  industry: Diversified
+  self_made: false
+  birth_year: 1965
+  legend: false
+  videos: 6
+  wikidata: https://www.wikidata.org/wiki/Q6103950
+  wikipedia: https://en.wikipedia.org/wiki/JB_Pritzker
 - qid: Q104867414
   name: Ryan Smith
   aliases: []
@@ -3086,30 +3110,6 @@
   videos: 5
   wikidata: https://www.wikidata.org/wiki/Q3133593
   wikipedia: https://en.wikipedia.org/wiki/Laurene_Powell_Jobs
-- qid: Q6103950
-  name: JB Pritzker
-  aliases:
-  - Governor J.B. Pritzker
-  - Governor Jay Robert Pritzker
-  - Governor Pritzker
-  - J. B. Pritzker
-  - J.B. Pritzker
-  - Jay B. Pritzker
-  - Jay Robert Pritzker
-  status: living
-  died: null
-  net_worth_usd: 3900000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q6103950#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 3900000000.0
-  industry: Diversified
-  self_made: false
-  birth_year: 1965
-  legend: false
-  videos: 5
-  wikidata: https://www.wikidata.org/wiki/Q6103950
-  wikipedia: https://en.wikipedia.org/wiki/JB_Pritzker
 - qid: Q170419
   name: Carlos Slim
   aliases: []
