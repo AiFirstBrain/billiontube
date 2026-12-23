@@ -56,7 +56,7 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 92
+  videos: 93
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q47213
@@ -170,6 +170,25 @@
   videos: 58
   wikidata: https://www.wikidata.org/wiki/Q19560940
   wikipedia: https://en.wikipedia.org/wiki/Alex_Karp
+- qid: Q1521908
+  name: Marc Benioff
+  aliases:
+  - Marc R. Benioff
+  - Marc Russell Benioff
+  status: living
+  died: null
+  net_worth_usd: 9100000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q1521908#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 9100000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1964
+  legend: false
+  videos: 56
+  wikidata: https://www.wikidata.org/wiki/Q1521908
+  wikipedia: https://en.wikipedia.org/wiki/Marc_Benioff
 - qid: Q463877
   name: Melinda French Gates
   aliases:
@@ -189,25 +208,6 @@
   videos: 56
   wikidata: https://www.wikidata.org/wiki/Q463877
   wikipedia: https://en.wikipedia.org/wiki/Melinda_French_Gates
-- qid: Q1521908
-  name: Marc Benioff
-  aliases:
-  - Marc R. Benioff
-  - Marc Russell Benioff
-  status: living
-  died: null
-  net_worth_usd: 9100000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q1521908#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 9100000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1964
-  legend: false
-  videos: 55
-  wikidata: https://www.wikidata.org/wiki/Q1521908
-  wikipedia: https://en.wikipedia.org/wiki/Marc_Benioff
 - qid: Q98115159
   name: Nikhil Kamath
   aliases:
@@ -454,6 +454,26 @@
   videos: 29
   wikidata: https://www.wikidata.org/wiki/Q705525
   wikipedia: https://en.wikipedia.org/wiki/Peter_Thiel
+- qid: Q5527865
+  name: Gautam Adani
+  aliases:
+  - Gautam Shantilal Adani
+  - Gautambhai Adani
+  - Gautambhai Shantilal Adani
+  status: living
+  died: null
+  net_worth_usd: 84000000000.0
+  net_worth_source: 'Wikipedia: List of South Asian people by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_South_Asian_people_by_net_worth&oldid=1311857761
+  net_worth_date: '2024'
+  peak_net_worth_usd: 148700000000.0
+  industry: Diversified
+  self_made: true
+  birth_year: 1962
+  legend: false
+  videos: 28
+  wikidata: https://www.wikidata.org/wiki/Q5527865
+  wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
 - qid: Q312556
   name: Jeff Bezos
   aliases:
@@ -512,26 +532,6 @@
   videos: 27
   wikidata: https://www.wikidata.org/wiki/Q5106403
   wikipedia: https://en.wikipedia.org/wiki/Chris_Dixon
-- qid: Q5527865
-  name: Gautam Adani
-  aliases:
-  - Gautam Shantilal Adani
-  - Gautambhai Adani
-  - Gautambhai Shantilal Adani
-  status: living
-  died: null
-  net_worth_usd: 84000000000.0
-  net_worth_source: 'Wikipedia: List of South Asian people by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_South_Asian_people_by_net_worth&oldid=1311857761
-  net_worth_date: '2024'
-  peak_net_worth_usd: 148700000000.0
-  industry: Diversified
-  self_made: true
-  birth_year: 1962
-  legend: false
-  videos: 27
-  wikidata: https://www.wikidata.org/wiki/Q5527865
-  wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
 - qid: Q15109625
   name: Howard Marks
   aliases:
@@ -2184,6 +2184,24 @@
   videos: 8
   wikidata: https://www.wikidata.org/wiki/Q9535
   wikipedia: https://en.wikipedia.org/wiki/Shah_Rukh_Khan
+- qid: Q717038
+  name: Masayoshi Son
+  aliases:
+  - Yasumoto Masayoshi
+  status: living
+  died: null
+  net_worth_usd: 21300000000.0
+  net_worth_source: 'Wikipedia: List of Japanese by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Japanese_by_net_worth&oldid=1361643024
+  net_worth_date: '2022'
+  peak_net_worth_usd: 22300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1957
+  legend: false
+  videos: 8
+  wikidata: https://www.wikidata.org/wiki/Q717038
+  wikipedia: https://en.wikipedia.org/wiki/Masayoshi_Son
 - qid: Q16194777
   name: Marc Rowan
   aliases: []
@@ -2445,24 +2463,6 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q4934
   wikipedia: https://en.wikipedia.org/wiki/Larry_Page
-- qid: Q717038
-  name: Masayoshi Son
-  aliases:
-  - Yasumoto Masayoshi
-  status: living
-  died: null
-  net_worth_usd: 21300000000.0
-  net_worth_source: 'Wikipedia: List of Japanese by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Japanese_by_net_worth&oldid=1361643024
-  net_worth_date: '2022'
-  peak_net_worth_usd: 22300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1957
-  legend: false
-  videos: 7
-  wikidata: https://www.wikidata.org/wiki/Q717038
-  wikipedia: https://en.wikipedia.org/wiki/Masayoshi_Son
 - qid: Q136389916
   name: Edward Screven
   aliases: []
@@ -3356,6 +3356,24 @@
   videos: 5
   wikidata: https://www.wikidata.org/wiki/Q315514
   wikipedia: https://en.wikipedia.org/wiki/Oleg_Deripaska
+- qid: Q686301
+  name: Tyler Perry
+  aliases:
+  - Emmitt Perry Jr.
+  status: living
+  died: null
+  net_worth_usd: 1000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Tyler_Perry&oldid=1390483835
+  net_worth_date: ''
+  peak_net_worth_usd: 1000000000.0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1969
+  legend: false
+  videos: 5
+  wikidata: https://www.wikidata.org/wiki/Q686301
+  wikipedia: https://en.wikipedia.org/wiki/Tyler_Perry
 - qid: Q370092
   name: T. Boone Pickens
   aliases: []
@@ -4088,24 +4106,6 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q1066027
   wikipedia: https://en.wikipedia.org/wiki/Charles_R._Schwab
-- qid: Q686301
-  name: Tyler Perry
-  aliases:
-  - Emmitt Perry Jr.
-  status: living
-  died: null
-  net_worth_usd: 1000000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Tyler_Perry&oldid=1390483835
-  net_worth_date: ''
-  peak_net_worth_usd: 1000000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1969
-  legend: false
-  videos: 4
-  wikidata: https://www.wikidata.org/wiki/Q686301
-  wikipedia: https://en.wikipedia.org/wiki/Tyler_Perry
 - qid: Q3022849
   name: Denis O'Brien
   aliases: []
