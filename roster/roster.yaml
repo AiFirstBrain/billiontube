@@ -233,23 +233,6 @@
   videos: 51
   wikidata: https://www.wikidata.org/wiki/Q98115159
   wikipedia: https://en.wikipedia.org/wiki/Nikhil_Kamath
-- qid: Q92747
-  name: Eric Schmidt
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 12900000000.0
-  net_worth_source: 'Wikidata P2218 (stated in: The World''s Billionaires)'
-  net_worth_url: https://www.wikidata.org/wiki/Q92747#P2218
-  net_worth_date: '2019-01-01'
-  peak_net_worth_usd: 12900000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1955
-  legend: false
-  videos: 45
-  wikidata: https://www.wikidata.org/wiki/Q92747
-  wikipedia: https://en.wikipedia.org/wiki/Eric_Schmidt
 - qid: Q36215
   name: Mark Zuckerberg
   aliases:
@@ -268,9 +251,26 @@
   self_made: true
   birth_year: 1984
   legend: false
-  videos: 44
+  videos: 45
   wikidata: https://www.wikidata.org/wiki/Q36215
   wikipedia: https://en.wikipedia.org/wiki/Mark_Zuckerberg
+- qid: Q92747
+  name: Eric Schmidt
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 12900000000.0
+  net_worth_source: 'Wikidata P2218 (stated in: The World''s Billionaires)'
+  net_worth_url: https://www.wikidata.org/wiki/Q92747#P2218
+  net_worth_date: '2019-01-01'
+  peak_net_worth_usd: 12900000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1955
+  legend: false
+  videos: 45
+  wikidata: https://www.wikidata.org/wiki/Q92747
+  wikipedia: https://en.wikipedia.org/wiki/Eric_Schmidt
 - qid: Q211098
   name: Reid Hoffman
   aliases:
@@ -287,7 +287,7 @@
   self_made: true
   birth_year: 1967
   legend: false
-  videos: 42
+  videos: 43
   wikidata: https://www.wikidata.org/wiki/Q211098
   wikipedia: https://en.wikipedia.org/wiki/Reid_Hoffman
 - qid: Q64705310
@@ -435,6 +435,25 @@
   videos: 33
   wikidata: https://www.wikidata.org/wiki/Q918376
   wikipedia: https://en.wikipedia.org/wiki/Michael_Milken
+- qid: Q312556
+  name: Jeff Bezos
+  aliases:
+  - Jeff Jorgensen
+  - Jeffrey Jorgensen
+  status: living
+  died: null
+  net_worth_usd: 224000000000.0
+  net_worth_source: 'Wikipedia: The World''s Billionaires'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_date: '2026'
+  peak_net_worth_usd: 241000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1964
+  legend: false
+  videos: 29
+  wikidata: https://www.wikidata.org/wiki/Q312556
+  wikipedia: https://en.wikipedia.org/wiki/Jeff_Bezos
 - qid: Q705525
   name: Peter Thiel
   aliases:
@@ -474,25 +493,6 @@
   videos: 28
   wikidata: https://www.wikidata.org/wiki/Q5527865
   wikipedia: https://en.wikipedia.org/wiki/Gautam_Adani
-- qid: Q312556
-  name: Jeff Bezos
-  aliases:
-  - Jeff Jorgensen
-  - Jeffrey Jorgensen
-  status: living
-  died: null
-  net_worth_usd: 224000000000.0
-  net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
-  net_worth_date: '2026'
-  peak_net_worth_usd: 241000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1964
-  legend: false
-  videos: 28
-  wikidata: https://www.wikidata.org/wiki/Q312556
-  wikipedia: https://en.wikipedia.org/wiki/Jeff_Bezos
 - qid: Q92759
   name: Larry Ellison
   aliases:
@@ -551,6 +551,23 @@
   videos: 27
   wikidata: https://www.wikidata.org/wiki/Q15109625
   wikipedia: https://en.wikipedia.org/wiki/Howard_Marks_(investor)
+- qid: Q2685
+  name: Arnold Schwarzenegger
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1947
+  legend: false
+  videos: 27
+  wikidata: https://www.wikidata.org/wiki/Q2685
+  wikipedia: https://en.wikipedia.org/wiki/Arnold_Schwarzenegger
 - qid: Q108871755
   name: Dylan Field
   aliases:
@@ -609,23 +626,6 @@
   videos: 26
   wikidata: https://www.wikidata.org/wiki/Q607
   wikipedia: https://en.wikipedia.org/wiki/Michael_Bloomberg
-- qid: Q2685
-  name: Arnold Schwarzenegger
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1947
-  legend: false
-  videos: 26
-  wikidata: https://www.wikidata.org/wiki/Q2685
-  wikipedia: https://en.wikipedia.org/wiki/Arnold_Schwarzenegger
 - qid: Q23016890
   name: Ali Ghodsi
   aliases: []
@@ -717,6 +717,26 @@
   videos: 22
   wikidata: https://www.wikidata.org/wiki/Q3218882
   wikipedia: https://en.wikipedia.org/wiki/Larry_Fink
+- qid: Q265852
+  name: Tim Cook
+  aliases:
+  - Tim Apple
+  - Timothy D. Cook
+  - Timothy Donald Cook
+  status: living
+  died: null
+  net_worth_usd: 2800000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q265852#P2218
+  net_worth_date: '2026-02-27'
+  peak_net_worth_usd: 2800000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1960
+  legend: false
+  videos: 22
+  wikidata: https://www.wikidata.org/wiki/Q265852
+  wikipedia: https://en.wikipedia.org/wiki/Tim_Cook
 - qid: Q19837
   name: Steve Jobs
   aliases:
@@ -752,26 +772,6 @@
   videos: 21
   wikidata: https://www.wikidata.org/wiki/Q16233063
   wikipedia: https://en.wikipedia.org/wiki/John_Collison
-- qid: Q265852
-  name: Tim Cook
-  aliases:
-  - Tim Apple
-  - Timothy D. Cook
-  - Timothy Donald Cook
-  status: living
-  died: null
-  net_worth_usd: 2800000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q265852#P2218
-  net_worth_date: '2026-02-27'
-  peak_net_worth_usd: 2800000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1960
-  legend: false
-  videos: 21
-  wikidata: https://www.wikidata.org/wiki/Q265852
-  wikipedia: https://en.wikipedia.org/wiki/Tim_Cook
 - qid: Q5221979
   name: Dara Khosrowshahi
   aliases: []
@@ -1105,6 +1105,27 @@
   videos: 16
   wikidata: https://www.wikidata.org/wiki/Q15935
   wikipedia: https://en.wikipedia.org/wiki/Kanye_West
+- qid: Q1137062
+  name: Jack Ma
+  aliases:
+  - Jack Ma Yun
+  - Ma Yun
+  - Mǎ Yún
+  - Teacher Ma Yun
+  status: living
+  died: null
+  net_worth_usd: 22800000000.0
+  net_worth_source: 'Wikipedia: List of Chinese by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Chinese_by_net_worth&oldid=1387033021
+  net_worth_date: '2022'
+  peak_net_worth_usd: 37300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1964
+  legend: false
+  videos: 16
+  wikidata: https://www.wikidata.org/wiki/Q1137062
+  wikipedia: https://en.wikipedia.org/wiki/Jack_Ma
 - qid: Q2121029
   name: Anand Mahindra
   aliases:
@@ -1220,27 +1241,6 @@
   videos: 15
   wikidata: https://www.wikidata.org/wiki/Q562917
   wikipedia: https://en.wikipedia.org/wiki/Steve_Case
-- qid: Q1137062
-  name: Jack Ma
-  aliases:
-  - Jack Ma Yun
-  - Ma Yun
-  - Mǎ Yún
-  - Teacher Ma Yun
-  status: living
-  died: null
-  net_worth_usd: 22800000000.0
-  net_worth_source: 'Wikipedia: List of Chinese by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Chinese_by_net_worth&oldid=1387033021
-  net_worth_date: '2022'
-  peak_net_worth_usd: 37300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1964
-  legend: false
-  videos: 15
-  wikidata: https://www.wikidata.org/wiki/Q1137062
-  wikipedia: https://en.wikipedia.org/wiki/Jack_Ma
 - qid: Q93014
   name: Max Levchin
   aliases: []
@@ -1646,6 +1646,26 @@
   videos: 12
   wikidata: https://www.wikidata.org/wiki/Q561960
   wikipedia: https://en.wikipedia.org/wiki/Evan_Williams_(internet_entrepreneur)
+- qid: Q55800
+  name: Oprah Winfrey
+  aliases:
+  - Oprah
+  - Oprah Gail Winfrey
+  - Orpah Gail Winfrey
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:African-American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:African-American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1954
+  legend: false
+  videos: 12
+  wikidata: https://www.wikidata.org/wiki/Q55800
+  wikipedia: https://en.wikipedia.org/wiki/Oprah_Winfrey
 - qid: Q16734050
   name: Chamath Palihapitiya
   aliases: []
@@ -1697,26 +1717,6 @@
   videos: 11
   wikidata: https://www.wikidata.org/wiki/Q47464392
   wikipedia: https://en.wikipedia.org/wiki/Ben_Lamm
-- qid: Q55800
-  name: Oprah Winfrey
-  aliases:
-  - Oprah
-  - Oprah Gail Winfrey
-  - Orpah Gail Winfrey
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:African-American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:African-American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1954
-  legend: false
-  videos: 11
-  wikidata: https://www.wikidata.org/wiki/Q55800
-  wikipedia: https://en.wikipedia.org/wiki/Oprah_Winfrey
 - qid: Q16132585
   name: Amnon Shashua
   aliases:
@@ -2289,6 +2289,23 @@
   videos: 8
   wikidata: https://www.wikidata.org/wiki/Q21062607
   wikipedia: https://en.wikipedia.org/wiki/Marc_Lore
+- qid: Q62766
+  name: Jay-Z
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 1000000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q62766#P2218
+  net_worth_date: '2019-01-01'
+  peak_net_worth_usd: 1000000000.0
+  industry: Media & Entertainment
+  self_made: true
+  birth_year: 1969
+  legend: false
+  videos: 8
+  wikidata: https://www.wikidata.org/wiki/Q62766
+  wikipedia: https://en.wikipedia.org/wiki/Jay-Z
 - qid: Q21712134
   name: Ilya Sutskever
   aliases:
@@ -2420,6 +2437,30 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q10520
   wikipedia: https://en.wikipedia.org/wiki/David_Beckham
+- qid: Q6103950
+  name: JB Pritzker
+  aliases:
+  - Governor J.B. Pritzker
+  - Governor Jay Robert Pritzker
+  - Governor Pritzker
+  - J. B. Pritzker
+  - J.B. Pritzker
+  - Jay B. Pritzker
+  - Jay Robert Pritzker
+  status: living
+  died: null
+  net_worth_usd: 3900000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q6103950#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 3900000000.0
+  industry: Diversified
+  self_made: false
+  birth_year: 1965
+  legend: false
+  videos: 7
+  wikidata: https://www.wikidata.org/wiki/Q6103950
+  wikipedia: https://en.wikipedia.org/wiki/JB_Pritzker
 - qid: Q729842
   name: Mark Pincus
   aliases:
@@ -2596,23 +2637,6 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q186304
   wikipedia: https://en.wikipedia.org/wiki/Kim_Kardashian
-- qid: Q62766
-  name: Jay-Z
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 1000000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q62766#P2218
-  net_worth_date: '2019-01-01'
-  peak_net_worth_usd: 1000000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1969
-  legend: false
-  videos: 7
-  wikidata: https://www.wikidata.org/wiki/Q62766
-  wikipedia: https://en.wikipedia.org/wiki/Jay-Z
 - qid: Q25189455
   name: Joseph Lubin
   aliases: []
@@ -2794,30 +2818,6 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q8000233
   wikipedia: https://en.wikipedia.org/wiki/Wilbur_Ross
-- qid: Q6103950
-  name: JB Pritzker
-  aliases:
-  - Governor J.B. Pritzker
-  - Governor Jay Robert Pritzker
-  - Governor Pritzker
-  - J. B. Pritzker
-  - J.B. Pritzker
-  - Jay B. Pritzker
-  - Jay Robert Pritzker
-  status: living
-  died: null
-  net_worth_usd: 3900000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q6103950#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 3900000000.0
-  industry: Diversified
-  self_made: false
-  birth_year: 1965
-  legend: false
-  videos: 6
-  wikidata: https://www.wikidata.org/wiki/Q6103950
-  wikipedia: https://en.wikipedia.org/wiki/JB_Pritzker
 - qid: Q104867414
   name: Ryan Smith
   aliases: []
@@ -3110,6 +3110,26 @@
   videos: 5
   wikidata: https://www.wikidata.org/wiki/Q3133593
   wikipedia: https://en.wikipedia.org/wiki/Laurene_Powell_Jobs
+- qid: Q2824374
+  name: Adi Godrej
+  aliases:
+  - Adi B. Godrej
+  - Adi Barjorji Godrej
+  - Adi Burjorji Godrej
+  status: living
+  died: null
+  net_worth_usd: 4000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Adi_Godrej&oldid=1385476504
+  net_worth_date: ''
+  peak_net_worth_usd: 4000000000.0
+  industry: Diversified
+  self_made: false
+  birth_year: 1942
+  legend: false
+  videos: 5
+  wikidata: https://www.wikidata.org/wiki/Q2824374
+  wikipedia: https://en.wikipedia.org/wiki/Adi_Godrej
 - qid: Q170419
   name: Carlos Slim
   aliases: []
@@ -3518,26 +3538,6 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q3290675
   wikipedia: https://en.wikipedia.org/wiki/Dan_Gilbert
-- qid: Q2824374
-  name: Adi Godrej
-  aliases:
-  - Adi B. Godrej
-  - Adi Barjorji Godrej
-  - Adi Burjorji Godrej
-  status: living
-  died: null
-  net_worth_usd: 4000000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Adi_Godrej&oldid=1385476504
-  net_worth_date: ''
-  peak_net_worth_usd: 4000000000.0
-  industry: Diversified
-  self_made: false
-  birth_year: 1942
-  legend: false
-  videos: 4
-  wikidata: https://www.wikidata.org/wiki/Q2824374
-  wikipedia: https://en.wikipedia.org/wiki/Adi_Godrej
 - qid: Q51665968
   name: Michelle Zatlyn
   aliases: []
@@ -4236,6 +4236,28 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q16194176
   wikipedia: https://en.wikipedia.org/wiki/Howard_Lutnick
+- qid: Q22095395
+  name: Doug Burgum
+  aliases:
+  - Doug J. Burgum
+  - Doug James Burgum
+  - Douglas Burgum
+  - Douglas J. Burgum
+  - Douglas James Burgum
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Technology
+  self_made: true
+  birth_year: 1956
+  legend: false
+  videos: 3
+  wikidata: https://www.wikidata.org/wiki/Q22095395
+  wikipedia: https://en.wikipedia.org/wiki/Doug_Burgum
 - qid: Q918630
   name: Charlie Munger
   aliases:
@@ -5002,28 +5024,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q16213294
   wikipedia: https://en.wikipedia.org/wiki/Thomas_Tull
-- qid: Q22095395
-  name: Doug Burgum
-  aliases:
-  - Doug J. Burgum
-  - Doug James Burgum
-  - Douglas Burgum
-  - Douglas J. Burgum
-  - Douglas James Burgum
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Technology
-  self_made: true
-  birth_year: 1956
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q22095395
-  wikipedia: https://en.wikipedia.org/wiki/Doug_Burgum
 - qid: Q1701362
   name: John Paul DeJoria
   aliases:
