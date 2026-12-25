@@ -251,7 +251,7 @@
   self_made: true
   birth_year: 1984
   legend: false
-  videos: 45
+  videos: 46
   wikidata: https://www.wikidata.org/wiki/Q36215
   wikipedia: https://en.wikipedia.org/wiki/Mark_Zuckerberg
 - qid: Q92747
@@ -1921,6 +1921,24 @@
   videos: 10
   wikidata: https://www.wikidata.org/wiki/Q4864
   wikipedia: https://en.wikipedia.org/wiki/Eugene_Kaspersky
+- qid: Q7435987
+  name: Scott Bessent
+  aliases:
+  - Scott Kenneth Homer Bessent
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:American billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1962
+  legend: false
+  videos: 9
+  wikidata: https://www.wikidata.org/wiki/Q7435987
+  wikipedia: https://en.wikipedia.org/wiki/Scott_Bessent
 - qid: Q293365
   name: Penny Pritzker
   aliases:
@@ -2105,24 +2123,6 @@
   videos: 8
   wikidata: https://www.wikidata.org/wiki/Q6831501
   wikipedia: https://en.wikipedia.org/wiki/Michael_J._Saylor
-- qid: Q7435987
-  name: Scott Bessent
-  aliases:
-  - Scott Kenneth Homer Bessent
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:American billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:American_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1962
-  legend: false
-  videos: 8
-  wikidata: https://www.wikidata.org/wiki/Q7435987
-  wikipedia: https://en.wikipedia.org/wiki/Scott_Bessent
 - qid: Q112629173
   name: Alexandr Wang
   aliases: []
@@ -2593,6 +2593,23 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q363124
   wikipedia: https://en.wikipedia.org/wiki/Sam_Zell
+- qid: Q933721
+  name: Henry Kravis
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 15400000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q933721#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 15400000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1944
+  legend: false
+  videos: 7
+  wikidata: https://www.wikidata.org/wiki/Q933721
+  wikipedia: https://en.wikipedia.org/wiki/Henry_Kravis
 - qid: Q34660
   name: J. K. Rowling
   aliases:
@@ -2891,23 +2908,6 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q7331476
   wikipedia: https://en.wikipedia.org/wiki/Rick_Caruso
-- qid: Q933721
-  name: Henry Kravis
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 15400000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q933721#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 15400000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1944
-  legend: false
-  videos: 6
-  wikidata: https://www.wikidata.org/wiki/Q933721
-  wikipedia: https://en.wikipedia.org/wiki/Henry_Kravis
 - qid: Q22575791
   name: Bhavish Aggarwal
   aliases: []
