@@ -56,7 +56,7 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 93
+  videos: 95
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q47213
@@ -341,7 +341,7 @@
   self_made: true
   birth_year: 1956
   legend: false
-  videos: 39
+  videos: 40
   wikidata: https://www.wikidata.org/wiki/Q922169
   wikipedia: https://en.wikipedia.org/wiki/Jamie_Dimon
 - qid: Q12908
@@ -3945,6 +3945,25 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q557305
   wikipedia: https://en.wikipedia.org/wiki/Phil_Knight
+- qid: Q16189572
+  name: Steve Witkoff
+  aliases:
+  - Steven Charles Witkoff
+  - Steven Witkoff
+  status: living
+  died: null
+  net_worth_usd: 2300000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1391594113
+  net_worth_date: '2026'
+  peak_net_worth_usd: 2300000000.0
+  industry: Real Estate
+  self_made: true
+  birth_year: 1957
+  legend: false
+  videos: 4
+  wikidata: https://www.wikidata.org/wiki/Q16189572
+  wikipedia: https://en.wikipedia.org/wiki/Steve_Witkoff
 - qid: Q65584849
   name: Melanie Perkins
   aliases: []
@@ -4773,25 +4792,6 @@
   videos: 3
   wikidata: https://www.wikidata.org/wiki/Q380152
   wikipedia: https://en.wikipedia.org/wiki/Azim_Premji
-- qid: Q16189572
-  name: Steve Witkoff
-  aliases:
-  - Steven Charles Witkoff
-  - Steven Witkoff
-  status: living
-  died: null
-  net_worth_usd: 2300000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Witkoff&oldid=1391594113
-  net_worth_date: '2026'
-  peak_net_worth_usd: 2300000000.0
-  industry: Real Estate
-  self_made: true
-  birth_year: 1957
-  legend: false
-  videos: 3
-  wikidata: https://www.wikidata.org/wiki/Q16189572
-  wikipedia: https://en.wikipedia.org/wiki/Steve_Witkoff
 - qid: Q16194372
   name: Jayshree Ullal
   aliases: []
