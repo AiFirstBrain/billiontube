@@ -51,7 +51,7 @@
   net_worth_source: Wikidata P2218
   net_worth_url: https://www.wikidata.org/wiki/Q317521#P2218
   net_worth_date: '2026-06-12'
-  peak_net_worth_usd: 907000000000.0
+  peak_net_worth_usd: 839000000000.0
   industry: Automotive
   self_made: true
   birth_year: 1971
@@ -103,7 +103,7 @@
   died: null
   net_worth_usd: 2000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Sam_Altman&oldid=1391644802
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Sam_Altman&oldid=1393355807
   net_worth_date: '2024'
   peak_net_worth_usd: 2000000000.0
   industry: Technology
@@ -244,7 +244,7 @@
   died: null
   net_worth_usd: 222000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2026'
   peak_net_worth_usd: 253000000000.0
   industry: Technology
@@ -280,7 +280,7 @@
   died: null
   net_worth_usd: 2700000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Reid_Hoffman&oldid=1392252244
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Reid_Hoffman&oldid=1393265712
   net_worth_date: '2026'
   peak_net_worth_usd: 2700000000.0
   industry: Technology
@@ -444,7 +444,7 @@
   died: null
   net_worth_usd: 224000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2026'
   peak_net_worth_usd: 241000000000.0
   industry: Technology
@@ -505,7 +505,7 @@
   died: null
   net_worth_usd: 190000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2026'
   peak_net_worth_usd: 276000000000.0
   industry: Technology
@@ -541,7 +541,7 @@
   died: null
   net_worth_usd: 2200000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Howard_Marks_(investor)&oldid=1383238899
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Howard_Marks_(investor)&oldid=1393060665
   net_worth_date: '2022'
   peak_net_worth_usd: 2200000000.0
   industry: Finance & Investments
@@ -650,7 +650,7 @@
   died: null
   net_worth_usd: 21600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1392172711
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1393439434
   net_worth_date: '2026'
   peak_net_worth_usd: 21600000000.0
   industry: Technology
@@ -1210,7 +1210,7 @@
   died: null
   net_worth_usd: 237000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2026'
   peak_net_worth_usd: 237000000000.0
   industry: Technology
@@ -1337,7 +1337,7 @@
   died: null
   net_worth_usd: 1300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1391575548
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Marissa_Mayer&oldid=1393252597
   net_worth_date: '2025'
   peak_net_worth_usd: 1300000000.0
   industry: Technology
@@ -1966,7 +1966,7 @@
   died: null
   net_worth_usd: 1200000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Huffman&oldid=1391288712
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Steve_Huffman&oldid=1392574274
   net_worth_date: '2025'
   peak_net_worth_usd: 1200000000.0
   industry: Technology
@@ -2035,13 +2035,12 @@
   wikipedia: https://en.wikipedia.org/wiki/Meg_Whitman
 - qid: Q15439301
   name: Evan Spiegel
-  aliases:
-  - Evan Thomas Spiegel
+  aliases: []
   status: living
   died: null
   net_worth_usd: 2500000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Evan_Spiegel&oldid=1391294411
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Evan_Spiegel&oldid=1393180267
   net_worth_date: ''
   peak_net_worth_usd: 2500000000.0
   industry: Technology
@@ -2078,7 +2077,7 @@
   died: null
   net_worth_usd: 1600000000.0
   net_worth_source: 'Wikipedia: List of Romanians by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Romanians_by_net_worth&oldid=1388620531
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Romanians_by_net_worth&oldid=1392839282
   net_worth_date: ''
   peak_net_worth_usd: 1600000000.0
   industry: Technology
@@ -2130,7 +2129,7 @@
   died: null
   net_worth_usd: 3600000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Alexandr_Wang&oldid=1391911917
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Alexandr_Wang&oldid=1393446420
   net_worth_date: ''
   peak_net_worth_usd: 3600000000.0
   industry: Technology
@@ -2172,11 +2171,11 @@
   - srk
   status: living
   died: null
-  net_worth_usd: 1400000000.0
+  net_worth_usd: 1080000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shah_Rukh_Khan&oldid=1392111501
-  net_worth_date: '2025'
-  peak_net_worth_usd: 1400000000.0
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shah_Rukh_Khan&oldid=1393527187
+  net_worth_date: '2026'
+  peak_net_worth_usd: 1080000000.0
   industry: Media & Entertainment
   self_made: true
   birth_year: 1965
@@ -2261,7 +2260,7 @@
   died: null
   net_worth_usd: 1900000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Andrew_Feldman_(businessman)&oldid=1380029099
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Andrew_Feldman_(businessman)&oldid=1392698271
   net_worth_date: '2012'
   peak_net_worth_usd: 1900000000.0
   industry: Technology
@@ -2494,7 +2493,7 @@
   died: null
   net_worth_usd: 257000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2026'
   peak_net_worth_usd: 257000000000.0
   industry: Technology
@@ -2564,7 +2563,7 @@
   died: null
   net_worth_usd: 4400000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Barry_Sternlicht&oldid=1391035762
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Barry_Sternlicht&oldid=1392582825
   net_worth_date: ''
   peak_net_worth_usd: 4400000000.0
   industry: Real Estate
@@ -2612,15 +2611,7 @@
   wikipedia: https://en.wikipedia.org/wiki/Henry_Kravis
 - qid: Q34660
   name: J. K. Rowling
-  aliases:
-  - J K Rowling
-  - J.K. Rowling
-  - JK Rowling
-  - JKR
-  - Joanne K. Rowling
-  - Joanne Kathleen Rowling
-  - Joanne Murray
-  - Joanne Rowling
+  aliases: []
   status: living
   died: null
   net_worth_usd: 0
@@ -2644,7 +2635,7 @@
   died: null
   net_worth_usd: 1700000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kim_Kardashian&oldid=1392395346
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kim_Kardashian&oldid=1393535230
   net_worth_date: ''
   peak_net_worth_usd: 1700000000.0
   industry: Fashion & Retail
@@ -2671,6 +2662,24 @@
   videos: 7
   wikidata: https://www.wikidata.org/wiki/Q25189455
   wikipedia: https://en.wikipedia.org/wiki/Joseph_Lubin_(entrepreneur)
+- qid: Q467215
+  name: Kiran Mazumdar-Shaw
+  aliases:
+  - Kiran Mazumdar Shaw
+  status: living
+  died: null
+  net_worth_usd: 3420000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kiran_Mazumdar-Shaw&oldid=1389985150
+  net_worth_date: ''
+  peak_net_worth_usd: 3420000000.0
+  industry: Healthcare
+  self_made: true
+  birth_year: 1953
+  legend: false
+  videos: 7
+  wikidata: https://www.wikidata.org/wiki/Q467215
+  wikipedia: https://en.wikipedia.org/wiki/Kiran_Mazumdar-Shaw
 - qid: Q23939847
   name: Scott Farquhar
   aliases: []
@@ -2915,7 +2924,7 @@
   died: null
   net_worth_usd: 2300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Bhavish_Aggarwal&oldid=1391026830
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Bhavish_Aggarwal&oldid=1392528263
   net_worth_date: ''
   peak_net_worth_usd: 2300000000.0
   industry: Technology
@@ -2932,7 +2941,7 @@
   died: null
   net_worth_usd: 2100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Taylor_Swift&oldid=1392292350
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Taylor_Swift&oldid=1393471900
   net_worth_date: ''
   peak_net_worth_usd: 2100000000.0
   industry: Media & Entertainment
@@ -2950,7 +2959,7 @@
   died: null
   net_worth_usd: 1300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Selena_Gomez&oldid=1392175210
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Selena_Gomez&oldid=1393155839
   net_worth_date: ''
   peak_net_worth_usd: 1300000000.0
   industry: Fashion & Retail
@@ -2980,24 +2989,6 @@
   videos: 6
   wikidata: https://www.wikidata.org/wiki/Q7807093
   wikipedia: https://en.wikipedia.org/wiki/Tim_Draper
-- qid: Q467215
-  name: Kiran Mazumdar-Shaw
-  aliases:
-  - Kiran Mazumdar Shaw
-  status: living
-  died: null
-  net_worth_usd: 3420000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Kiran_Mazumdar-Shaw&oldid=1389985150
-  net_worth_date: ''
-  peak_net_worth_usd: 3420000000.0
-  industry: Healthcare
-  self_made: true
-  birth_year: 1953
-  legend: false
-  videos: 6
-  wikidata: https://www.wikidata.org/wiki/Q467215
-  wikipedia: https://en.wikipedia.org/wiki/Kiran_Mazumdar-Shaw
 - qid: Q381748
   name: Anil Ambani
   aliases:
@@ -3025,7 +3016,7 @@
   died: null
   net_worth_usd: 1600000000.0
   net_worth_source: 'Wikipedia: List of Romanians by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Romanians_by_net_worth&oldid=1388620531
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Romanians_by_net_worth&oldid=1392839282
   net_worth_date: ''
   peak_net_worth_usd: 1600000000.0
   industry: Technology
@@ -3044,7 +3035,7 @@
   died: null
   net_worth_usd: 2300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Vivek_Ramaswamy&oldid=1392307943
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Vivek_Ramaswamy&oldid=1393417042
   net_worth_date: '2022'
   peak_net_worth_usd: 2300000000.0
   industry: Healthcare
@@ -3137,7 +3128,7 @@
   died: null
   net_worth_usd: 93000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2023'
   peak_net_worth_usd: 93000000000.0
   industry: Telecom
@@ -3384,7 +3375,7 @@
   died: null
   net_worth_usd: 1000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Tyler_Perry&oldid=1390483835
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Tyler_Perry&oldid=1392582704
   net_worth_date: ''
   peak_net_worth_usd: 1000000000.0
   industry: Media & Entertainment
@@ -3792,7 +3783,7 @@
   died: null
   net_worth_usd: 4200000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Falguni_Nayar&oldid=1389699866
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Falguni_Nayar&oldid=1392543133
   net_worth_date: ''
   peak_net_worth_usd: 4200000000.0
   industry: Fashion & Retail
@@ -3900,7 +3891,7 @@
   died: null
   net_worth_usd: 7220000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Uğur_Şahin&oldid=1392507151
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Uğur_Şahin&oldid=1392637185
   net_worth_date: '2022'
   peak_net_worth_usd: 7220000000.0
   industry: Healthcare
@@ -4520,7 +4511,7 @@
   died: null
   net_worth_usd: 1000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shayne_Coplan&oldid=1391479767
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Shayne_Coplan&oldid=1392562532
   net_worth_date: ''
   peak_net_worth_usd: 1000000000.0
   industry: Finance & Investments
@@ -4537,7 +4528,7 @@
   died: null
   net_worth_usd: 1100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Roger_Federer&oldid=1392293251
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Roger_Federer&oldid=1393343854
   net_worth_date: '2026'
   peak_net_worth_usd: 1100000000.0
   industry: Sports
@@ -4630,7 +4621,7 @@
   died: null
   net_worth_usd: 3400000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Ankur_Jain&oldid=1386202555
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Ankur_Jain&oldid=1392697851
   net_worth_date: '2025'
   peak_net_worth_usd: 3400000000.0
   industry: Finance & Investments
@@ -4925,7 +4916,7 @@
   died: null
   net_worth_usd: 2800000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Harsh_Mariwala&oldid=1388127659
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Harsh_Mariwala&oldid=1392659841
   net_worth_date: '2021'
   peak_net_worth_usd: 2800000000.0
   industry: Manufacturing
@@ -4942,7 +4933,7 @@
   died: null
   net_worth_usd: 3100000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Aneel_Bhusri&oldid=1392374278
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Aneel_Bhusri&oldid=1392763260
   net_worth_date: '2021'
   peak_net_worth_usd: 3100000000.0
   industry: Technology
@@ -5422,7 +5413,7 @@
   died: null
   net_worth_usd: 1000000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Beyoncé&oldid=1391405105
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Beyoncé&oldid=1392666917
   net_worth_date: '2026'
   peak_net_worth_usd: 1000000000.0
   industry: Media & Entertainment
@@ -6286,7 +6277,7 @@
   died: null
   net_worth_usd: 171000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2026'
   peak_net_worth_usd: 233000000000.0
   industry: Fashion & Retail
@@ -6659,11 +6650,11 @@
   - Eduardo Luiz Saverin
   status: living
   died: null
-  net_worth_usd: 32900000000.0
-  net_worth_source: 'Wikipedia: List of Singaporeans by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Singaporeans_by_net_worth&oldid=1374164366
+  net_worth_usd: 35900000000.0
+  net_worth_source: 'Wikipedia: List of Brazilians by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Brazilians_by_net_worth&oldid=1392778516
   net_worth_date: '2026'
-  peak_net_worth_usd: 32900000000.0
+  peak_net_worth_usd: 35900000000.0
   industry: Technology
   self_made: true
   birth_year: 1982
@@ -6717,10 +6708,10 @@
   aliases: []
   status: living
   died: null
-  net_worth_usd: 15400000000.0
-  net_worth_source: 'Wikipedia: List of Latin Americans by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Latin_Americans_by_net_worth&oldid=1376332238
-  net_worth_date: '2022'
+  net_worth_usd: 19800000000.0
+  net_worth_source: 'Wikipedia: List of Brazilians by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Brazilians_by_net_worth&oldid=1392778516
+  net_worth_date: '2026'
   peak_net_worth_usd: 25000000000.0
   industry: Finance & Investments
   self_made: true
@@ -7074,7 +7065,7 @@
   died: '2017-03-20'
   net_worth_usd: 3300000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=David_Rockefeller&oldid=1391435443
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=David_Rockefeller&oldid=1392622782
   net_worth_date: ''
   peak_net_worth_usd: 3300000000.0
   industry: Finance & Investments
@@ -8062,7 +8053,7 @@
   died: null
   net_worth_usd: 2300000000.0
   net_worth_source: 'Wikipedia: List of Brazilians by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Brazilians_by_net_worth&oldid=1373453162
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Brazilians_by_net_worth&oldid=1392778516
   net_worth_date: '2026'
   peak_net_worth_usd: 2300000000.0
   industry: Media & Entertainment
@@ -8466,7 +8457,7 @@
   died: null
   net_worth_usd: 4040000000.0
   net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Andrej_Babiš&oldid=1391810758
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Andrej_Babiš&oldid=1393325747
   net_worth_date: '2020'
   peak_net_worth_usd: 4040000000.0
   industry: Diversified
@@ -8953,7 +8944,7 @@
   died: null
   net_worth_usd: 30000000000.0
   net_worth_source: 'Wikipedia: The World''s Billionaires'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1391026459
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=The_World's_Billionaires&oldid=1393090397
   net_worth_date: '2012'
   peak_net_worth_usd: 30000000000.0
   industry: Metals & Mining
