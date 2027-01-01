@@ -36,25 +36,38 @@ LIVE_SCAM = re.compile(r"\b(live|livestream)\b.*\b(btc|bitcoin|eth|crypto|giveaw
 
 MIN_SEC = 181          # anything shorter is a Short (pipeline/shorts.py); no gap in between
 SHOW_MIN = 300
-NEWS_MIN = 240
 
-# "Ken Griffin: ...", "Citadel CEO Ken Griffin on ..." = the person is the voice of the clip
-LEAD = re.compile(r"^\W{0,3}(?P<name>[^:|\-\u2013\u2014]{3,60}?)(?:\s*[:\-\u2013\u2014|]\s|\s+(on|says|explains|shares|talks|reveals|reflects|recalls|describes|answers|asks|tells|discusses)\b)", re.I)
-# On news channels under 10 minutes we want proof that it is the interview itself
-TIGHT_INTERVIEW = re.compile(r"\binterview\b|\bsits?\ down\b|\bin\ conversation\b|\bone[- ]on[- ]one\b|\bfireside\b|"
-                             r"\bfull\ (speech|remarks|interview|conversation|keynote)\b|\bspeaks\ (to|with|at)\b|\btalks\ (to|with)\b|"
-                             r"\bjoins\b|\bkeynote\b|\bexclusive\b|\bremarks\b", re.I)
-ABOUT_THEM = re.compile(r"\b(impersonat\w*|deal dies|richest|worth \$|red carpet|speculation|rumou?rs?|report(s|edly)?|to (testify|speak|step down)|"
-                        r"dies|dead|death of|obituary|legacy|tribute|grilled|sues?|arrest\w*|wedding|divorce)\b|नहीं रहे|विरासत", re.I)
+# A title that is about the person, not them talking.
+ABOUT_THEM = re.compile(r"\b(impersonat\w*|deal dies|richest|worth \$|red carpet|speculation|rumou?rs?|reportedly|to (testify|speak|step down|face)|"
+                        r"dies|dead|death of|obituary|tribute|grill(s|ed|ing)?|slam(s|med)?|sues?|arrest\w*|wedding|divorce|bombed|scandals?|"
+                        r"contradict\w*|faces?|under fire|closed[- ]door|meltdown|heated|showdown|gala)\b|नहीं रहे|विरासत", re.I)
+# What may stand in front of a name that opens a title: "WATCH:", "Nvidia CEO", "Palantir's"
+OPENER = re.compile(r"^[\W_]*(?:(?i:must watch|watch|full interview|full|live|replay|exclusive|in full|breaking)\b[\W_]*)*"
+                    r"(?:(?:[A-Z][\w&.']*\s+(?:&\s+)?){0,4}(?i:co-?founder|founder|ceo|chairman|chairperson|chair|chief|president|billionaire|boss|owner|promoter|md|investor)\s+"
+                    r"(?:(?:and|&)\s+\w+\s+)?|[A-Z][\w&.]*(?:\s[A-Z][\w&.]*)?['’]s\s+)?$")
+# What follows the name when the person is the one talking
+TALKS = re.compile(r"^\W*(?:(?:&|and|,)\s+[A-Z][\w.'-]+\s+[A-Z][\w.'-]+)?\s*(?:[:|\u2013\u2014]|-\s|(?:on|weighs in|remembers|discusses|explains|tells|talks|reflects|"
+                   r"speaks|goes one-on-one|sits? down|delivers|makes (?:an )?opening|gives|joins (?:us|the show|cnbc|bloomberg|squawk|mad money|yahoo|fox)|in conversation|"
+                   r"(?:full |exclusive )?(?:interview|speech|remarks|keynote|testimony|opening (?:statement|remarks))|testifies (?:before|to))\b)", re.I)
+WITH_THEM = re.compile(r"\b(interview|conversation|one[- ]on[- ]one|fireside|q\s?&\s?a|sit[- ]?down|sits down|talks|speaks|chat)\b[^|]{0,25}\bwith\b[^|]{0,30}$", re.I)
 
 
-def leads(title, people, matcher=None):
-    """True when the title opens with the speaker's name."""
-    m = LEAD.match(title)
-    if not m or matcher is None:
-        return False
-    hits = [h for h in matcher.find(m.group("name"), with_pos=True) if h[2] == "full"]
-    return len(hits) == 1 and hits[0][0] in people and hits[0][3] >= len(m.group("name").rstrip()) - 2
+def is_the_voice(title, people, matcher):
+    """News channels name people constantly. Keep a clip only when the title says this person is the one talking:
+    it opens with them ("Palantir's Alex Karp: ..."), is an interview with them, or ends by attributing a quote to them."""
+    flat = __import__("match").strip_accents(__import__("match").norm(title))
+    for q, how, start, end in matcher.find(title, with_pos=True):
+        if how != "full" or q not in people:
+            continue
+        pre, post = flat[:start], flat[end:]
+        if OPENER.match(pre) and TALKS.match(post):
+            return not (re.search("audio only", title, re.I) and not re.match(r"\W*(?:(?:&|and)\s+\S+\s+\S+)?\s*:", post))
+        if WITH_THEM.search(pre):
+            return True
+        if re.search(r"\w+\s+\w+\s+\w+.*:\s+(?:[\w.'&-]+\s+){0,4}$", pre) and re.fullmatch(r"[\W\d]*(?:\|.*)?", post):
+            return True
+        return False      # only the first billionaire named in the title can be its voice
+    return False
 
 
 def old_recording(title, grace_year):
@@ -118,6 +131,8 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
     base = f"{tier_label} · {fmt_dur(dur)}"
 
     if tier in ("official", "show"):
+        if full_title and tier == "show" and ABOUT_THEM.search(t):
+            return "review", people, f"{base} · may be about them"
         if 1 <= len(full_title) <= 3 and dur >= (MIN_SEC if tier == "official" else SHOW_MIN):
             return "approve", full_title, f"{base} · named in title"
         if not full_title and hosts_here and PERFORMANCE.search(t):
@@ -142,13 +157,10 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
                 return "reject", [], "long news broadcast: mostly anchors and filler"
             if NEWS_LIVE.search(t):
                 return "reject", [], "news live coverage: anchors talk around the event"
-            if CONTROVERSY.search(t) and not re.search(r"\binterview|\bsits? down|\bconversation|\bfull\b", t, re.I):
+            if CONTROVERSY.search(t) and not is_the_voice(t, full_title, matcher):
                 return "reject", [], "news item about a controversy, not their own words"
-        about = ABOUT_THEM.search(t)
-        if 1 <= len(full_title) <= 2 and strong and dur >= 600 and not (about and not TIGHT_INTERVIEW.search(t)):
-            return "approve", full_title, f"{base} · interview signal in title"
-        if len(full_title) == 1 and dur >= NEWS_MIN and not about and (TIGHT_INTERVIEW.search(t) or leads(t, full_title, matcher)):
-            return "approve", full_title, f"{base} · their interview, named as the speaker"
+        if 1 <= len(full_title) <= 2 and not ABOUT_THEM.search(t) and (meeting or is_the_voice(t, full_title, matcher)):
+            return "approve", full_title, f"{base} · named as the one speaking"
         if full_title and strong:
             return "review", people, f"{base} · interview signal, needs check"
         if full_title and dur >= 900:

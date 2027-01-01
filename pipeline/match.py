@@ -99,7 +99,7 @@ class Matcher:
                 if q and q in self.lowfame and i > 0:
                     prev, ppos = tk[i - 1]
                     if prev[:1].isupper() and prev.isalpha() and flat[ppos + len(prev):tk[i][1]] == " " and \
-                            prev not in ("CEO", "Chairman", "Founder", "Billionaire", "Dr", "Sir", "Lord", "With", "And", "Ft", "Feat", "Featuring", "With"):
+                            prev not in ("CEO", "Chairman", "Founder", "Billionaire", "Entrepreneur", "Investor", "Chair", "Dr", "Sir", "Lord", "With", "And", "Ft", "Feat", "Featuring", "With"):
                         q = None
                 if q:
                     hits.append((tk[i][1], q, "full", tk[i + n - 1][1] + len(tk[i + n - 1][0])))
@@ -142,22 +142,32 @@ class Matcher:
         head = m.group(1) if m else ""
         generic = re.fullmatch(r"(?i)\W*(exclusive|full|interview|full interview|watch|breaking|live|update|update:?|special|in conversation|podcast|episode \d+|ep\.? ?\d+|#\d+|keynote|replay|video|new|bonus|part \d+|the [\w ]{0,25}(show|podcast)|[\w ]{0,30}(summit|conference|forum)\s*\d{0,4})\W*", head or "") is not None
         speakers, mentions = [], []
+        prev_end, prev_mention = None, False
         for q, how, pos, end in hits:
+            # "The Problem Solver for Elon Musk, Jay-Z & Tom Brady": everyone in the list is a topic if the first one is
+            if prev_mention and re.fullmatch(r"\s*(?:,|&|and|,\s*and|,\s*&)\s*", flat[prev_end:pos]):
+                mentions.append(q); prev_end = end
+                continue
             pre = flat[max(0, pos - 14):pos].lower()
-            topic_word = re.search(r"\b(on|about|vs\.?|versus|against|to|slams|blasts|praises|calls|says|responds to|reacts to|why|how|and his|meets?|with|does|did|is|can|will|what|for|of|from|inside|like|than|beat|beats|after|without|changed|shaped|made|defined|remembering|remembers|honoring|tribute to|mourns|the life of|the story of|the mind of|the genius of|secrets of|the rise of|the fall of|biography of|investigated|probed|sued|fired|blamed|attacked|criticized|criticises|criticizes|praised|thanks|backs|hires|meets with)\s+$", pre)
+            topic_word = re.search(r"\b(on|about|vs\.?|versus|against|to|slams|blasts|praises|calls|says|responds to|reacts to|why|how|and his|meets?|with|does|did|is|can|will|what|for|of|from|inside|like|than|beat|beats|after|without|changed|shaped|made|defined|remembering|remembers|honoring|understanding|following|recapping|tribute to|mourns|the life of|the story of|the mind of|the genius of|secrets of|the rise of|the fall of|biography of|investigated|probed|sued|fired|blamed|attacked|criticized|criticises|criticizes|praised|thanks|backs|hires|meets with)\s+$", pre)
             possessive = re.match(r"(?:'s|’s|')\s+\w", flat[end:end + 5]) is not None   # "Musk's pay package" = topic
-            if possessive and re.match(r"(?:'s|’s|')\s+(?:(?:19|20)\d\d\s+)?(?:\w+\s+){0,2}?(address|speech|keynote|interview|talk|lecture|remarks|commencement|conversation|podcast|q&a|fireside|testimony|opening statement|presentation)\b", flat[end:end + 60], re.I):
+            if possessive and re.match(r"(?:'s|’s|')\s+(?:(?:19|20)\d\d\s+)?(?:\w+\s+){0,2}?(address|speech|keynote|interview|talk|lecture|remarks|commencement|conversation|podcast|q&a|fireside|testimony|opening statement|presentation)\b", flat[end:end + 60], re.I) and \
+                    __import__("rules").OPENER.match(flat[:pos]):
                 possessive = False   # "Steve Jobs' 2005 Stanford Commencement Address" = he speaks
             if possessive:
                 topic_word = topic_word or True
+            prev_end, prev_mention = end, False
             in_head = head_end >= 0 and pos < head_end and not topic_word
             after_head = head_end >= 0 and pos > head_end and not generic
             if in_head or (not after_head and not topic_word):
                 speakers.append((q, how))
             elif topic_word and topic_word is not True and topic_word.group(1) in ("with", "meets", "meet") and not after_head:
                 speakers.append((q, how))   # "in conversation with X", "X meets Y"
+            elif re.search(r"\w+\s+\w+\s+\w+.*:\s+(?:[\w.'&-]+\s+){0,4}$", flat[:pos]) and re.fullmatch(r"[\W\d]*(?:\|.*)?", flat[end:]) and not topic_word:
+                speakers.append((q, how))   # "China is using economics as a weapon: Entrepreneur Palmer Luckey"
             else:
                 mentions.append(q)
+                prev_mention = True
         head_other = bool(m) and not generic and not any(h[2] < head_end for h in hits) and \
             re.fullmatch(r"(?:[A-Z][\w.'-]+\s?){2,4}", head.strip()) is not None
         if head_other:  # "Walter Isaacson: Elon Musk, ..." -> someone else is the guest

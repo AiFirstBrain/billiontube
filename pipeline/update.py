@@ -144,7 +144,7 @@ def scan_channels(chans):
         items += [dict(g, tier=c["tier"]) for g in got]
     store.save("state/cursors.json", {k: v for k, v in cursors.items() if k in chans and v.get("read_to")})
     print(f"channels: {len(chans)} read, {via_api} needed the API, {len(failed)} failed {failed[:5]}", file=sys.stderr)
-    return items
+    return items, failed
 
 
 BIZ = ("business", "entrepreneur", "investor", "executive", "financier", "industrialist", "engineer", "banker",
@@ -242,13 +242,16 @@ def confirmed(rec, person):
     return False
 
 
-def process(items, pool, pool_by, chans):
+def process(items, pool, pool_by, chans, fresh=False):
     matcher = Matcher(pool)
     videos = {v["id"]: v for v in store.load("videos.json", [])}
     review = {v["id"]: v for v in store.load("review_queue.json", [])}
     rejected = store.load("rejected.json", {})
     import shorts as shorts_mod
     shorts = {x["id"]: x for x in store.load("shorts.json", [])}
+    if fresh:      # rescan: today's rules decide again; only hand-reviewed videos are kept as they are
+        videos = {k: v for k, v in videos.items() if v.get("reviewed")}
+        review, rejected, shorts = {}, {}, {}
     vbp = {}
     for x in videos.values():
         for q in x["people"]:
@@ -356,17 +359,17 @@ def main():
     arg = int(sys.argv[2]) if len(sys.argv) > 2 else SEARCHES_PER_RUN
     pool, pool_by = store.people_pool()
     if mode == "rescan":
-        store.save("rejected.json", {}, compact=True)
         store.save("state/cursors.json", {})
     try:
         resolve_own_channels(pool)
     except yt.QuotaExceeded as ex:
         print("quota:", ex, file=sys.stderr)
     chans = channels_all(pool_by)
-    items = [] if mode == "search" else scan_channels(chans)
+    items, failed = ([], []) if mode == "search" else scan_channels(chans)
     items += run_searches(pool, arg)
     print(f"discovered {len(items)} recent items", file=sys.stderr)
-    process(items, pool, pool_by, chans)
+    # a rescan throws old decisions away, so only do that when every channel could be read
+    process(items, pool, pool_by, chans, fresh=mode == "rescan" and len(failed) <= 3)
     print("quota:", yt.usage(), file=sys.stderr)
 
 
