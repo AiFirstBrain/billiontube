@@ -10,6 +10,7 @@ import store, yaml
 
 ROOT = store.ROOT
 SITE = ROOT / "site"
+DATA_STAMP = ROOT / "data" / "state" / "zip_day.txt"
 NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.date()
 import hashlib as _h
@@ -157,12 +158,10 @@ def score(videos, people):
         v["_age"] = a
         v["_vel"] = v["views"] / a
         h = hist.get(v["id"], [])
-        week = [x for x in h if (TODAY - dt.date.fromisoformat(x[0])).days >= 6]
-        if week:
-            d0, v0 = week[-1]
-            v["_trend"] = max(v["views"] - v0, 0) / max((TODAY - dt.date.fromisoformat(d0)).days, 1)
-        else:
-            v["_trend"] = v["_vel"] * (1 if a < 30 else 0.2)
+        # views gained per day, measured over the last day or so; brand-new videos use their average so far
+        pts = [((NOW - dt.datetime.fromisoformat(t).replace(tzinfo=dt.timezone.utc)).total_seconds() / 86400, n) for t, n in h]
+        older = [x for x in pts if x[0] >= 0.9]
+        v["_trend"] = max(v["views"] - older[-1][1], 0) / older[-1][0] if older else v["_vel"]
         v["_perf"] = math.log10(1 + v["_vel"]) - 0.5 * math.log10(1 + v.get("channel_subs", 0))
         v["_ratio"] = v["likes"] / v["views"] if v["views"] > 300 else 0
     perf = pct_rank([v["_perf"] for v in videos]) if videos else []
@@ -207,67 +206,65 @@ def rising_suns(videos, people):
 
 
 def best_first(v, rs):
-    rec = math.exp(-v["_age"] / 180)
+    rec = math.exp(-v["_age"] / 10)
     rboost = max((rs.get(q, {}).get("score", 0) for q in v["people"] if rs.get(q, {}).get("rising")), default=0)
     m = v["duration"] / 60
-    subst = 1.0 if 20 <= m <= 180 else 0.6 if 10 <= m < 20 or 180 < m <= 240 else 0.2
-    ever = 1.0 if v["_age"] > 730 and v["_velp"] > 0.8 else 0.0
-    return 0.35 * rec + 0.30 * v["_perfp"] + 0.15 * rboost + 0.12 * subst + 0.08 * ever
+    subst = 1.0 if 20 <= m <= 180 else 0.6 if 8 <= m < 20 or 180 < m <= 240 else 0.3
+    return 0.40 * rec + 0.32 * v["_perfp"] + 0.13 * rboost + 0.15 * subst
+
+
+def blurb(v):
+    """The first real lines of the video's own description, without links, hashtags and sponsor lines."""
+    out = []
+    for line in (v.get("description") or "").splitlines():
+        line = re.sub(r"https?://\S+|www\.\S+|#\w+", "", line).strip(" -–—•►▶👉|:*_")
+        if len(line) < 25 or re.search(r"subscribe|sponsor|follow us|sign up|% off|use code|download the app|our website|newsletter|^\(?\d{1,2}:\d\d", line, re.I):
+            if out:
+                break
+            continue
+        out.append(line)
+        if sum(map(len, out)) > 260:
+            break
+    t = " ".join(out)
+    return t if len(t) <= 300 else t[:300].rsplit(" ", 1)[0].rstrip(" ,.;:") + "…"
 
 
 ABOUT = """
-<h2>Why this exists</h2>
-<p>People who built (or inherited) billion-dollar fortunes talk a lot on camera: on podcasts, in keynotes, at shareholder
-meetings, in front of Congress. Most of what YouTube surfaces about them is commentary, reaction videos and motivational
-edits. BillionTube keeps only the source: videos where the billionaire is actually speaking.</p>
+<h2>What this is</h2>
+<p>People who built (or inherited) billion-dollar fortunes talk on camera almost every day: on podcasts, in keynotes, in front
+of Congress. Most of what YouTube surfaces about them is commentary, reactions and motivational edits. BillionTube keeps only
+videos where the billionaire is actually speaking, and only from the last 30 days.</p>
+<h2>The 30-day rule</h2>
+<p>A video leaves the site 30 days after it was published on YouTube. Old interviews that someone uploads again are left out too,
+and so are videos of people who have died.</p>
+<h2>How often it updates</h2>
+<p>About every three hours, day and night. Each run reads every upload from the channel list since the previous run, searches
+YouTube for people who are due a look, refreshes view counts and removes anything deleted or older than 30 days. If you leave the
+site open, it tells you when new videos arrive.</p>
 <h2>Who counts as a billionaire</h2>
 <p>Anyone who was a US-dollar billionaire at any point, according to Wikipedia's per-country net-worth lists and Wikidata's
-net-worth statements. Every badge shows the figure, its source and its date. People who have died are in <a href="/legends" data-link>Legends</a>;
-historical titans appear only there, and only in real archival footage.</p>
+net-worth statements. Each person's page shows the figure with its source and date. Heads of state and monarchs are left out.</p>
 <h2>What gets in</h2>
 <ul><li>The billionaire speaks, as a guest or as the host.</li>
-<li>No commentary, reactions, compilations, motivational edits, AI voices or deepfakes, and no crypto "giveaway" streams.</li>
-<li>No clips under 4 minutes, except rare archival footage.</li>
-<li>No news-channel live coverage or multi-hour news shows, where anchors mostly talk around the person. Hearings come from unedited feeds such as C-SPAN.</li>
-<li>The original upload is kept. Reuploads of the same event are listed under "Same event elsewhere".</li></ul>
-<p>Every video carries a "why it's here" line. Videos come from a curated list of official channels, known shows and major
-news outlets, plus a small number of searches each day. A video is added automatically only when it comes from a trusted
-channel, names exactly one billionaire in its title and runs at least 10 minutes. Everything else goes to a human review
-queue that is cleared weekly. Transcripts are never scraped.</p>
+<li>The video comes from an official channel, a known show or a major news outlet, and its title names them as the speaker.</li>
+<li>No commentary, reactions, compilations, motivational edits, AI voices or crypto "giveaway" streams.</li>
+<li>No news live coverage, where anchors mostly talk around the person.</li></ul>
+<p>These checks are rules, not people, and they read titles and descriptions, never transcripts. A wrong video can slip through:
+<a href="https://github.com/AiFirstBrain/billiontube/issues">report it on GitHub</a>.</p>
 <h2>Shorts</h2>
-<p>Short clips (up to 3 minutes) live in their own vertical feed, never in the main grid. The rules are stricter, because short
-clips are where fan edits, AI voices and "motivation" reposts live. A short comes only from a curated official channel or known
-show, never from news channels or unknown uploaders. The billionaire must be the speaker named at the start of the title, the
-channel's billionaire host, or the short must be a clip of a full conversation already in the catalog. When it is, a "Watch the
-full conversation" button takes you there. Each channel can contribute at most 30 shorts, and the feed never shows the same
-person or channel twice in a row.</p>
-<h2>How "Best first" ranks videos</h2>
-<pre>best = 0.35 × recency          (e^(−age_days / 180))
-     + 0.30 × performance      (percentile of log10(views/day) − ½·log10(channel subscribers))
-     + 0.15 × Rising Sun boost (the person's Rising Sun score, if they are one)
-     + 0.12 × substance        (1.0 for 20–180 min, 0.6 for 10–20 or 180–240 min, else 0.2)
-     + 0.08 × evergreen        (older than 2 years and still in the top 20% for views/day)</pre>
+<p>Clips of up to 3 minutes have their own feed with stricter rules, because that is where fan edits live. They come only from
+curated official channels and known shows, at most 20 per channel.</p>
+<h2>How Top is ranked</h2>
+<pre>top = 0.40 × recency       (e^(−age_days / 10))
+    + 0.32 × performance   (percentile of log10(views/day) − ½·log10(channel subscribers))
+    + 0.13 × rising        (how fast this person is appearing and being watched)
+    + 0.15 × substance     (1.0 for 20–180 min, 0.6 for 8–20 or 180–240 min, else 0.3)</pre>
 <p>Dividing by channel size means a strong video on a small podcast can outrank an average one on a giant news channel.</p>
-<h2>Rising Suns</h2>
-<pre>rising = 0.40 × new appearances in the last 90 days (capped at 10)
-       + 0.25 × average performance of those recent videos
-       + 0.20 × newly minted (first recorded as a billionaire within the last 2 years)
-       + 0.15 × youth (younger is higher, from age 60 down to 30)</pre>
-<p>The top 40 living people are Rising Suns, plus manual additions and removals in <code>rising_suns.yaml</code>.</p>
-<h2>Other sorts and filters</h2>
-<p><b>Trending</b> is views gained per day over the last 7 days (videos from the last 30 days). <b>Hidden gems</b> are in the top
-quarter for likes per view but the bottom half for views. <b>Evergreen</b> is older than 3 years and still in the top 20% for views/day.
-<b>Like ratio</b> is likes per view. YouTube no longer publishes dislikes.</p>
-<h2>Update schedule</h2>
-<p>A GitHub Actions job runs every day at 08:10 UTC (13:40 IST). It checks every curated channel's feed, runs up to 80 searches (Rising Suns first),
-refreshes the statistics of every stored video (each figure is never more than 30 days old) and removes videos that have
-disappeared from YouTube. A weekly digest is written every Monday.</p>
 <h2>Privacy</h2>
-<p>No accounts and no ads. Likes, history, Watch later and Follow are stored only in your browser. Videos play through
+<p>No accounts and no ads. What you save, follow and watch is stored only in your browser. Videos play through
 youtube-nocookie.com. Visits are counted with Cloudflare Web Analytics, which uses no cookies.</p>
-<h2>Fork it</h2>
-<p>Everything is open. Download <a href="/billiontube-data.zip">billiontube-data.zip</a>: the catalog, roster and channel list, plus
-<code>DATA.md</code>, which explains the format for people and AI agents. The code is on
+<h2>Use the data</h2>
+<p>Download <a href="/billiontube-data.zip">billiontube-data.zip</a> (explained in its <code>DATA.md</code>), or read the code on
 <a href="https://github.com/AiFirstBrain/billiontube">GitHub</a>.</p>
 """
 
@@ -276,7 +273,7 @@ youtube-nocookie.com. Visits are counted with Cloudflare Web Analytics, which us
 def main():
     pool, by = store.people_pool()
     videos = store.load("videos.json", [])
-    videos = [v for v in videos if not v.get("removed")]
+    videos = [v for v in videos if store.in_window(v) and v.get("embeddable", True)]
     summaries = store.load("summaries.json", {})
     bios = store.load("bios.json", {})
     videos = score(videos, by)
@@ -314,8 +311,6 @@ def main():
                        "birth_year": p.get("birth_year"), "legend": bool(p.get("legend")), "videos": counts[q],
                        "wikidata": f"https://www.wikidata.org/wiki/{q}", "wikipedia": p.get("enwiki", "")})
 
-    # gem / evergreen
-    med_views = sorted(v["views"] for v in keep)[len(keep) // 2] if keep else 0
     out_v = []
     for v in keep:
         ppl = [by[q] for q in v["people"] if q in by]
@@ -323,76 +318,26 @@ def main():
         ty = vtype(v, legend)
         v["_b"] = best_first(v, rs)
         out_v.append({"i": v["id"], "t": v["title"], "c": v["channel"], "ci": v["channel_id"], "ct": v["tier"],
-                      "p": v["people"], "d": v["duration"], "u": v["published"][:10], "v": v["views"], "l": v["likes"],
+                      "p": v["people"], "d": v["duration"], "u": v["published"], "v": v["views"], "l": v["likes"],
                       "la": v.get("lang", "en"), "ty": ty, "r": v["reason"],
-                      "s": summaries.get(v["id"]) or summary(v, ppl, ty), "b": round(v["_b"], 4), "tr": round(v["_trend"], 1),
-                      "g": int(v["_ratiop"] >= 0.75 and v["views"] <= med_views and v["duration"] >= 600),
-                      "e": int(v["_age"] > 1095 and v["_velp"] >= 0.8),
+                      "s": summaries.get(v["id"]) or summary(v, ppl, ty), "x": blurb(v), "b": round(v["_b"], 4), "tr": round(v["_trend"], 1),
                       "dup": [{"i": d["id"], "t": d["title"], "c": d["channel"]} for d in dups.get(v["id"], [])]})
     out_v.sort(key=lambda x: -x["b"])
 
-    # categories
-    cats = []
-    ind = defaultdict(list)
-    for v in out_v:
-        for q in v["p"]:
-            i = people_out.get(q, {}).get("ind")
-            if i:
-                ind[i].append(v["i"])
-    for i, ids in sorted(ind.items(), key=lambda x: -len(x[1])):
-        ids = list(dict.fromkeys(ids))
-        cats.append({"k": "ind-" + slugify(i), "n": i, "kind": "industry", "count": len(ids), "ids": ids})
-    tys = defaultdict(list)
-    for v in out_v:
-        tys[v["ty"]].append(v["i"])
-    names = {"podcast": "Podcasts", "interview": "Interviews", "keynote": "Keynotes", "lecture": "Lectures & talks", "panel": "Panels",
-             "shareholder": "Shareholder Q&As", "testimony": "Testimony", "archival": "Archival footage"}
-    for t, ids in tys.items():
-        cats.append({"k": "type-" + t, "n": names[t], "kind": "type", "count": len(ids), "ids": ids})
-
-    # playlists
-    def pl(k, n, d, pred, key=lambda v: -v["b"], limit=60):
-        ids = [v["i"] for v in sorted([v for v in out_v if pred(v)], key=key)][:limit]
-        return {"k": k, "n": n, "d": d, "ids": ids} if len(ids) >= 3 else None
-    pr = lambda v, f: any(f(people_out.get(q, {})) for q in v["p"])
-    playlists = [x for x in [
-        pl("this-week", "This week", "Everything added in the last 7 days", lambda v: (TODAY - dt.date.fromisoformat(v["u"])).days <= 7, key=lambda v: v["u"], limit=100),
-        pl("start-here", "Start here", "The highest-ranked conversation for each of the 30 most-watched billionaires",
-           lambda v: True, limit=30),
-        pl("ai", "AI builders", "Founders and CEOs building AI", lambda v: re.search(r"\bAI\b|artificial intelligence|AGI|LLM", v["t"]) is not None),
-        pl("investing", "On investing", "Investors explaining how they think", lambda v: pr(v, lambda p: "financ" in (p.get("ind") or "").lower() or "invest" in (p.get("ind") or "").lower())),
-        pl("shareholder", "Shareholder meetings", "Annual meetings and investor Q&As", lambda v: v["ty"] == "shareholder", key=lambda v: v["u"]),
-        pl("testimony", "Under oath", "Testimony before legislatures", lambda v: v["ty"] == "testimony", key=lambda v: v["u"]),
-        pl("india", "India", "Indian billionaires and Hindi-language conversations", lambda v: v["la"] == "hi" or any("india" in (by.get(q, {}).get("desc") or "").lower() for q in v["p"])),
-        pl("self-made-young", "Young and self-made", "Self-made billionaires under 45", lambda v: pr(v, lambda p: p.get("self") is True and p.get("by") and TODAY.year - p["by"] < 45)),
-        pl("long", "The long ones", "Conversations over two hours", lambda v: v["d"] >= 7200),
-        pl("gems", "Hidden gems", "Loved by viewers, seen by few", lambda v: v["g"]),
-    ] if x]
-    # start-here: one per person
-    seen, sh = set(), []
-    for v in out_v:
-        if v["p"] and v["p"][0] not in seen and not people_out[v["p"][0]]["leg"]:
-            seen.add(v["p"][0]); sh.append(v["i"])
-        if len(sh) >= 30:
-            break
-    for x in playlists:
-        if x["k"] == "start-here":
-            x["ids"] = sh
-
     stats = {"videos": len(out_v), "people": len(people_out), "hours": round(sum(v["d"] for v in out_v) / 3600),
-             "channels": len({v["ci"] for v in out_v}), "new7": sum(1 for v in out_v if (TODAY - dt.date.fromisoformat(v["u"])).days <= 7),
+             "channels": len({v["ci"] for v in out_v}), "new7": sum(1 for v in out_v if NOW - dt.datetime.fromisoformat(v["u"].replace("Z", "+00:00")) <= dt.timedelta(days=7)),
              "langs": len({v["la"] for v in out_v})}
     # shorts: separate vertical feed; ranked by recency + views/day, Rising Suns boosted
     shorts_out = []
     live_ids = {v["i"] for v in out_v}
-    for sh in store.load("shorts.json", []):
+    for sh in [x for x in store.load("shorts.json", []) if store.in_window(x)]:
         if not any(q in people_out or q in by for q in sh["people"]):
             continue
         a = age_days(sh)
         rs_b = max((rs.get(q, {}).get("score", 0) for q in sh["people"] if rs.get(q, {}).get("rising")), default=0)
-        sc = 0.5 * math.exp(-a / 120) + 0.4 * min(math.log10(1 + sh["views"] / a) / 5, 1) + 0.1 * rs_b
+        sc = 0.5 * math.exp(-a / 10) + 0.4 * min(math.log10(1 + sh["views"] / a) / 5, 1) + 0.1 * rs_b
         shorts_out.append({"i": sh["id"], "t": sh["title"], "c": sh["channel"], "p": sh["people"], "d": sh["duration"],
-                           "u": sh["published"][:10], "v": sh["views"], "r": sh["reason"],
+                           "u": sh["published"], "v": sh["views"], "r": sh["reason"],
                            "f": sh.get("full") if sh.get("full") in live_ids else None, "b": round(sc, 4)})
     shorts_out.sort(key=lambda x: -x["b"])
     # variety: never the same person or channel within 4 slots of each other (feed feels like a feed, not a channel)
@@ -421,10 +366,12 @@ def main():
     for q, p in people_out.items():
         p["sh"] = sum(1 for sh in shorts_out if q in sh["p"])
     stats["shorts"] = len(shorts_out)
-    catalog = {"gen": TODAY.isoformat(), "shorts": shorts_out, "model": "Xenova/all-MiniLM-L6-v2", "people": people_out, "videos": out_v,
-               "cats": cats, "playlists": playlists, "stats": stats, "about_html": ABOUT}
+    gen = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+    catalog = {"gen": gen, "window": store.WINDOW_DAYS, "shorts": shorts_out, "model": "Xenova/all-MiniLM-L6-v2", "people": people_out, "videos": out_v,
+               "stats": stats, "about_html": ABOUT}
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     (SITE / "data" / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
+    (SITE / "data" / "version.json").write_text(json.dumps({"gen": gen}))   # tiny file that open tabs poll
 
     # roster.yaml (public, human-readable)
     (ROOT / "roster").mkdir(exist_ok=True)
@@ -433,23 +380,41 @@ def main():
         "# Edit roster/overrides.yaml instead (aliases_add, exclude, legend, industry, self_made).\n"
         + yaml.safe_dump(roster, sort_keys=False, allow_unicode=True, width=120))
 
-    # pages
+    # pages: real HTML for every video and person, so shared links show a title and picture and search engines can read them
     shell = (ROOT / "pipeline" / "shell.html").read_text()
-    def page(path, title, desc, main):
+
+    def page(path, title, desc, main, image=""):
         p = SITE / path
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(shell.replace("{{TITLE}}", E(title)).replace("{{DESC}}", E(desc)).replace("{{MAIN}}", main).replace("{{VER}}", VER))
-    page("index.html", "BillionTube: billionaires, in their own words",
-         "Every YouTube video where a verified billionaire actually speaks: podcasts, interviews, keynotes, shareholder Q&As, testimony. No commentary.", "")
-    shutil.rmtree(SITE / "p", ignore_errors=True)
-    for q, p in people_out.items():
-        vs = sorted([v for v in out_v if q in v["p"]], key=lambda v: v["u"], reverse=True)
-        body = (f"<h1>{E(p['n'])}</h1><p>{E(p['d'])}</p>" + "".join(f"<p>{E(x)}</p>" for x in p["bio"].split("\n\n")) +
-                "<h2>Videos</h2><ul>" + "".join(f'<li><a href="/watch/{v["i"]}">{E(v["t"])}</a> ({v["u"]}, {E(v["c"])})</li>' for v in vs) + "</ul>")
-        page(f"p/{p['s']}/index.html", f"{p['n']}: every video where they speak · BillionTube",
-             f"{p['n']} in their own words: {len(vs)} interviews, podcasts and talks. {p['d']}", body)
+        url = "https://billiontube.pages.dev/" + re.sub(r"index\.html$", "", path)
+        fill = {"TITLE": E(title), "DESC": E(desc), "MAIN": main, "VER": VER, "URL": E(url),
+                "IMAGE": f'<meta property="og:image" content="{E(image)}"><meta name="twitter:card" content="summary_large_image">' if image else ""}
+        p.write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: fill[m.group(1)], shell))
 
-    write_digest(out_v, people_out, shell, page)
+    def when(v):
+        return dt.date.fromisoformat(v["u"][:10]).strftime("%-d %B %Y")
+
+    newest = sorted(out_v, key=lambda v: v["u"], reverse=True)
+    page("index.html", "BillionTube: what billionaires said in the last 30 days",
+         f"{len(out_v)} videos from the last 30 days where billionaires speak for themselves. Updated every few hours.",
+         "<h1>What billionaires said in the last 30 days</h1><ul>" + "".join(
+             f'<li><a href="/watch/{v["i"]}/">{E(v["t"])}</a> ({when(v)}, {E(v["c"])})</li>' for v in newest) + "</ul>")
+    for d in ("p", "watch"):
+        shutil.rmtree(SITE / d, ignore_errors=True)
+    for v in out_v:
+        names = ", ".join(people_out[q]["n"] for q in v["p"] if q in people_out)
+        page(f"watch/{v['i']}/index.html", f"{v['t']} · BillionTube", v["x"] or v["s"],
+             f'<h1>{E(v["t"])}</h1><p>{E(names)} on {E(v["c"])}, {when(v)}</p><p>{E(v["x"] or v["s"])}</p>'
+             f'<p><a href="https://www.youtube.com/watch?v={v["i"]}">Watch on YouTube</a></p>',
+             f"https://i.ytimg.com/vi/{v['i']}/hqdefault.jpg")
+    for q, p in people_out.items():
+        vs = [v for v in newest if q in v["p"]]
+        body = (f"<h1>{E(p['n'])}</h1><p>{E(p['d'])}</p>" + "".join(f"<p>{E(x)}</p>" for x in p["bio"].split("\n\n")) +
+                "<h2>In the last 30 days</h2><ul>" + "".join(f'<li><a href="/watch/{v["i"]}/">{E(v["t"])}</a> ({when(v)}, {E(v["c"])})</li>' for v in vs) + "</ul>")
+        page(f"p/{p['s']}/index.html", f"{p['n']}: what they said in the last 30 days · BillionTube",
+             f"{p['n']} in their own words: {f"{len(vs)} recent {'video' if len(vs) == 1 else 'videos'}" if vs else "recent Shorts"}. {p['d']}", body)
+
+    write_digest(out_v, people_out, page)
     write_zip()
     print(json.dumps(stats), file=sys.stderr)
 
@@ -468,53 +433,58 @@ def auto_bio(p, best, n):
         s += f" Born {p['birth_year']}."
     if not p.get("living", True) and p.get("died"):
         s += f" Died {p['died'][:4]}."
-    s += f" BillionTube has {n} video{'s' if n != 1 else ''} where they speak."
+    s += f""
     return s
 
 
-def write_digest(out_v, people, shell, page):
-    """Markdown digest for the newsletter + an HTML page. Covers the 7 days before today (Mon-run)."""
+def write_digest(out_v, people, page):
+    """Weekly Markdown digest for the newsletter + HTML pages. Written on Mondays, or on the first run after a missed one.
+    Digests older than the window stay in digests/ but leave the site, because their videos have left it too."""
+    import markdown_lite as md
     ddir = ROOT / "digests"
     ddir.mkdir(exist_ok=True)
-    start = TODAY - dt.timedelta(days=7)
-    wk = [v for v in out_v if start <= dt.date.fromisoformat(v["u"]) < TODAY]
-    wk.sort(key=lambda v: -v["b"])
-    fname = ddir / f"{TODAY.isoformat()}.md"
-    if TODAY.weekday() == 0 or "--digest" in sys.argv:
-        lines = [f"# What billionaires said this week", f"*{start.strftime('%B %d')} to {(TODAY - dt.timedelta(days=1)).strftime('%B %d, %Y')}*", "",
-                 f"{len(wk)} new videos where billionaires speak, from {len({q for v in wk for q in v['p']})} people. The best of them:", ""]
+    stems = sorted(f.stem for f in ddir.glob("*.md"))
+    due = TODAY.weekday() == 0 or not stems or (TODAY - dt.date.fromisoformat(stems[-1])).days > 7
+    if due or "--digest" in sys.argv:
+        start = TODAY - dt.timedelta(days=7)
+        wk = sorted([v for v in out_v if start.isoformat() <= v["u"][:10] < TODAY.isoformat()], key=lambda v: -v["b"])
+        lines = ["# What billionaires said this week", f"*{start.strftime('%-d %B')} to {(TODAY - dt.timedelta(days=1)).strftime('%-d %B %Y')}*", "",
+                 f"{len(wk)} new videos from {len({q for v in wk for q in v['p']})} people. The best of them:", ""]
         for v in wk[:15]:
             names = ", ".join(people[q]["n"] for q in v["p"] if q in people)
-            lines += [f"## {names}: {v['t']}", f"{v['s']}", "",
-                      f"▶ [Watch on BillionTube](https://billiontube.pages.dev/watch/{v['i']}) · {fmt_dur(v['d'])} · {v['c']}", ""]
-        rs = sorted([p for p in people.values() if p["rsn"]], key=lambda p: -p["rs"])[:5]
-        if rs:
-            lines += ["## Rising Suns to watch", ""] + [f"- **{p['n']}**: {p['d']} ([all videos](https://billiontube.pages.dev/p/{p['s']}/))" for p in rs] + [""]
-        lines += ["---", "Every video on BillionTube is the billionaire speaking: no commentary, no edits. Full list at https://billiontube.pages.dev"]
-        fname.write_text("\n".join(lines))
-    # html pages for all digests + rss feed
-    import markdown_lite as md
-    items = sorted(ddir.glob("*.md"), reverse=True)
-    idx = "<h1 class='page'>Weekly digests</h1><p class='lede'>What billionaires said each week. Also as an <a href='/digests/feed.xml'>RSS feed</a>.</p><ul>"
-    rss_items = []
+            lines += [f"## {names}: {v['t']}", v["x"] or v["s"], "",
+                      f"[Watch on BillionTube](https://billiontube.pages.dev/watch/{v['i']}/), {fmt_dur(v['d'])}, {v['c']}", ""]
+        if wk:
+            (ddir / f"{TODAY.isoformat()}.md").write_text("\n".join(lines))
+    shutil.rmtree(SITE / "digests", ignore_errors=True)
+    oldest = (TODAY - dt.timedelta(days=store.WINDOW_DAYS)).isoformat()
+    items = [f for f in sorted(ddir.glob("*.md"), reverse=True) if f.stem >= oldest]
+    nice = lambda f: dt.date.fromisoformat(f.stem).strftime("%-d %B %Y")
+    idx, rss_items = "", []
     for f in items:
         body = md.render(f.read_text())
-        page(f"digests/{f.stem}/index.html", f"What billionaires said: week of {f.stem} · BillionTube", "Weekly digest of new videos where billionaires speak.",
+        url = f"https://billiontube.pages.dev/digests/{f.stem}/"
+        page(f"digests/{f.stem}/index.html", f"What billionaires said, week to {nice(f)} · BillionTube", "The week's best videos where billionaires speak for themselves.",
              f"<div class='prose'>{body}</div>")
-        idx += f"<li><a href='/digests/{f.stem}/'>Week ending {f.stem}</a></li>"
-        rss_items.append(f"<item><title>Week of {f.stem}</title><link>https://billiontube.pages.dev/digests/{f.stem}/</link><guid>https://billiontube.pages.dev/digests/{f.stem}/</guid><pubDate>{dt.datetime.fromisoformat(f.stem).strftime('%a, %d %b %Y 06:00:00 +0000')}</pubDate><description>{E(body[:2000])}</description></item>")
-    page("digests/index.html", "Weekly digests · BillionTube", "What billionaires said each week.", idx + "</ul>")
-    (SITE / "digests" / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>BillionTube weekly digest</title><link>https://billiontube.pages.dev/digests/</link><description>What billionaires said this week</description>{"".join(rss_items[:20])}</channel></rss>')
+        idx += f"<li><a href='/digests/{f.stem}/'>Week to {nice(f)}</a></li>"
+        rss_items.append(f"<item><title>Week to {nice(f)}</title><link>{url}</link><guid>{url}</guid><pubDate>{dt.datetime.fromisoformat(f.stem).strftime('%a, %d %b %Y 06:00:00 +0000')}</pubDate><description>{E(body[:2000])}</description></item>")
+    page("digests/index.html", "Weekly digests · BillionTube", "What billionaires said, week by week.",
+         f"<div class='prose'><h1>Weekly digests</h1><p>The best of each week, for the last month. Also as an <a href='/digests/feed.xml'>RSS feed</a>.</p><ul>{idx}</ul></div>")
+    (SITE / "digests" / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>BillionTube weekly digest</title><link>https://billiontube.pages.dev/digests/</link><description>What billionaires said this week</description>{"".join(rss_items)}</channel></rss>')
 
 
 def write_zip():
-    z = SITE / "billiontube-data.zip"
+    """Once a day is enough, and it keeps the git history small."""
+    z, stamp = SITE / "billiontube-data.zip", DATA_STAMP
+    if z.exists() and stamp.exists() and stamp.read_text().strip() == TODAY.isoformat():
+        return
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
-        for rel in ["DATA.md", "roster/roster.yaml", "data/videos.json", "data/channels.yaml", "data/channels_resolved.json",
-                    "data/review_queue.json", "rising_suns.yaml", "data/rising_suns_scores.json", "site/data/catalog.json"]:
+        for rel in ["DATA.md", "roster/roster.yaml", "data/videos.json", "data/shorts.json", "data/channels.yaml", "data/channels_resolved.json",
+                    "rising_suns.yaml", "data/rising_suns_scores.json", "site/data/catalog.json"]:
             p = ROOT / rel
             if p.exists():
                 f.write(p, rel)
+    stamp.write_text(TODAY.isoformat())
 
 
 if __name__ == "__main__":

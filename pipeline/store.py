@@ -1,10 +1,22 @@
 """Tiny JSON store for the pipeline. Everything lives in data/ and is committed."""
-import json
+import json, datetime as dt
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 STATE = DATA / "state"
+
+# The whole site is a rolling window: nothing published more than this many days ago is found, stored or shown.
+WINDOW_DAYS = 30
+
+
+def cutoff():
+    """Oldest allowed publish time, as an ISO string comparable with YouTube's publishedAt."""
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def in_window(v):
+    return (v.get("published") or "") >= cutoff()
 
 
 def load(name, default):

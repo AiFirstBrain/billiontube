@@ -22,6 +22,9 @@ exclude:
   - Q57492     # Ali Khamenei
   - Q1572285   # Yevgeny Prigozhin
   - Q1872970   # "Luca Ferrari": this QID is a 17th-century painter, mislinked in a list
+# namesakes: a different person with the same name. A video whose title or description matches the pattern is not them.
+namesakes:
+  Q7381863: "domino"     # Russell Weiner of Rockstar Energy, not the CEO of Domino's Pizza
 # skip_own_channel: people whose own YouTube channel is mostly politics/campaigning (their other videos still count)
 skip_own_channel:
   - Q8926583   # Robert Tsao (political commentary channel)

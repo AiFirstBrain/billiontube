@@ -7,15 +7,19 @@ _s.headers["User-Agent"] = UA
 
 
 def get(url, params=None, tries=6, timeout=60, **kw):
+    r, err = None, None
     for i in range(tries):
         try:
             r = _s.get(url, params=params, timeout=timeout, **kw)
-        except requests.RequestException:
+        except requests.RequestException as ex:
+            err = ex
             time.sleep(2 ** i); continue
         if r.status_code in (429, 500, 502, 503, 504):
             wait = int(r.headers.get("retry-after", 0) or 0) or 2 ** (i + 1)
             time.sleep(min(wait + 1, 90)); continue
         return r
+    if r is None:
+        raise err
     r.raise_for_status()
     return r
 

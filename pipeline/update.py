@@ -1,9 +1,11 @@
-"""Daily update: discover -> match -> fetch metadata -> triage -> dedupe -> save.
+"""Update run: discover -> match -> fetch metadata -> triage -> save. Runs every ~3 hours.
+
+Only videos published in the last store.WINDOW_DAYS days are ever looked at.
 
 Usage:
-  python pipeline/update.py daily            # RSS + first uploads page + <=80 searches
-  python pipeline/update.py backfill [N]     # deep uploads scan (N pages per show/official channel)
-  python pipeline/update.py search [N]       # only N rotating searches
+  python pipeline/update.py run [N]          # every channel since the last run + N searches (default 12)
+  python pipeline/update.py rescan           # forget past decisions and re-read the whole 30-day window
+  python pipeline/update.py search [N]       # only N searches
 """
 import sys, re, time, datetime as dt, xml.etree.ElementTree as ET
 from pathlib import Path
@@ -13,13 +15,18 @@ from match import Matcher
 
 NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.date().isoformat()
-BACKFILL_PAGES = {"official": 60, "show": 80, "news": 10, "archive": 0}
-HUGE = 20000  # channels with more uploads than this are only scanned shallowly
+CUTOFF = store.cutoff()
+GRACE_YEAR = (NOW - dt.timedelta(days=120)).year   # a title whose latest year is older than this is an old recording
+MAX_PAGES = {"official": 12, "show": 12, "news": 40}   # 50 uploads a page; 40 pages = 30 days of a busy news channel
+SEARCHES_PER_RUN = 12
 
 
 # ---------------------------------------------------------------- discovery
 def rss(channel_id):
-    r = net.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", tries=3, timeout=30)
+    try:
+        r = net.get(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", tries=2, timeout=20)
+    except Exception:      # one broken feed must never stop the run; the API fallback covers this channel
+        return []
     if r.status_code != 200:
         return []
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -104,143 +111,101 @@ def resolve_own_channels(pool):
     return known
 
 
-def scan_channels(chans, mode, pages=None):
+def scan_channels(chans):
+    """Every upload since this channel was last read. The free RSS feed only holds the 15 newest uploads, which on a
+    busy news channel is a few hours, so when the feed doesn't reach back far enough the API fills the gap."""
     cursors = store.load("state/cursors.json", {})
-    items = []
+    items, via_api, failed = [], 0, []
     for cid, c in chans.items():
-        if not c.get("uploads"):
+        if not c.get("uploads") or c.get("tier") == "archive":
             continue
-        got = []
-        if mode == "daily":
-            got = rss(cid)
-            if not got:
-                try:
-                    got = list(yt.playlist_items(c["uploads"], 1))
-                except yt.QuotaExceeded:
-                    break
-        else:
-            n = pages if pages is not None else BACKFILL_PAGES[c["tier"]]
-            if c.get("videos", 0) > HUGE:
-                n = min(n, 6)
-            if n == 0 or cursors.get(cid, {}).get("backfilled") and pages is None:
-                continue
+        cur = cursors.get(cid, {})
+        last = cur.get("read_to")
+        # 12 h overlap: uploads can be published with an earlier timestamp (scheduled videos, finished streams)
+        since = max(CUTOFF, (dt.datetime.fromisoformat(last) - dt.timedelta(hours=12)).strftime("%Y-%m-%dT%H:%M:%SZ")) if last else CUTOFF
+        got = rss(cid)
+        if not got or (len(got) >= 15 and min(g["published"] for g in got) > since):
             try:
-                got = list(yt.playlist_items(c["uploads"], n))
+                more = list(yt.playlist_items(c["uploads"], MAX_PAGES[c["tier"]], stop_before=since))
+                have = {g["id"] for g in got}
+                got += [g for g in more if g["id"] not in have]
+                via_api += 1
             except yt.QuotaExceeded as ex:
                 print("quota:", ex, file=sys.stderr)
-                break
-            cursors.setdefault(cid, {})["backfilled"] = TODAY
-        cursors.setdefault(cid, {})["scanned"] = TODAY
-        for g in got:
-            g["tier"] = c["tier"]
-        items += got
-        print(f"  {c.get('title', cid)[:40]:40} {len(got):5}", file=sys.stderr)
-    store.save("state/cursors.json", cursors)
+                failed.append(c.get("title", cid))
+                items += [dict(g, tier=c["tier"]) for g in got]
+                continue           # read_to stays put, so the next run picks up the gap
+            except Exception as ex:
+                print(f"  ! {c.get('title', cid)[:40]}: {type(ex).__name__}", file=sys.stderr)
+                failed.append(c.get("title", cid))
+                items += [dict(g, tier=c["tier"]) for g in got]
+                continue
+        cursors[cid] = {"read_to": NOW.strftime("%Y-%m-%dT%H:%M:%S+00:00")}
+        items += [dict(g, tier=c["tier"]) for g in got]
+    store.save("state/cursors.json", {k: v for k, v in cursors.items() if k in chans and v.get("read_to")})
+    print(f"channels: {len(chans)} read, {via_api} needed the API, {len(failed)} failed {failed[:5]}", file=sys.stderr)
     return items
 
 
-def rolling_backfill(chans, unit_budget):
-    """Each day, spend spare quota walking deeper into channel archives, resuming where the last run
-    stopped (cursor per channel). Over a few weeks this covers every curated channel's full history."""
-    cursors = store.load("state/cursors.json", {})
-    items, start = [], yt.usage()["units"]
-    order = sorted(chans.items(), key=lambda kv: (cursors.get(kv[0], {}).get("deep_done", False), cursors.get(kv[0], {}).get("deep_at", "")))
-    for cid, c in order:
-        cur = cursors.setdefault(cid, {})
-        if cur.get("deep_done") or not c.get("uploads") or c.get("tier") == "archive":
-            continue
-        if yt.usage()["units"] - start >= unit_budget:
-            break
-        pages = 40 if c.get("tier") != "news" else 20
-        box = {}
-        try:
-            got = list(yt.playlist_items(c["uploads"], pages, start_token=cur.get("deep_next"), cursor=box))
-        except yt.QuotaExceeded:
-            break
-        for g in got:
-            g["tier"] = c["tier"]
-        items += got
-        cur["deep_next"] = box.get("next", "")
-        cur["deep_at"] = TODAY
-        if not cur["deep_next"]:
-            cur["deep_done"] = True
-        print(f"  deep {c.get('title', cid)[:34]:34} +{len(got)}{' (archive complete)' if cur.get('deep_done') else ''}", file=sys.stderr)
-    store.save("state/cursors.json", cursors)
-    return items
+BIZ = ("business", "entrepreneur", "investor", "executive", "financier", "industrialist", "engineer", "banker",
+       "chief executive", "founder", "manager", "venture", "computer scientist", "programmer", "inventor")
 
 
-def rising_priority(pool_by):
-    rs = store.load("rising_suns_scores.json", {})
-    return sorted(pool_by, key=lambda q: -rs.get(q, {}).get("score", 0))
+def is_biz(p):
+    occ = " ".join(p.get("occupations") or []).lower() + " " + (p.get("desc") or "").lower()
+    return any(b in occ for b in BIZ)
 
 
-def run_searches(pool, pool_by, n, published_after=None):
-    """Rotate through people: rising suns first, then never-searched by fame."""
+def search_interval(p, have, boost, rising):
+    """Days between searches for one person. People who are in the news now come round often; obscure names never."""
+    if not p.get("living", True) or p.get("legend"):
+        return None
+    links, biz = p.get("sitelinks", 0), is_biz(p)
+    if p["qid"] in boost or have.get(p["qid"], 0) >= 2 or (biz and links >= 60):
+        return 2
+    if have.get(p["qid"]) or p["qid"] in rising or (biz and links >= 30):
+        return 6
+    if biz and links >= 15:
+        return 15
+    return None
+
+
+def run_searches(pool, n):
+    """Spend the day's searches on whoever is most overdue for a look, recent uploads only."""
     log = store.load("state/search_log.json", {})
     rs = store.load("rising_suns_scores.json", {})
+    rising = {q for q, r in rs.items() if r.get("rising")}
     import yaml
-    manual = yaml.safe_load((store.ROOT / "rising_suns.yaml").read_text()) if (store.ROOT / "rising_suns.yaml").exists() else {}
-    boost = set((manual or {}).get("boost", []) or [])
-
+    f = store.ROOT / "rising_suns.yaml"
+    boost = set(((yaml.safe_load(f.read_text()) if f.exists() else None) or {}).get("boost", []) or [])
     have = {}
     for v in store.load("videos.json", []):
         for q in v["people"]:
             have[q] = have.get(q, 0) + 1
 
-    BIZ = ("business", "entrepreneur", "investor", "executive", "financier", "industrialist", "engineer", "banker",
-           "chief executive", "founder", "manager", "venture", "computer scientist", "programmer", "inventor")
-
-    def is_biz(p):
-        occ = " ".join(p.get("occupations") or []).lower() + " " + (p.get("desc") or "").lower()
-        return any(b in occ for b in BIZ)
-
-    def prio(p):
-        """Search order: (1) the most famous business names never searched, (2) Rising Suns never searched,
-        (3) other business people never searched, thinnest coverage first, (4) everyone else never searched,
-        (5) then everyone again, least recently searched first (recent window only)."""
-        q = p["qid"]
-        last = log.get(q, "")
-        biz = is_biz(p)
-        r = rs.get(q, {}).get("score", 0) + (5 if q in boost else 0)
-        if not last:
-            if biz and p.get("sitelinks", 0) >= 80:
-                band = 0
-            elif q in boost:
-                band = 1
-            elif biz:
-                band = 2
-            else:
-                band = 3
-        else:
-            band = 4
-        return (band, last, have.get(q, 0) if band == 2 else 0, -r, -p.get("sitelinks", 0))
-    order = sorted(pool, key=prio)
-    items, used = [], 0
-    for p in order:
-        if used >= n:
+    def overdue(p):
+        every = search_interval(p, have, boost, rising)
+        if not every:
+            return 0
+        last = log.get(p["qid"])
+        days = (NOW - dt.datetime.fromisoformat(last).replace(tzinfo=dt.timezone.utc)).total_seconds() / 86400 if last else 60
+        return days / every
+    order = sorted(((overdue(p), p.get("sitelinks", 0), p["qid"], p) for p in pool), key=lambda x: x[:3], reverse=True)
+    items = []
+    for due, _, _, p in order[:n]:
+        if due < 0.9:
             break
-        # never-searched people get a full-history search (backfill); others only the recent window.
-        # The most famous get three differently-worded searches the first time (one returns only 50 results).
-        after = published_after if log.get(p["qid"]) else None
-        famous = not log.get(p["qid"]) and p.get("sitelinks", 0) >= 80 and is_biz(p)
-        queries = ([f"\"{p['name']}\" interview", f"\"{p['name']}\" podcast|conversation|fireside",
-                    f"\"{p['name']}\" keynote|speech|lecture|commencement"] if famous
-                   else [f"\"{p['name']}\" interview|podcast|keynote|conversation|speech|lecture"])
-        got = 0
         try:
-            for q in queries[:max(1, n - used)]:
-                res = yt.search(q, published_after=after)
-                used += 1
-                for r in res:
-                    r["tier"] = None
-                    r["searched_for"] = p["qid"]
-                items += res
-                got += len(res)
+            res = yt.search(f"\"{p['name']}\" interview|podcast|keynote|conversation|speech", published_after=CUTOFF)
         except yt.QuotaExceeded as ex:
             print("search budget:", ex, file=sys.stderr)
             break
-        log[p["qid"]] = TODAY
-        print(f"  search {p['name']:30} {got} ({len(queries)} queries)", file=sys.stderr)
+        except Exception as ex:
+            print(f"  ! search {p['name']}: {type(ex).__name__}", file=sys.stderr)
+            continue
+        items += [dict(r, tier=None, searched_for=p["qid"]) for r in res]
+        log[p["qid"]] = NOW.strftime("%Y-%m-%dT%H:%M:%S")
+        print(f"  search {p['name']:30} {len(res)}", file=sys.stderr)
     store.save("state/search_log.json", log)
     return items
 
@@ -262,7 +227,19 @@ def video_record(v, item, tier, chan):
             "comments": int(st.get("commentCount", 0) or 0), "lang": lang or "en",
             "embeddable": v.get("status", {}).get("embeddable", True),
             "description": (s.get("description") or "")[:600],
-            "stats_at": TODAY, "upcoming": s.get("liveBroadcastContent") in ("upcoming", "live")}
+            "stats_at": TODAY, "live": s.get("liveBroadcastContent") == "live", "upcoming": s.get("liveBroadcastContent") in ("upcoming", "live")}
+
+
+ROLE = re.compile(r"\b(ceo|founder|co-?founder|chair(man|woman|person)?|billionaire|president|owner|chief executive|investor|managing director)\b", re.I)
+
+
+def confirmed(rec, person):
+    """Less-known name: accept it when a business role is stated right next to the name (title or description)."""
+    for text in (rec["title"], rec.get("description", "")):
+        i = text.lower().find(person["name"].lower())
+        if i >= 0 and ROLE.search(text[max(0, i - 60):i + len(person["name"]) + 90]):
+            return True
+    return False
 
 
 def process(items, pool, pool_by, chans):
@@ -277,14 +254,25 @@ def process(items, pool, pool_by, chans):
         for q in x["people"]:
             vbp.setdefault(q, []).append(x)
     seen = set(videos) | set(review) | set(rejected) | set(shorts)
+    # streams that were still upcoming or live last time: look again until they finish
+    pending = {k: x for k, x in store.load("state/pending.json", {}).items() if (x.get("published") or TODAY) >= CUTOFF}
+    items = items + [dict(x, id=k) for k, x in pending.items()]
+
+    import yaml
+    other = {q: re.compile(rx, re.I) for q, rx in
+             ((yaml.safe_load((store.ROOT / "roster" / "overrides.yaml").read_text()) or {}).get("namesakes") or {}).items()}
+
+    def not_namesake(hits, it):
+        text = it["title"] + " " + (it.get("description") or "")
+        return [h for h in hits if h[0] not in other or not other[h[0]].search(text)]
 
     cand = {}
     for it in items:
-        if not it.get("id") or it["id"] in seen or it["id"] in cand:
+        if not it.get("id") or it["id"] in seen or it["id"] in cand or (it.get("published") or "9") < CUTOFF:
             continue
         c = chans.get(it.get("channel_id"), {})
-        th = matcher.find(it["title"])
-        dh = matcher.find(it.get("description", "")[:1500])
+        th = not_namesake(matcher.find(it["title"]), it)
+        dh = not_namesake(matcher.find((it.get("description") or "")[:1500]), it)
         if th or dh or c.get("hosts"):
             it["_th"], it["_dh"] = th, dh
             cand[it["id"]] = it
@@ -297,13 +285,22 @@ def process(items, pool, pool_by, chans):
         c = chans.get(meta[vid]["snippet"]["channelId"], {})
         tier = c.get("tier", "unknown")
         rec = video_record(meta[vid], it, tier, c)
+        if rec["published"] < CUTOFF:
+            continue
+        if rec["upcoming"]:
+            pending[vid] = {k: it.get(k) for k in ("title", "description", "published", "channel_id", "channel", "tier")}
+            stats["skip"] += 1
+            continue
+        pending.pop(vid, None)
         rec["raw_channel"] = bool(c.get("raw"))
         th, mentions, head_other = matcher.roles(rec["title"])
+        th = not_namesake(th, rec)
         if rec["duration"] <= shorts_mod.MAX_SEC:   # vertical clips go to the separate Shorts feed (stricter rules)
             full = [q for q, how in th if how == "full"]
             fm = shorts_mod.match_full(dict(rec, people=full), vbp) if len(full) == 1 else None
             sp_people, why = shorts_mod.triage_short(rec, th, mentions, tier, c.get("hosts", []), c, matcher, fm)
-            if sp_people and rec["embeddable"]:
+            gone = sp_people and rules.died_cutoff(sp_people, pool_by)
+            if sp_people and rec["embeddable"] and not gone and not rules.old_recording(rec["title"], GRACE_YEAR):
                 rec["people"], rec["reason"], rec["full"], rec["added"] = sp_people, f"Short · {why}", fm, TODAY
                 shorts[vid] = rec
                 continue
@@ -311,14 +308,15 @@ def process(items, pool, pool_by, chans):
         early = {q for q, _ in matcher.find((it.get("description") or "")[:300])}
         dh = [] if head_other else [x for x in it["_dh"] if x[0] not in mentions and x[0] in early]
         status, people, reason = rules.triage(rec, th, dh, tier, c.get("hosts", []), legend, mentions, head_other,
-                                              rules.died_cutoff([q for q, _ in th] or [q for q, _ in dh], pool_by))
+                                              rules.died_cutoff([q for q, _ in th] or [q for q, _ in dh], pool_by),
+                                              matcher=matcher, grace_year=GRACE_YEAR)
         stats[status] += 1
         rec["people"], rec["reason"], rec["added"] = people, reason, TODAY
         if it.get("searched_for"):
             rec["found_by"] = "search"
         if c.get("own") and status == "review":
             status, reason = "reject", "own channel: only clear, titled appearances are kept"
-        if status == "approve" and tier != "official" and any(q in matcher.obscure for q in people):
+        if status == "approve" and tier != "official" and any(q in matcher.obscure and not confirmed(rec, pool_by[q]) for q in people):
             status, rec["reason"] = "review", reason + " · less-known name: check it is the right person"
         if not rec["embeddable"] and status == "approve":
             status, rec["reason"] = "review", reason + " · not embeddable"
@@ -329,20 +327,24 @@ def process(items, pool, pool_by, chans):
             review[vid] = rec
         elif status == "reject":
             rejected[vid] = {"t": rec["title"][:120], "c": rec["channel"], "r": reason, "d": TODAY}
-    # A billionaire's own channel can hold thousands of uploads. Credit at most HOST_CAP host-only
-    # approvals per channel (most viewed first) so one person can't flood the site.
-    HOST_CAP = 50
+    # One person's own channel can't flood a 30-day feed: keep its most viewed uploads.
+    HOST_CAP = 12
     per = {}
     own_ids = {cid for cid, c in chans.items() if c.get("own")}
     for v in videos.values():
         if v["channel_id"] in own_ids and not v.get("reviewed"):
             per.setdefault(v["channel_id"], []).append(v)
-    for cid, vs in per.items():
-        vs.sort(key=lambda v: -v["views"])
-        for v in vs[HOST_CAP:]:
+    for vs in per.values():
+        for v in sorted(vs, key=lambda v: -v["views"])[HOST_CAP:]:
             videos.pop(v["id"], None)
+            rejected[v["id"]] = {"t": v["title"][:120], "c": v["channel"], "r": "own channel: over the per-channel limit", "d": TODAY}
             stats["approve"] -= 1
     print("triage:", stats, file=sys.stderr)
+    # decisions only matter while a video can still be found again
+    keep_from = (NOW - dt.timedelta(days=store.WINDOW_DAYS + 3)).date().isoformat()
+    rejected = {k: r for k, r in rejected.items() if r.get("d", "") >= keep_from}
+    review = {k: v for k, v in review.items() if v["published"] >= CUTOFF}
+    store.save("state/pending.json", pending)
     store.save("videos.json", list(videos.values()))
     store.save("shorts.json", list(shorts_mod.cap(shorts).values()))
     store.save("review_queue.json", list(review.values()))
@@ -350,30 +352,20 @@ def process(items, pool, pool_by, chans):
 
 
 def main():
-    mode = sys.argv[1] if len(sys.argv) > 1 else "daily"
-    arg = int(sys.argv[2]) if len(sys.argv) > 2 else None
+    mode = sys.argv[1] if len(sys.argv) > 1 else "run"
+    arg = int(sys.argv[2]) if len(sys.argv) > 2 else SEARCHES_PER_RUN
     pool, pool_by = store.people_pool()
-    resolve_own_channels(pool)
+    if mode == "rescan":
+        store.save("rejected.json", {}, compact=True)
+        store.save("state/cursors.json", {})
+    try:
+        resolve_own_channels(pool)
+    except yt.QuotaExceeded as ex:
+        print("quota:", ex, file=sys.stderr)
     chans = channels_all(pool_by)
-    items = []
-    backlog = store.ROOT / "scratch" / "backlog.json"
-    if mode == "scan":  # deep scan without processing (cached for later)
-        import json
-        backlog.parent.mkdir(exist_ok=True)
-        backlog.write_text(json.dumps(scan_channels(chans, "backfill", arg)))
-        print("quota:", yt.usage(), file=sys.stderr); return
-    if mode == "backlog":
-        import json
-        items += json.loads(backlog.read_text())
-    if mode in ("daily", "backfill"):
-        items += scan_channels(chans, mode, arg)
-    if mode == "daily":
-        items += rolling_backfill(chans, int(__import__("os").environ.get("YT_DEEP_UNITS", 5000)))
-    if mode in ("daily", "search"):
-        n = arg if (mode == "search" and arg) else yt.DAILY_SEARCH_BUDGET
-        after = None if mode == "search" else (NOW - dt.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        items += run_searches(pool, pool_by, n, after)
-    print(f"discovered {len(items)} items", file=sys.stderr)
+    items = [] if mode == "search" else scan_channels(chans)
+    items += run_searches(pool, arg)
+    print(f"discovered {len(items)} recent items", file=sys.stderr)
     process(items, pool, pool_by, chans)
     print("quota:", yt.usage(), file=sys.stderr)
 

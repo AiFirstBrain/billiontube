@@ -33,7 +33,7 @@ class QuotaExceeded(Exception):
 
 def _today():
     # YouTube quota resets at midnight Pacific; UTC-8 is close enough for a ledger.
-    return (dt.datetime.utcnow() - dt.timedelta(hours=8)).date().isoformat()
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=8)).date().isoformat()
 
 
 def _ledger():
@@ -92,18 +92,20 @@ def playlist_items(playlist_id, max_pages=1, stop_before=None, start_token=None,
     for _ in range(max_pages):
         kw = {"pageToken": token} if token else {}
         d = call("playlistItems", part="snippet,contentDetails", playlistId=playlist_id, maxResults=50, **kw)
+        older = False
         for it in d.get("items", []):
             s = it["snippet"]
             pub = it.get("contentDetails", {}).get("videoPublishedAt") or s.get("publishedAt")
             if stop_before and pub and pub < stop_before:
-                return
+                older = True   # finish the page (uploads lists are not perfectly ordered), then stop
+                continue
             yield {"id": it["contentDetails"]["videoId"], "title": s.get("title", ""),
                    "description": s.get("description", ""), "published": pub,
                    "channel_id": s.get("channelId"), "channel": s.get("channelTitle")}
         token = d.get("nextPageToken")
         if cursor is not None:
             cursor["next"] = token or ""
-        if not token:
+        if not token or older:
             return
 
 

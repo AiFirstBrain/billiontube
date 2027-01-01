@@ -1,15 +1,20 @@
-name: daily-update
-# Runs every day at 08:10 UTC (13:40 IST), just after YouTube's daily search quota resets at
-# midnight Pacific; can also be started by hand
-# (Actions tab -> daily-update -> Run workflow).
+name: update
+# The site is a rolling 30-day window, so it has to keep moving by itself.
+# GitHub starts scheduled jobs late (often hours late) and sometimes skips them, so this asks every hour
+# and the "due" step lets a run through only when the last one is more than 2.5 hours old: about 8 updates a day.
 on:
   schedule:
-    - cron: "10 8 * * *"
+    - cron: "23 * * * *"
+  push:                       # a change to the code goes live with fresh data straight away
+    branches: [main, staging]
+    paths: ["pipeline/**", "data/channels.yaml", "data/channels_resolved.json", "roster/overrides.yaml", "rising_suns.yaml", ".github/workflows/daily.yml"]
   workflow_dispatch:
     inputs:
       mode:
-        description: "daily | backfill | search"
-        default: daily
+        description: "run = normal update, rescan = re-read the whole 30 days"
+        default: run
+        type: choice
+        options: [run, rescan]
 
 permissions:
   contents: write
@@ -22,30 +27,59 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt
-      - name: Refresh billionaire candidates (Sundays)
-        if: github.event_name == 'schedule'
+        with: { ref: "${{ github.ref_name }}" }
+      - name: Is an update due?
+        id: due
         run: |
-          if [ "$(date -u +%u)" = "7" ]; then
-            python pipeline/roster_candidates.py --fresh && python pipeline/roster_categories.py --fresh
-          else echo "not Sunday"; fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as dt, os
+          now = dt.datetime.now(dt.timezone.utc)
+          try:
+              gen = dt.datetime.fromisoformat(json.load(open("site/data/version.json"))["gen"].replace("Z", "+00:00"))
+              age = (now - gen).total_seconds() / 3600
+          except Exception:
+              age = 99
+          print("go=" + ("true" if os.environ["GITHUB_EVENT_NAME"] != "schedule" or age > 2.5 else "false"))
+          try:
+              roster = dt.date.fromisoformat(open("data/state/roster_day.txt").read().strip())
+              stale = (now.date() - roster).days >= 7
+          except Exception:
+              stale = now.weekday() == 6
+          print("roster=" + ("true" if stale else "false"))
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == 'true'
+        with: { python-version: "3.12", cache: pip }
+      - if: steps.due.outputs.go == 'true'
+        run: pip install -r requirements.txt
       - name: Discover and triage new videos
+        if: steps.due.outputs.go == 'true'
         env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
-        run: python pipeline/update.py "${{ github.event.inputs.mode || 'daily' }}"
-      - name: Net-worth figures for new roster people (Wikipedia articles)
+        run: python pipeline/update.py "${{ github.event.inputs.mode || 'run' }}"
+      - name: Net-worth figures for new people (Wikipedia articles)
+        if: steps.due.outputs.go == 'true'
+        continue-on-error: true
         run: python pipeline/enrich.py
-      - name: Refresh stats of every stored video (<=30 days, policy III.E.4) and drop removed ones
+      - name: Refresh stats, drop removed videos and everything older than 30 days
+        if: steps.due.outputs.go == 'true'
         env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
         run: python pipeline/refresh.py
-      - name: Build site (ranking, Rising Suns, pages, digest on Mondays)
-        run: python pipeline/build.py
-      - name: Embeddings for semantic search
-        run: python pipeline/embed.py
-      - name: Commit
+      - name: Build site
+        if: steps.due.outputs.go == 'true'
+        run: python pipeline/build.py && python pipeline/embed.py
+      - name: Publish
+        if: steps.due.outputs.go == 'true'
         run: |
           git config user.name "billiontube-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A data site roster digests
-          git diff --cached --quiet && echo "no changes" || (git commit -m "Daily update $(date -u +%F)" && git push)
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -qm "Update $(date -u +'%F %H:%M')"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase -X theirs; done; exit 1
+      - name: Weekly refresh of the billionaire list (Wikipedia and Wikidata)
+        if: steps.due.outputs.go == 'true' && steps.due.outputs.roster == 'true'
+        continue-on-error: true     # runs after publishing, so a Wikipedia outage can't hold up new videos
+        run: |
+          python pipeline/roster_candidates.py --fresh && python pipeline/roster_categories.py --fresh
+          date -u +%F > data/state/roster_day.txt
+          git add -A data && git commit -qm "Weekly roster refresh" && (git push || (git pull --rebase -X theirs && git push))

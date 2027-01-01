@@ -1,10 +1,11 @@
 """Rule-based triage: approve / review / reject, with a human-readable reason.
 
 Auto-approve needs ALL of: a trusted channel (official or known show, or a
-major-news channel with a strong interview signal), exactly one roster person
-named in the TITLE (or the channel's known billionaire host), >= 10 minutes,
-and no commentary/compilation/scam signal. Anything else plausible goes to
-review_queue.json; obvious junk is rejected.
+major-news channel with an interview signal), one to three roster people named
+as SPEAKERS in the title (or the channel's known billionaire host), and no
+commentary/compilation/scam signal. Nobody has to clear a queue for the site to
+stay fresh: review_queue.json only holds optional extras, and they expire with
+the 30-day window.
 """
 import re
 
@@ -33,6 +34,35 @@ STRONG_INTERVIEW = re.compile(r"""(
 LIVE_SCAM = re.compile(r"\b(live|livestream)\b.*\b(btc|bitcoin|eth|crypto|giveaway|xrp|doge)\b", re.I)
 
 
+MIN_SEC = 181          # anything shorter is a Short (pipeline/shorts.py); no gap in between
+SHOW_MIN = 300
+NEWS_MIN = 240
+
+# "Ken Griffin: ...", "Citadel CEO Ken Griffin on ..." = the person is the voice of the clip
+LEAD = re.compile(r"^\W{0,3}(?P<name>[^:|\-\u2013\u2014]{3,60}?)(?:\s*[:\-\u2013\u2014|]\s|\s+(on|says|explains|shares|talks|reveals|reflects|recalls|describes|answers|asks|tells|discusses)\b)", re.I)
+# On news channels under 10 minutes we want proof that it is the interview itself
+TIGHT_INTERVIEW = re.compile(r"\binterview\b|\bsits?\ down\b|\bin\ conversation\b|\bone[- ]on[- ]one\b|\bfireside\b|"
+                             r"\bfull\ (speech|remarks|interview|conversation|keynote)\b|\bspeaks\ (to|with|at)\b|\btalks\ (to|with)\b|"
+                             r"\bjoins\b|\bkeynote\b|\bexclusive\b|\bremarks\b", re.I)
+ABOUT_THEM = re.compile(r"\b(impersonat\w*|deal dies|richest|worth \$|red carpet|speculation|rumou?rs?|report(s|edly)?|to (testify|speak|step down)|"
+                        r"dies|dead|death of|obituary|legacy|tribute|grilled|sues?|arrest\w*|wedding|divorce)\b|नहीं रहे|विरासत", re.I)
+
+
+def leads(title, people, matcher=None):
+    """True when the title opens with the speaker's name."""
+    m = LEAD.match(title)
+    if not m or matcher is None:
+        return False
+    hits = [h for h in matcher.find(m.group("name"), with_pos=True) if h[2] == "full"]
+    return len(hits) == 1 and hits[0][0] in people and hits[0][3] >= len(m.group("name").rstrip()) - 2
+
+
+def old_recording(title, grace_year):
+    """A fresh upload of an old event ("... 2014 interview") is not recent. grace_year is the year ~4 months ago."""
+    yrs = [int(y) for y in re.findall(r"(?<![\d$₹€£.,])\b(19[5-9]\d|20[0-4]\d)\b(?!\s*(?:%|people|employees|jobs))", title)]
+    return bool(yrs) and max(yrs) < grace_year
+
+
 def fmt_dur(sec):
     h, m = divmod(sec // 60, 60)
     return f"{h}h {m:02d}m" if h else f"{m} min"
@@ -48,7 +78,7 @@ CLIP = re.compile(r"\bclips?\b|\bhighlights?\b|\bshorts?\b", re.I)
 ARCHIVAL = re.compile(r"\barchiv|\brare\b|\bfootage\b|\blost interview\b|\bvintage\b|\bnewsreel\b|\bclassic\b|\b(19\d\d|200\d|201\d)\b", re.I)
 
 
-def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), head_other=False, died=None):
+def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), head_other=False, died=None, matcher=None, grace_year=None):
     """v: dict with title, duration(sec), live (bool).
     title_hits/desc_hits: [(qid, how)].
     Returns (status, people[qid], reason)."""
@@ -66,11 +96,12 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
         return "reject", [], "crypto/giveaway stream pattern"
     if not (title_hits or desc_hits or hosts_here):
         return "reject", [], "no roster person named"
-    if dur < 240 and not (tier == "archive" and is_legend):
-        return "reject", [], f"under 4 min ({dur}s)"
-    # Uploaded well after the person died: only real archival footage can have them speaking.
-    if died and v["published"][:10] > died and tier != "archive" and not ARCHIVAL.search(t):
-        return "reject", [], "uploaded after their death and not archival: a video about them"
+    if dur < MIN_SEC:
+        return "reject", [], f"under 3 min ({dur}s)"
+    if tier == "archive" or is_legend or (grace_year and old_recording(t, grace_year)):
+        return "reject", [], "old footage uploaded again, not something said this month"
+    if died and v["published"][:10] > died:
+        return "reject", [], "uploaded after their death: old footage or a video about them"
     if not title_hits and mentions and not host_qids:
         return "reject", [], "billionaire is mentioned in the title, not speaking"
     if CLIP.search(t) and dur < 1200:
@@ -87,7 +118,7 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
     base = f"{tier_label} · {fmt_dur(dur)}"
 
     if tier in ("official", "show"):
-        if len(full_title) == 1 and dur >= (600 if tier == "official" else 900):
+        if 1 <= len(full_title) <= 3 and dur >= (MIN_SEC if tier == "official" else SHOW_MIN):
             return "approve", full_title, f"{base} · named in title"
         if not full_title and hosts_here and PERFORMANCE.search(t):
             return "reject", [], "music/performance video, not them speaking"
@@ -96,7 +127,7 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
         if not full_title and hosts_here and dur >= 600:
             return "review", list(dict.fromkeys(hosts_here + [q for q, _ in desc_hits])), f"{base} · host channel, others named in description"
         if full_title:
-            return "review", people, f"{base} · {'several people' if len(full_title) > 1 else 'under 10 min'}"
+            return "review", people, f"{base} · {'many names' if len(full_title) > 3 else 'very short'}"
         if sur_title:
             return "review", people, f"{base} · surname-only match"
         return "review", people, f"{base} · named only in description"
@@ -113,18 +144,16 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
                 return "reject", [], "news live coverage: anchors talk around the event"
             if CONTROVERSY.search(t) and not re.search(r"\binterview|\bsits? down|\bconversation|\bfull\b", t, re.I):
                 return "reject", [], "news item about a controversy, not their own words"
-        if len(full_title) == 1 and strong and dur >= 600:
+        about = ABOUT_THEM.search(t)
+        if 1 <= len(full_title) <= 2 and strong and dur >= 600 and not (about and not TIGHT_INTERVIEW.search(t)):
             return "approve", full_title, f"{base} · interview signal in title"
+        if len(full_title) == 1 and dur >= NEWS_MIN and not about and (TIGHT_INTERVIEW.search(t) or leads(t, full_title, matcher)):
+            return "approve", full_title, f"{base} · their interview, named as the speaker"
         if full_title and strong:
             return "review", people, f"{base} · interview signal, needs check"
         if full_title and dur >= 900:
             return "review", people, f"{base} · long segment naming them"
         return "reject", [], "news item without interview signal"
-
-    if tier == "archive":
-        if full_title and is_legend:
-            return "review", people, f"{base} · archival footage of a legend"
-        return "reject", [], "archive footage not of a legend"
 
     # unknown channel: never auto-approve
     if full_title and strong and dur >= 600:

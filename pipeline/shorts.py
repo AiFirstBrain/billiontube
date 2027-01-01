@@ -9,15 +9,15 @@ Stricter than the main catalog, because short clips are where fan edits, AI voic
 Each short is linked to its full-length source when the catalog has it (same person + channel,
 close upload dates or shared title words).
 
-  python pipeline/shorts.py backfill    # re-examine short videos previously set aside
+Called from update.py; there is nothing to run by hand.
 """
 import re, sys, datetime as dt
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-import store, rules, yt
+import store, rules
 
 MAX_SEC = 180
-CAP_PER_CHANNEL = 150
+CAP_PER_CHANNEL = 20
 SHORT_REJECT = re.compile(r"motivat|sigma|mindset|success (rules|tips)|\bedit\b|\bai voice|\breact|\bmeme\b|\bfunny\b|"
                           r"\bprank\b|\bchallenge\b|giveaway|\bwarns?\b|\bshocking\b|\bexposed\b|\bnet worth\b|"
                           r"\blifestyle\b|\bmansion\b|\btrailer\b|\bteaser\b|\bpromo\b|\bad\b|\bcommercial\b|"
@@ -83,46 +83,3 @@ def cap(shorts):
         for s in sorted(vs, key=lambda s: -s["views"])[:CAP_PER_CHANNEL]:
             keep[s["id"]] = s
     return keep
-
-
-def backfill():
-    from match import Matcher
-    from update import channels_all, video_record
-    pool, by = store.people_pool()
-    m = Matcher(pool)
-    chans = channels_all(by)
-    rej = store.load("rejected.json", {})
-    shorts = {} if "--fresh" in sys.argv else {s["id"]: s for s in store.load("shorts.json", [])}
-    vbp = {}
-    for v in store.load("videos.json", []):
-        for q in v["people"]:
-            vbp.setdefault(q, []).append(v)
-    names = {c.get("title"): cid for cid, c in chans.items()}
-    ids = [k for k, r in rej.items() if r["r"].startswith(("under 4 min", "clip/highlights")) and r["c"] in names and k not in shorts]
-    print(f"{len(ids)} set-aside short candidates from trusted channels", file=sys.stderr)
-    meta = yt.videos(ids)
-    n = 0
-    for vid, mv in meta.items():
-        c = chans.get(mv["snippet"]["channelId"])
-        if not c:
-            continue
-        rec = video_record(mv, {}, c["tier"], c)
-        sp, mn, _ = m.roles(rec["title"])
-        fm = None
-        full = [q for q, how in sp if how == "full"]
-        if len(full) == 1:
-            fm = match_full(dict(rec, people=full), vbp)
-        people, why = triage_short(rec, sp, mn, c["tier"], c.get("hosts", []), c, m, fm)
-        if people and rec["embeddable"]:
-            rec["people"], rec["reason"] = people, f"Short · {why}"
-            rec["full"] = fm
-            shorts[vid] = rec
-            n += 1
-    shorts = cap(shorts)
-    store.save("shorts.json", list(shorts.values()))
-    print(f"kept {len(shorts)} shorts ({n} passed before the per-channel cap) · {yt.usage()}", file=sys.stderr)
-
-
-if __name__ == "__main__":
-    if sys.argv[1:2] == ["backfill"]:
-        backfill()
