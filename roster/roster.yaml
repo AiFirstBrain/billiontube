@@ -16,7 +16,7 @@
   self_made: true
   birth_year: 1963
   legend: false
-  videos: 11
+  videos: 7
   wikidata: https://www.wikidata.org/wiki/Q305177
   wikipedia: https://en.wikipedia.org/wiki/Jensen_Huang
 - qid: Q19560940
@@ -246,42 +246,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q7586188
   wikipedia: https://en.wikipedia.org/wiki/Sri_Prakash_Lohia
-- qid: Q6831501
-  name: Michael J. Saylor
-  aliases:
-  - Michael Saylor
-  status: living
-  died: null
-  net_worth_usd: 8800000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q6831501#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 8800000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1965
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q6831501
-  wikipedia: https://en.wikipedia.org/wiki/Michael_J._Saylor
-- qid: Q47213
-  name: Warren Buffett
-  aliases:
-  - Oracle of Omaha
-  status: deceased
-  died: '2026-12-01'
-  net_worth_usd: 157500000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q47213#P2218
-  net_worth_date: '2026-12-02'
-  peak_net_worth_usd: 157500000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1930
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q47213
-  wikipedia: https://en.wikipedia.org/wiki/Warren_Buffett
 - qid: Q23016890
   name: Ali Ghodsi
   aliases: []
@@ -336,44 +300,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q16269109
   wikipedia: https://en.wikipedia.org/wiki/Palmer_Luckey
-- qid: Q1046824
-  name: David Sullivan
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 0
-  net_worth_source: 'Wikipedia: Category:Welsh billionaires'
-  net_worth_url: https://en.wikipedia.org/wiki/Category:Welsh_billionaires
-  net_worth_date: ''
-  peak_net_worth_usd: 0
-  industry: ''
-  self_made: null
-  birth_year: 1949
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q1046824
-  wikipedia: https://en.wikipedia.org/wiki/David_Sullivan_(businessman)
-- qid: Q3503829
-  name: Sundar Pichai
-  aliases:
-  - Pichai
-  - Pichai Sundarajan
-  - Pichai Sundararajan
-  - Sundara Pichai
-  status: living
-  died: null
-  net_worth_usd: 1300000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q3503829#P2218
-  net_worth_date: '2021-06-01'
-  peak_net_worth_usd: 1300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1972
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q3503829
-  wikipedia: https://en.wikipedia.org/wiki/Sundar_Pichai
 - qid: Q1225503
   name: Dilip Shanghvi
   aliases: []
@@ -505,20 +431,3 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q7369574
   wikipedia: https://en.wikipedia.org/wiki/Ross_Perot_Jr.
-- qid: Q318503
-  name: Mark Cuban
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 3000000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q318503#P2218
-  net_worth_date: '2015-11-01'
-  peak_net_worth_usd: 3000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1958
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q318503
-  wikipedia: https://en.wikipedia.org/wiki/Mark_Cuban
