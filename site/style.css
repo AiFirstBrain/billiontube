@@ -129,7 +129,7 @@ main{max-width:1320px;margin:0 auto;padding:0 var(--pad) 48px}
 .w-h .meta{font-size:15px;margin-top:8px}
 .acts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px calc(-1*var(--pad)) 0;padding:0 var(--pad)}
 .who{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.who:first-of-type{margin-top:18px}
+.acts+.who{margin-top:18px}
 .who b{display:block;font-size:17px;line-height:1.2}
 .who span{color:var(--ink2);font-size:14px}
 .about-v{border-top:1px solid var(--line);padding-top:14px;color:var(--ink2);max-width:68ch}

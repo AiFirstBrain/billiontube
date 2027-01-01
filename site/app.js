@@ -217,9 +217,10 @@ function home() {
 }
 
 /* ---------- the 30-day slider ---------- */
+const bar = t => Math.max(0, Math.min(29, daysBack(t)));     // which bar a time belongs to; 0 = today
 function stripHtml(vs) {
   const today = startOfDay(Date.now()), n = Array(30).fill(0);
-  vs.forEach(v => { const b = daysBack(v._ts); if (b < 30) n[29 - Math.max(0, b)]++; });
+  vs.forEach(v => { n[29 - bar(v._ts)]++; });
   const max = Math.max(...n, 1);
   return `<div class="strip" id="strip" role="slider" tabindex="0" aria-label="Jump to a day" aria-valuemin="0" aria-valuemax="29" aria-valuenow="29">
     <div class="bars">${n.map((c, i) => `<i class="${c ? "" : "none"}" data-b="${29 - i}" style="height:${c ? Math.round(22 + 78 * c / max) : 8}%"></i>`).join("")}</div>
@@ -230,7 +231,7 @@ function bindStrip() {
   stripOff?.();
   const el = $("#strip"), bars = $$(".bars i", el), tip = $(".scale b", el);
   let drag = false, cur = -1;
-  const count = b => days.find(d => daysBack(d.t) === b)?.el.querySelectorAll(".v").length || 0;
+  const count = b => days.filter(d => bar(d.t) === b).reduce((n, d) => n + d.el.querySelectorAll(".v").length, 0);
   const show = b => {
     if (b === cur) return; cur = b;
     bars.forEach(x => x.classList.toggle("at", +x.dataset.b === b));
@@ -242,8 +243,8 @@ function bindStrip() {
     from.style.opacity = left < from.offsetWidth + 8 ? 0 : 1; to.style.opacity = left + half * 2 > w - to.offsetWidth - 8 ? 0 : 1;
     el.setAttribute("aria-valuenow", 29 - b); el.setAttribute("aria-valuetext", text);
   };
-  const near = b => days.reduce((a, d) => Math.abs(daysBack(d.t) - b) < Math.abs(daysBack(a.t) - b) ? d : a, days[0]);
-  const jump = b => { const d = near(b); if (!d) return; show(daysBack(d.t)); window.scrollTo({ top: d.el.getBoundingClientRect().top + scrollY - el.offsetHeight, behavior: "instant" }); };
+  const near = b => days.reduce((a, d) => Math.abs(bar(d.t) - b) < Math.abs(bar(a.t) - b) ? d : a, days[0]);
+  const jump = b => { const d = near(b); if (!d) return; show(bar(d.t)); window.scrollTo({ top: d.el.getBoundingClientRect().top + scrollY - el.offsetHeight, behavior: "instant" }); };
   const at = e => { const r = $(".bars", el).getBoundingClientRect(); return 29 - Math.max(0, Math.min(29, Math.floor((e.clientX - r.left) / r.width * 30))); };
   el.addEventListener("pointerdown", e => { drag = true; el.setPointerCapture?.(e.pointerId); jump(at(e)); });
   el.addEventListener("pointermove", e => { if (drag) jump(at(e)); });
@@ -251,14 +252,14 @@ function bindStrip() {
   el.addEventListener("keydown", e => {
     const d = { ArrowLeft: 1, ArrowDown: 1, ArrowRight: -1, ArrowUp: -1 }[e.key]; if (!d) return;
     e.preventDefault(); e.stopPropagation();
-    const i = days.findIndex(x => daysBack(x.t) === daysBack(near(cur).t)) - d;
-    if (days[i]) jump(daysBack(days[i].t));
+    const i = days.findIndex(x => bar(x.t) === bar(near(cur).t)) - d;
+    if (days[i]) jump(bar(days[i].t));
   });
   const onScroll = () => {
     if (drag || !el.isConnected) return;
     if (el.getBoundingClientRect().top > 1) { bars.forEach(x => x.classList.remove("at")); tip.hidden = true; $$(".scale span", el).forEach(x => { x.style.opacity = 1; }); cur = -1; return; }
     const line = el.offsetHeight + 90, d = days.slice().reverse().filter(x => x.el.getBoundingClientRect().top <= line).pop() || days[days.length - 1];
-    if (d) show(daysBack(d.t));
+    if (d) show(bar(d.t));
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   stripOff = () => window.removeEventListener("scroll", onScroll);

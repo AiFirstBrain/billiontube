@@ -1,4 +1,7 @@
-# Weekly review session
+# Optional review session
+
+> The site no longer depends on this. The rules decide on their own, and anything left in `data/review_queue.json` expires after
+> 30 days. Run it when you want to rescue a few extra videos, write bios for new people, or check quality.
 
 Once a week, open a Claude Code session on this repo and paste the prompt below. It clears
 `data/review_queue.json`, writes bios for new people and rebuilds the site. Plan on 10–30 minutes.
@@ -9,14 +12,14 @@ Once a week, open a Claude Code session on this repo and paste the prompt below.
 
 ```
 You are running the weekly BillionTube review. Read README.md (section "How it works") and
-pipeline/rules.py first. Then:
+pipeline/rules.py first. Only videos from the last 30 days count. Then:
 
 1. git pull. Run `python pipeline/review_tool.py export 60`, which writes scratch/review_batch_*.json.
 
 2. Review every batch. Use subagents (one per batch, run them in parallel) with these instructions:
    "For each item, decide approve or reject. Approve ONLY if a listed candidate billionaire is
    very likely SPEAKING in this video (as host or guest): an interview, podcast, keynote,
-   lecture, panel, shareholder Q&A, testimony or real archival footage. Judge from the title,
+   lecture, panel, shareholder Q&A, testimony or a real event. Judge from the title,
    channel, description, duration and tier only. Do NOT fetch transcripts or captions.
    Reject: commentary about them, news reports with only a soundbite, reactions, compilations,
    motivational edits, AI voices, deepfakes, crypto/giveaway streams, trailers, clips of a longer
