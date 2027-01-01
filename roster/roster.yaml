@@ -16,7 +16,7 @@
   self_made: true
   birth_year: 1963
   legend: false
-  videos: 13
+  videos: 19
   wikidata: https://www.wikidata.org/wiki/Q305177
   wikipedia: https://en.wikipedia.org/wiki/Jensen_Huang
 - qid: Q98115159
@@ -58,9 +58,32 @@
   self_made: true
   birth_year: 1971
   legend: false
-  videos: 2
+  videos: 3
   wikidata: https://www.wikidata.org/wiki/Q317521
   wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
+- qid: Q5284
+  name: Bill Gates
+  aliases:
+  - William "Bill" Henry Gates
+  - William H. Gates
+  - William H. Gates III
+  - William Henry "Bill" Gates
+  - William Henry "Bill" Gates III
+  - William Henry Gates
+  status: living
+  died: null
+  net_worth_usd: 107000000000.0
+  net_worth_source: 'Wikipedia: List of Americans by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
+  net_worth_date: '2025'
+  peak_net_worth_usd: 129000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1955
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q5284
+  wikipedia: https://en.wikipedia.org/wiki/Bill_Gates
 - qid: Q211098
   name: Reid Hoffman
   aliases:
@@ -80,6 +103,43 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q211098
   wikipedia: https://en.wikipedia.org/wiki/Reid_Hoffman
+- qid: Q19560940
+  name: Alex Karp
+  aliases:
+  - Alexander C. Karp
+  - Alexander Caedmon Karp
+  status: living
+  died: null
+  net_worth_usd: 14300000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q19560940#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 14300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1967
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q19560940
+  wikipedia: https://en.wikipedia.org/wiki/Alex_Karp
+- qid: Q21153567
+  name: Igor Rybakov
+  aliases:
+  - Igor Vladimirovich Rybakov
+  status: living
+  died: null
+  net_worth_usd: 1400000000.0
+  net_worth_source: 'Wikipedia: List of Russian billionaires'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Russian_billionaires&oldid=1389219436
+  net_worth_date: '2026'
+  peak_net_worth_usd: 1400000000.0
+  industry: Manufacturing
+  self_made: true
+  birth_year: 1972
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q21153567
+  wikipedia: https://en.wikipedia.org/wiki/Igor_Rybakov
 - qid: Q1521908
   name: Marc Benioff
   aliases:
@@ -133,48 +193,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q62766
   wikipedia: https://en.wikipedia.org/wiki/Jay-Z
-- qid: Q5284
-  name: Bill Gates
-  aliases:
-  - William "Bill" Henry Gates
-  - William H. Gates
-  - William H. Gates III
-  - William Henry "Bill" Gates
-  - William Henry "Bill" Gates III
-  - William Henry Gates
-  status: living
-  died: null
-  net_worth_usd: 107000000000.0
-  net_worth_source: 'Wikipedia: List of Americans by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Americans_by_net_worth&oldid=1365567934
-  net_worth_date: '2025'
-  peak_net_worth_usd: 129000000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1955
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q5284
-  wikipedia: https://en.wikipedia.org/wiki/Bill_Gates
-- qid: Q19560940
-  name: Alex Karp
-  aliases:
-  - Alexander C. Karp
-  - Alexander Caedmon Karp
-  status: living
-  died: null
-  net_worth_usd: 14300000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q19560940#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 14300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1967
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q19560940
-  wikipedia: https://en.wikipedia.org/wiki/Alex_Karp
 - qid: Q53944
   name: Rupert Murdoch
   aliases:
@@ -232,3 +250,60 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q933721
   wikipedia: https://en.wikipedia.org/wiki/Henry_Kravis
+- qid: Q103335665
+  name: Dario Amodei
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 21600000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1393439434
+  net_worth_date: '2026'
+  peak_net_worth_usd: 21600000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1983
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q103335665
+  wikipedia: https://en.wikipedia.org/wiki/Dario_Amodei
+- qid: Q23939846
+  name: Mike Cannon-Brookes
+  aliases:
+  - Michael Cannon-Brookes
+  status: living
+  died: null
+  net_worth_usd: 1000000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q23939846#P2218
+  net_worth_date: '2021-06-25'
+  peak_net_worth_usd: 1000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1979
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q23939846
+  wikipedia: https://en.wikipedia.org/wiki/Mike_Cannon-Brookes
+- qid: Q7369574
+  name: Ross Perot Jr.
+  aliases:
+  - Henry Ross Perot
+  - Henry Ross Perot Jr
+  - Henry Ross Perot Jr.
+  - Ross Perot Jr.
+  - Ross Perot, Jr.
+  status: living
+  died: null
+  net_worth_usd: 6500000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q7369574#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 6500000000.0
+  industry: Real Estate
+  self_made: null
+  birth_year: 1958
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q7369574
+  wikipedia: https://en.wikipedia.org/wiki/Ross_Perot_Jr.
