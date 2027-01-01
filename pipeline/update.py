@@ -242,11 +242,31 @@ def confirmed(rec, person):
     return False
 
 
+GENERIC = set("""American British Indian Chinese Russian German French Canadian Australian Japanese Israeli Italian Swiss Swedish European States United
+University School Business Company Group Corporation Capital Founder Chairman Chief Executive Officer President Forbes Billionaire World First With From Their This That They After Before
+Born Since Where When Which Most Often Known Early Later Over Today House Energy Media Sports Real Estate Bank Foundation College America China India Russia London York""".split())
+
+
+def right_person(rec, person, bio):
+    """On a channel we don't know, a matching name isn't enough (there are many Steve Cohens). Accept the very famous,
+    or text that also names their company or calls them a billionaire."""
+    if person.get("sitelinks", 0) >= 50:
+        return True
+    text = rec["title"] + " " + rec.get("description", "")
+    if re.search(r"\bbillionaire\b", text, re.I):
+        return True
+    about = f"{bio.get('tagline', '')} {bio.get('bio', '')[:350]} {person.get('desc') or ''}"
+    own = {w.lower() for w in re.findall(r"\w+", person["name"])}
+    keys = {w for w in re.findall(r"\b[A-Z][\w&-]{3,}\b", about) if w not in GENERIC and w.lower() not in own}
+    return any(re.search(rf"\b{re.escape(k)}\b", text) for k in keys)
+
+
 def process(items, pool, pool_by, chans, fresh=False):
     matcher = Matcher(pool)
     videos = {v["id"]: v for v in store.load("videos.json", [])}
     review = {v["id"]: v for v in store.load("review_queue.json", [])}
     rejected = store.load("rejected.json", {})
+    bios = store.load("bios.json", {})
     import shorts as shorts_mod
     shorts = {x["id"]: x for x in store.load("shorts.json", [])}
     if fresh:      # rescan: today's rules decide again; only hand-reviewed videos are kept as they are
@@ -281,6 +301,13 @@ def process(items, pool, pool_by, chans, fresh=False):
             cand[it["id"]] = it
     print(f"candidates with a roster name: {len(cand)}", file=sys.stderr)
     meta = yt.videos(cand.keys()) if cand else {}
+    # size of channels we don't know yet (1 unit per 50): rules.py doesn't trust tiny ones
+    strangers = {m["snippet"]["channelId"] for m in meta.values()} - set(chans)
+    try:
+        subs = {ch["id"]: int(ch["statistics"].get("subscriberCount", 0) or 0) for ch in yt.channels(sorted(strangers))} if strangers else {}
+    except Exception as ex:
+        print("channel sizes unavailable:", type(ex).__name__, file=sys.stderr)
+        subs = {}
     stats = {"approve": 0, "review": 0, "reject": 0, "skip": 0}
     for vid, it in cand.items():
         if vid not in meta:
@@ -296,6 +323,7 @@ def process(items, pool, pool_by, chans, fresh=False):
             continue
         pending.pop(vid, None)
         rec["raw_channel"] = bool(c.get("raw"))
+        rec["channel_subs"] = rec["channel_subs"] or subs.get(rec["channel_id"], 0)
         th, mentions, head_other = matcher.roles(rec["title"])
         th = not_namesake(th, rec)
         if rec["duration"] <= shorts_mod.MAX_SEC:   # vertical clips go to the separate Shorts feed (stricter rules)
@@ -314,6 +342,8 @@ def process(items, pool, pool_by, chans, fresh=False):
                                               rules.died_cutoff([q for q, _ in th] or [q for q, _ in dh], pool_by),
                                               matcher=matcher, grace_year=GRACE_YEAR)
         stats[status] += 1
+        if c.get("own") and status == "approve" and rec["duration"] < 900 and not set(people) & set(c.get("hosts", [])):
+            status, reason = "reject", "someone's own channel talking about another person"
         rec["people"], rec["reason"], rec["added"] = people, reason, TODAY
         if it.get("searched_for"):
             rec["found_by"] = "search"
@@ -321,6 +351,8 @@ def process(items, pool, pool_by, chans, fresh=False):
             status, reason = "reject", "own channel: only clear, titled appearances are kept"
         if status == "approve" and tier != "official" and any(q in matcher.obscure and not confirmed(rec, pool_by[q]) for q in people):
             status, rec["reason"] = "review", reason + " · less-known name: check it is the right person"
+        if status == "approve" and tier == "unknown" and not all(right_person(rec, pool_by[q], bios.get(q, {})) for q in people):
+            status, rec["reason"] = "review", reason + " · could be someone with the same name"
         if not rec["embeddable"] and status == "approve":
             status, rec["reason"] = "review", reason + " · not embeddable"
         if status == "approve":

@@ -42,17 +42,17 @@ ABOUT_THEM = re.compile(r"\b(impersonat\w*|deal dies|richest|worth \$|red carpet
                         r"dies|dead|death of|obituary|tribute|grill(s|ed|ing)?|slam(s|med)?|sues?|arrest\w*|wedding|divorce|bombed|scandals?|"
                         r"contradict\w*|faces?|under fire|closed[- ]door|meltdown|heated|showdown|gala)\b|नहीं रहे|विरासत", re.I)
 # What may stand in front of a name that opens a title: "WATCH:", "Nvidia CEO", "Palantir's"
-OPENER = re.compile(r"^[\W_]*(?:(?i:must watch|watch|full interview|full|live|replay|exclusive|in full|breaking)\b[\W_]*)*"
+OPENER = re.compile(r"^(?!.*\b(?i:meets?|questions?|asks?|warns?|accuses?|urges?|defends?|presses|praises|calls|sen|rep|senator|pm)\b)[\W_]*(?:(?i:must watch|watch|full interview|full|live|replay|exclusive|in full|breaking)\b[\W_]*)*"
                     r"(?:(?:[A-Z][\w&.']*\s+(?:&\s+)?){0,4}(?i:co-?founder|founder|ceo|chairman|chairperson|chair|chief|president|billionaire|boss|owner|promoter|md|investor)\s+"
                     r"(?:(?:and|&)\s+\w+\s+)?|[A-Z][\w&.]*(?:\s[A-Z][\w&.]*)?['’]s\s+)?$")
 # What follows the name when the person is the one talking
-TALKS = re.compile(r"^\W*(?:(?:&|and|,)\s+[A-Z][\w.'-]+\s+[A-Z][\w.'-]+)?\s*(?:[:|\u2013\u2014]|-\s|(?:on|weighs in|remembers|discusses|explains|tells|talks|reflects|"
+TALKS = re.compile(r"^\W*(?:(?:&|and|,)\s+[A-Z][\w.'-]+\s+[A-Z][\w.'-]+)?\s*(?:[:|]|(?:on|weighs in|remembers|discusses|explains|tells|talks|reflects|"
                    r"speaks|goes one-on-one|sits? down|delivers|makes (?:an )?opening|gives|joins (?:us|the show|cnbc|bloomberg|squawk|mad money|yahoo|fox)|in conversation|"
-                   r"(?:full |exclusive )?(?:interview|speech|remarks|keynote|testimony|opening (?:statement|remarks))|testifies (?:before|to))\b)", re.I)
+                   r"(?:full |exclusive )?(?:interview|speech|remarks|keynote|testimony|opening (?:statement|remarks)))\b)", re.I)
 WITH_THEM = re.compile(r"\b(interview|conversation|one[- ]on[- ]one|fireside|q\s?&\s?a|sit[- ]?down|sits down|talks|speaks|chat)\b[^|]{0,25}\bwith\b[^|]{0,30}$", re.I)
 
 
-def is_the_voice(title, people, matcher):
+def is_the_voice(title, people, matcher, dur=0):
     """News channels name people constantly. Keep a clip only when the title says this person is the one talking:
     it opens with them ("Palantir's Alex Karp: ..."), is an interview with them, or ends by attributing a quote to them."""
     flat = __import__("match").strip_accents(__import__("match").norm(title))
@@ -61,13 +61,36 @@ def is_the_voice(title, people, matcher):
             continue
         pre, post = flat[:start], flat[end:]
         if OPENER.match(pre) and TALKS.match(post):
+            if re.search(r"\b(him|his|her)\b", post, re.I) and not re.search(r"[\"'\u2018\u201c]", post):
+                return False      # "Warren Buffett: Harvard rejected him" is a story told by someone else
             return not (re.search("audio only", title, re.I) and not re.match(r"\W*(?:(?:&|and)\s+\S+\s+\S+)?\s*:", post))
         if WITH_THEM.search(pre):
             return True
-        if re.search(r"\w+\s+\w+\s+\w+.*:\s+(?:[\w.'&-]+\s+){0,4}$", pre) and re.fullmatch(r"[\W\d]*(?:\|.*)?", post):
+        if OPENER.match(pre) and re.match(r"\s+testifies (before|to)\b", post, re.I) and dur >= 1200:
+            return True           # the testimony itself, not a report about it
+        if dur >= 300 and re.search(r"\w+\s+\w+\s+\w+.*:\s+(?:[\w.'&-]+\s+){0,4}$", pre) and re.fullmatch(r"[\W\d]*(?:\|.*)?", post):
             return True
         return False      # only the first billionaire named in the title can be its voice
     return False
+
+
+REUPLOAD = re.compile(r"fair use|copyright|credits?\s*(to|:)|original (video|interview|source)|source\s*:|no infringement|all rights|motivat|"
+                      r"clips? (from|of)|taken from|watch the full|full (video|interview) (here|at|on)|ai[- ]generated|dubbed|fan (page|channel)", re.I)
+HOSTING = re.compile(r"\b(joins? (us|me|our)|joined (us|me|our|\w+,? (and|to))|(sits?|sat|sitting) down with|speaks? (to|with) (us|our|me)|we (speak|spoke|talk|talked|sit|sat|interview|interviewed|welcome|discuss|are joined)|"
+                     r"(our|my|this week'?s|today'?s) (guest|conversation|interview|host)|(i|we) (am|are|'m|'re) joined|i (sit|sat|speak|spoke|talk|talked|interview|interviewed)|in conversation with|"
+                     r"welcom(e|es|ed|ing)|hosted|delivers? (the|a|his|her) (keynote|lecture|address|speech|commencement))\b", re.I)
+
+
+def hosted_them(v, qid, matcher):
+    """Does the description say, in the uploader's own voice, that this person was their guest or speaker?"""
+    d = v.get("description") or ""
+    if REUPLOAD.search(d) or REUPLOAD.search(v["title"]) or not STRONG_INTERVIEW.search(v["title"] + " " + d[:200]):
+        return False
+    t = __import__("match").strip_accents(__import__("match").norm(v["title"]))
+    placed = any(q == qid and (re.search(r"\b(with|featuring|feat|ft|interview|by|meet|meets)\b[^|]{0,40}$", t[:s], re.I) or OPENER.match(t[:s])
+                               or re.match(r"[^|]{0,25}\b(interview|keynote|speech|talks?|in conversation)\b", t[e:], re.I))
+                 for q, _, s, e in matcher.find(v["title"], with_pos=True))
+    return placed and any(q == qid and how == "full" and HOSTING.search(d[max(0, s - 170):e + 170]) for q, how, s, e in matcher.find(d, with_pos=True))
 
 
 def old_recording(title, grace_year):
@@ -157,9 +180,9 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
                 return "reject", [], "long news broadcast: mostly anchors and filler"
             if NEWS_LIVE.search(t):
                 return "reject", [], "news live coverage: anchors talk around the event"
-            if CONTROVERSY.search(t) and not is_the_voice(t, full_title, matcher):
+            if CONTROVERSY.search(t) and not re.search(r"\binterview\b|\bsits? down|\bone-on-one|\bin conversation|\bopening (statement|remarks)|\btestifies\b", t, re.I):
                 return "reject", [], "news item about a controversy, not their own words"
-        if 1 <= len(full_title) <= 2 and not ABOUT_THEM.search(t) and (meeting or is_the_voice(t, full_title, matcher)):
+        if 1 <= len(full_title) <= 2 and not ABOUT_THEM.search(t) and (meeting or is_the_voice(t, full_title, matcher, dur)):
             return "approve", full_title, f"{base} · named as the one speaking"
         if full_title and strong:
             return "review", people, f"{base} · interview signal, needs check"
@@ -167,7 +190,11 @@ def triage(v, title_hits, desc_hits, tier, host_qids, is_legend, mentions=(), he
             return "review", people, f"{base} · long segment naming them"
         return "reject", [], "news item without interview signal"
 
-    # unknown channel: never auto-approve
+    # A channel we don't know, usually found by search: the title must present them as the speaker and the
+    # uploader's own description must say they hosted the conversation. Everything else waits in the review queue.
+    if len(full_title) == 1 and dur >= 600 and not ABOUT_THEM.search(t) and not CONTROVERSY.search(t) and \
+            v.get("channel_subs", 0) >= 5000 and matcher is not None and hosted_them(v, full_title[0], matcher):
+        return "approve", full_title, f"{fmt_dur(dur)} · the channel's own interview, per its description"
     if full_title and strong and dur >= 600:
         return "review", people, f"{base} · needs corroboration"
     return "reject", [], "unknown channel without strong interview signal"

@@ -52,6 +52,9 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - if: steps.due.outputs.go == 'true'
         run: pip install -r requirements.txt
+      - name: Check the rules against known titles
+        if: steps.due.outputs.go == 'true' && github.event_name == 'push'
+        run: python tests/test_rules.py
       - name: Discover and triage new videos
         if: steps.due.outputs.go == 'true'
         env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
