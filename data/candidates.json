@@ -40931,7 +40931,8 @@
     "Daniel Kretinsky"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/Daniel_K%C5%99et%C3%ADnsk%C3%BD",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q1352734",
@@ -41728,7 +41729,8 @@
     "publisher"
    ],
    "enwiki": "https://en.wikipedia.org/wiki/David_Sullivan_(businessman)",
-   "living": true
+   "living": true,
+   "enriched": true
   },
   {
    "qid": "Q42296482",

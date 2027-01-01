@@ -1,66 +1,110 @@
 {
- "Q98115159": {
-  "score": 0.845,
-  "rising": true
- },
- "Q305177": {
-  "score": 0.676,
-  "rising": true
- },
  "Q1521908": {
-  "score": 0.294,
+  "score": 0.287,
   "rising": true
  },
  "Q7407093": {
-  "score": 0.844,
+  "score": 0.838,
+  "rising": true
+ },
+ "Q305177": {
+  "score": 0.674,
   "rising": true
  },
  "Q317521": {
-  "score": 0.344,
+  "score": 0.331,
   "rising": true
  },
- "Q62766": {
-  "score": 0.223,
+ "Q11774225": {
+  "score": 0.321,
+  "rising": true
+ },
+ "Q7586188": {
+  "score": 0.196,
   "rising": false
  },
- "Q5284": {
-  "score": 0.279,
+ "Q107649743": {
+  "score": 0.602,
   "rising": true
  },
  "Q211098": {
-  "score": 0.465,
+  "score": 0.466,
   "rising": true
  },
  "Q19560940": {
-  "score": 0.414,
+  "score": 0.493,
   "rising": true
  },
- "Q53944": {
-  "score": 0.07,
+ "Q98115159": {
+  "score": 0.855,
+  "rising": true
+ },
+ "Q6831501": {
+  "score": 0.273,
+  "rising": true
+ },
+ "Q23016890": {
+  "score": 0.847,
+  "rising": true
+ },
+ "Q5284": {
+  "score": 0.309,
+  "rising": true
+ },
+ "Q15109625": {
+  "score": 0.167,
   "rising": false
  },
- "Q717038": {
-  "score": 0.284,
-  "rising": true
- },
- "Q933721": {
-  "score": 0.49,
+ "Q16269109": {
+  "score": 0.988,
   "rising": true
  },
  "Q103335665": {
   "score": 1.0,
   "rising": true
  },
- "Q23939846": {
-  "score": 0.237,
+ "Q1046824": {
+  "score": 0.125,
   "rising": false
  },
+ "Q3503829": {
+  "score": 0.126,
+  "rising": false
+ },
+ "Q1225503": {
+  "score": 0.12,
+  "rising": false
+ },
+ "Q19662324": {
+  "score": 0.111,
+  "rising": false
+ },
+ "Q23939846": {
+  "score": 0.26,
+  "rising": true
+ },
+ "Q6289885": {
+  "score": 0.059,
+  "rising": false
+ },
+ "Q933721": {
+  "score": 0.49,
+  "rising": true
+ },
+ "Q717038": {
+  "score": 0.285,
+  "rising": true
+ },
  "Q7369574": {
-  "score": 0.365,
+  "score": 0.382,
   "rising": true
  },
  "Q21153567": {
-  "score": 0.391,
+  "score": 0.404,
   "rising": true
+ },
+ "Q318503": {
+  "score": 0.04,
+  "rising": false
  }
 }

@@ -16,9 +16,28 @@
   self_made: true
   birth_year: 1963
   legend: false
-  videos: 19
+  videos: 11
   wikidata: https://www.wikidata.org/wiki/Q305177
   wikipedia: https://en.wikipedia.org/wiki/Jensen_Huang
+- qid: Q19560940
+  name: Alex Karp
+  aliases:
+  - Alexander C. Karp
+  - Alexander Caedmon Karp
+  status: living
+  died: null
+  net_worth_usd: 14300000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q19560940#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 14300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1967
+  legend: false
+  videos: 4
+  wikidata: https://www.wikidata.org/wiki/Q19560940
+  wikipedia: https://en.wikipedia.org/wiki/Alex_Karp
 - qid: Q98115159
   name: Nikhil Kamath
   aliases:
@@ -44,23 +63,6 @@
   videos: 4
   wikidata: https://www.wikidata.org/wiki/Q98115159
   wikipedia: https://en.wikipedia.org/wiki/Nikhil_Kamath
-- qid: Q317521
-  name: Elon Musk
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 790000000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q317521#P2218
-  net_worth_date: '2026-06-12'
-  peak_net_worth_usd: 839000000000.0
-  industry: Automotive
-  self_made: true
-  birth_year: 1971
-  legend: false
-  videos: 3
-  wikidata: https://www.wikidata.org/wiki/Q317521
-  wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
 - qid: Q5284
   name: Bill Gates
   aliases:
@@ -81,9 +83,60 @@
   self_made: true
   birth_year: 1955
   legend: false
-  videos: 2
+  videos: 4
   wikidata: https://www.wikidata.org/wiki/Q5284
   wikipedia: https://en.wikipedia.org/wiki/Bill_Gates
+- qid: Q103335665
+  name: Dario Amodei
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 21600000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1393439434
+  net_worth_date: '2026'
+  peak_net_worth_usd: 21600000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1983
+  legend: false
+  videos: 3
+  wikidata: https://www.wikidata.org/wiki/Q103335665
+  wikipedia: https://en.wikipedia.org/wiki/Dario_Amodei
+- qid: Q317521
+  name: Elon Musk
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 790000000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q317521#P2218
+  net_worth_date: '2026-06-12'
+  peak_net_worth_usd: 839000000000.0
+  industry: Automotive
+  self_made: true
+  birth_year: 1971
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q317521
+  wikipedia: https://en.wikipedia.org/wiki/Elon_Musk
+- qid: Q107649743
+  name: Timur Turlov
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 5200000000.0
+  net_worth_source: 'Wikipedia: List of Kazakhs by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Kazakhs_by_net_worth&oldid=1343456494
+  net_worth_date: '2026'
+  peak_net_worth_usd: 5200000000.0
+  industry: ''
+  self_made: null
+  birth_year: 1987
+  legend: false
+  videos: 2
+  wikidata: https://www.wikidata.org/wiki/Q107649743
+  wikipedia: https://en.wikipedia.org/wiki/Timur_Turlov
 - qid: Q211098
   name: Reid Hoffman
   aliases:
@@ -103,25 +156,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q211098
   wikipedia: https://en.wikipedia.org/wiki/Reid_Hoffman
-- qid: Q19560940
-  name: Alex Karp
-  aliases:
-  - Alexander C. Karp
-  - Alexander Caedmon Karp
-  status: living
-  died: null
-  net_worth_usd: 14300000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q19560940#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 14300000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1967
-  legend: false
-  videos: 2
-  wikidata: https://www.wikidata.org/wiki/Q19560940
-  wikipedia: https://en.wikipedia.org/wiki/Alex_Karp
 - qid: Q21153567
   name: Igor Rybakov
   aliases:
@@ -176,97 +210,204 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q7407093
   wikipedia: https://en.wikipedia.org/wiki/Sam_Altman
-- qid: Q62766
-  name: Jay-Z
+- qid: Q11774225
+  name: Daniel Křetínský
+  aliases:
+  - Czech Sphinx
+  - Daniel Kretinsky
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:Czech billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:Czech_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: ''
+  self_made: null
+  birth_year: 1975
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q11774225
+  wikipedia: https://en.wikipedia.org/wiki/Daniel_K%C5%99et%C3%ADnsk%C3%BD
+- qid: Q7586188
+  name: Sri Prakash Lohia
   aliases: []
   status: living
   died: null
-  net_worth_usd: 1000000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q62766#P2218
-  net_worth_date: '2019-01-01'
-  peak_net_worth_usd: 1000000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1969
+  net_worth_usd: 7800000000.0
+  net_worth_source: 'Wikipedia: List of Indonesians by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Indonesians_by_net_worth&oldid=1390745529
+  net_worth_date: '2026'
+  peak_net_worth_usd: 7800000000.0
+  industry: ''
+  self_made: null
+  birth_year: 1952
   legend: false
   videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q62766
-  wikipedia: https://en.wikipedia.org/wiki/Jay-Z
-- qid: Q53944
-  name: Rupert Murdoch
+  wikidata: https://www.wikidata.org/wiki/Q7586188
+  wikipedia: https://en.wikipedia.org/wiki/Sri_Prakash_Lohia
+- qid: Q6831501
+  name: Michael J. Saylor
   aliases:
-  - Keith Murdoch
-  - Keith Rupert Murdoch
-  - Keiþ Murdoch
-  - Keiþ Rupert Murdoch
-  - Murdoch
+  - Michael Saylor
   status: living
   died: null
-  net_worth_usd: 7170000000.0
+  net_worth_usd: 8800000000.0
   net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q53944#P2218
-  net_worth_date: '2019-05-28'
-  peak_net_worth_usd: 19400000000.0
-  industry: Media & Entertainment
-  self_made: true
-  birth_year: 1931
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q53944
-  wikipedia: https://en.wikipedia.org/wiki/Rupert_Murdoch
-- qid: Q717038
-  name: Masayoshi Son
-  aliases:
-  - Yasumoto Masayoshi
-  status: living
-  died: null
-  net_worth_usd: 21300000000.0
-  net_worth_source: 'Wikipedia: List of Japanese by net worth'
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Japanese_by_net_worth&oldid=1361643024
-  net_worth_date: '2022'
-  peak_net_worth_usd: 22300000000.0
+  net_worth_url: https://www.wikidata.org/wiki/Q6831501#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 8800000000.0
   industry: Technology
   self_made: true
-  birth_year: 1957
+  birth_year: 1965
   legend: false
   videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q717038
-  wikipedia: https://en.wikipedia.org/wiki/Masayoshi_Son
-- qid: Q933721
-  name: Henry Kravis
-  aliases: []
-  status: living
-  died: null
-  net_worth_usd: 15400000000.0
+  wikidata: https://www.wikidata.org/wiki/Q6831501
+  wikipedia: https://en.wikipedia.org/wiki/Michael_J._Saylor
+- qid: Q47213
+  name: Warren Buffett
+  aliases:
+  - Oracle of Omaha
+  status: deceased
+  died: '2026-12-01'
+  net_worth_usd: 157500000000.0
   net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q933721#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 15400000000.0
+  net_worth_url: https://www.wikidata.org/wiki/Q47213#P2218
+  net_worth_date: '2026-12-02'
+  peak_net_worth_usd: 157500000000.0
   industry: Finance & Investments
   self_made: true
-  birth_year: 1944
+  birth_year: 1930
   legend: false
   videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q933721
-  wikipedia: https://en.wikipedia.org/wiki/Henry_Kravis
-- qid: Q103335665
-  name: Dario Amodei
+  wikidata: https://www.wikidata.org/wiki/Q47213
+  wikipedia: https://en.wikipedia.org/wiki/Warren_Buffett
+- qid: Q23016890
+  name: Ali Ghodsi
   aliases: []
   status: living
   died: null
-  net_worth_usd: 21600000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Dario_Amodei&oldid=1393439434
-  net_worth_date: '2026'
-  peak_net_worth_usd: 21600000000.0
+  net_worth_usd: 2700000000.0
+  net_worth_source: 'Wikipedia: List of Swedes by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Swedes_by_net_worth&oldid=1383621454
+  net_worth_date: '2025'
+  peak_net_worth_usd: 2700000000.0
   industry: Technology
   self_made: true
-  birth_year: 1983
+  birth_year: 1978
   legend: false
   videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q103335665
-  wikipedia: https://en.wikipedia.org/wiki/Dario_Amodei
+  wikidata: https://www.wikidata.org/wiki/Q23016890
+  wikipedia: https://en.wikipedia.org/wiki/Ali_Ghodsi
+- qid: Q15109625
+  name: Howard Marks
+  aliases:
+  - Howard S. Marks
+  - Howard Stanley Marks
+  status: living
+  died: null
+  net_worth_usd: 2200000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Howard_Marks_(investor)&oldid=1393060665
+  net_worth_date: '2022'
+  peak_net_worth_usd: 2200000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1946
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q15109625
+  wikipedia: https://en.wikipedia.org/wiki/Howard_Marks_(investor)
+- qid: Q16269109
+  name: Palmer Luckey
+  aliases:
+  - Palmer Freeman Luckey
+  status: living
+  died: null
+  net_worth_usd: 6000000000.0
+  net_worth_source: Wikipedia article
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=Palmer_Luckey&oldid=1391052284
+  net_worth_date: '2026'
+  peak_net_worth_usd: 6000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1992
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q16269109
+  wikipedia: https://en.wikipedia.org/wiki/Palmer_Luckey
+- qid: Q1046824
+  name: David Sullivan
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 0
+  net_worth_source: 'Wikipedia: Category:Welsh billionaires'
+  net_worth_url: https://en.wikipedia.org/wiki/Category:Welsh_billionaires
+  net_worth_date: ''
+  peak_net_worth_usd: 0
+  industry: ''
+  self_made: null
+  birth_year: 1949
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q1046824
+  wikipedia: https://en.wikipedia.org/wiki/David_Sullivan_(businessman)
+- qid: Q3503829
+  name: Sundar Pichai
+  aliases:
+  - Pichai
+  - Pichai Sundarajan
+  - Pichai Sundararajan
+  - Sundara Pichai
+  status: living
+  died: null
+  net_worth_usd: 1300000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q3503829#P2218
+  net_worth_date: '2021-06-01'
+  peak_net_worth_usd: 1300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1972
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q3503829
+  wikipedia: https://en.wikipedia.org/wiki/Sundar_Pichai
+- qid: Q1225503
+  name: Dilip Shanghvi
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 26700000000.0
+  net_worth_source: 'Wikipedia: List of South Asian people by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_South_Asian_people_by_net_worth&oldid=1311857761
+  net_worth_date: '2024'
+  peak_net_worth_usd: 26700000000.0
+  industry: ''
+  self_made: null
+  birth_year: 1955
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q1225503
+  wikipedia: https://en.wikipedia.org/wiki/Dilip_Shanghvi
+- qid: Q19662324
+  name: Wei Jianjun
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 15500000000.0
+  net_worth_source: 'Wikipedia: List of Chinese by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Chinese_by_net_worth&oldid=1387033021
+  net_worth_date: '2022'
+  peak_net_worth_usd: 15500000000.0
+  industry: ''
+  self_made: null
+  birth_year: 1964
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q19662324
+  wikipedia: https://en.wikipedia.org/wiki/Wei_Jianjun
 - qid: Q23939846
   name: Mike Cannon-Brookes
   aliases:
@@ -285,6 +426,63 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q23939846
   wikipedia: https://en.wikipedia.org/wiki/Mike_Cannon-Brookes
+- qid: Q6289885
+  name: Josh Harris
+  aliases:
+  - Josh J. Harris
+  - Josh Jordan Harris
+  - Joshua Harris
+  - Joshua J. Harris
+  - Joshua Jordan Harris
+  status: living
+  died: null
+  net_worth_usd: 12800000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q6289885#P2218
+  net_worth_date: '2024-01-21'
+  peak_net_worth_usd: 12800000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1964
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q6289885
+  wikipedia: https://en.wikipedia.org/wiki/Josh_Harris_(businessman)
+- qid: Q933721
+  name: Henry Kravis
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 15400000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q933721#P2218
+  net_worth_date: '2025-01-01'
+  peak_net_worth_usd: 15400000000.0
+  industry: Finance & Investments
+  self_made: true
+  birth_year: 1944
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q933721
+  wikipedia: https://en.wikipedia.org/wiki/Henry_Kravis
+- qid: Q717038
+  name: Masayoshi Son
+  aliases:
+  - Yasumoto Masayoshi
+  status: living
+  died: null
+  net_worth_usd: 21300000000.0
+  net_worth_source: 'Wikipedia: List of Japanese by net worth'
+  net_worth_url: https://en.wikipedia.org/w/index.php?title=List_of_Japanese_by_net_worth&oldid=1361643024
+  net_worth_date: '2022'
+  peak_net_worth_usd: 22300000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1957
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q717038
+  wikipedia: https://en.wikipedia.org/wiki/Masayoshi_Son
 - qid: Q7369574
   name: Ross Perot Jr.
   aliases:
@@ -307,3 +505,20 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q7369574
   wikipedia: https://en.wikipedia.org/wiki/Ross_Perot_Jr.
+- qid: Q318503
+  name: Mark Cuban
+  aliases: []
+  status: living
+  died: null
+  net_worth_usd: 3000000000.0
+  net_worth_source: Wikidata P2218
+  net_worth_url: https://www.wikidata.org/wiki/Q318503#P2218
+  net_worth_date: '2015-11-01'
+  peak_net_worth_usd: 3000000000.0
+  industry: Technology
+  self_made: true
+  birth_year: 1958
+  legend: false
+  videos: 1
+  wikidata: https://www.wikidata.org/wiki/Q318503
+  wikipedia: https://en.wikipedia.org/wiki/Mark_Cuban
