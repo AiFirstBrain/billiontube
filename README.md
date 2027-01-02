@@ -2,7 +2,7 @@
 
 **What billionaires said in the last 30 days, in their own words**: podcasts, interviews, keynotes, talks and testimony.
 No commentary, reactions or motivational edits. Nothing older than 30 days is found, stored or shown, and the site updates
-itself about every three hours.
+itself several times a day.
 
 Built in the spirit of [HackerTube](https://hackertube.org). It costs nothing to run: no paid APIs, no server and no domain.
 
@@ -55,7 +55,7 @@ python pipeline/serve.py                   # http://localhost:8000
 
 ## Automation
 
-`.github/workflows/daily.yml` asks every hour and runs when the last update is more than 2.5 hours old, because GitHub often starts
+`.github/workflows/daily.yml` asks four times an hour and runs when the last update is more than 2.5 hours old, because GitHub often starts
 scheduled jobs hours late or skips them. Pushing a change to the pipeline also runs it. Pushes to a `staging` branch build a preview
 at `staging.billiontube.pages.dev` without touching the live site. The list of billionaires is refreshed once a week, after publishing.
 

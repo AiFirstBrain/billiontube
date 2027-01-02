@@ -1,5 +1,5 @@
 /* BillionTube front end: one static page, no framework, no tracking.
-   Data: /data/catalog.json, rebuilt about every three hours and holding only the last 30 days.
+   Data: /data/catalog.json, rebuilt several times a day and holding only the last 30 days.
    What you save, follow and watch lives in localStorage only. */
 (() => {
 "use strict";
@@ -197,7 +197,7 @@ function home() {
     <button class="chip ${f ? "" : "on"}" data-show="">All</button>${chips.map(([k, n, c]) => `<button class="chip ${f === k ? "on" : ""}" data-show="${k}">${n}<small>${c}</small></button>`).join("")}</div>`;
   const shorts = f ? "" : shelf(S.slice(0, 14), "Shorts", "/shorts");
   let body;
-  if (!vs.length) body = empty(f === "follow" ? "Nobody you follow has spoken yet" : "No videos here right now", f === "follow" ? "Follow people from their page and their new videos collect here." : settings.hideWatched ? "You have watched everything in this view." : "New ones are added every few hours.", `<button class="btn" data-show="">Show all videos</button>`);
+  if (!vs.length) body = empty(f === "follow" ? "Nobody you follow has spoken yet" : "No videos here right now", f === "follow" ? "Follow people from their page and their new videos collect here." : settings.hideWatched ? "You have watched everything in this view." : "New ones are added several times a day.", `<button class="btn" data-show="">Show all videos</button>`);
   else if (sort === "new") {
     const groups = new Map();
     vs.slice().sort((a, b) => b._ts - a._ts).forEach(v => { const k = startOfDay(v._ts); groups.has(k) ? groups.get(k).push(v) : groups.set(k, [v]); });
@@ -210,7 +210,7 @@ function home() {
     vs.sort(sort === "trend" ? (a, b) => b.tr - a.tr : (a, b) => b.b - a.b);
     body = `<section class="day flat" style="display:block"><div class="list">${vs.map((v, i) => card(v, i === 0, i === 0)).join("")}</div></section>${shorts}`;
   }
-  main.innerHTML = `${head}${sort === "new" && vs.length ? stripHtml(vs) : ""}${tools}<div id="feed">${body}</div>${vs.length ? `<p class="end">That's everything. Older videos drop off after 30 days, and new ones arrive every few hours.</p>` : ""}${signup()}${footer()}`;
+  main.innerHTML = `${head}${sort === "new" && vs.length ? stripHtml(vs) : ""}${tools}<div id="feed">${body}</div>${vs.length ? `<p class="end">That's everything. Older videos drop off after 30 days, and new ones arrive several times a day.</p>` : ""}${signup()}${footer()}`;
   document.title = "BillionTube: what billionaires said in the last 30 days";
   days = $$(".day[data-day]").map(el => ({ t: +el.dataset.day, el })).reverse();
   if ($("#strip")) bindStrip();
@@ -366,7 +366,7 @@ function shortsPage() {
   const q = readQ(), person = P[q.get("person")]?.ss.length ? q.get("person") : "", start = q.get("s");
   const list = S.filter(x => !person || x.p.includes(person));
   if (start && shortById.has(start) && !list.some(x => x.i === start)) list.unshift(shortById.get(start));
-  if (!list.length) { main.innerHTML = `${empty("No Shorts right now", "New ones are added every few hours.", `<a class="btn main" href="/" data-link>See the latest videos</a>`)}${footer()}`; return; }
+  if (!list.length) { main.innerHTML = `${empty("No Shorts right now", "New ones are added several times a day.", `<a class="btn main" href="/" data-link>See the latest videos</a>`)}${footer()}`; return; }
   const top = active().filter(p => p.ss.length).sort((a, b) => b.ss.length - a.ss.length).slice(0, 16);
   SV = { list, k: Math.max(0, list.findIndex(x => x.i === start)), busy: false, bad: 0 };
   ytPlayer = null;

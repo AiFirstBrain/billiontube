@@ -1,10 +1,10 @@
 name: update
 # The site is a rolling 30-day window, so it has to keep moving by itself.
-# GitHub starts scheduled jobs late (often hours late) and sometimes skips them, so this asks every hour
-# and the "due" step lets a run through only when the last one is more than 2.5 hours old: about 8 updates a day.
+# GitHub starts scheduled jobs late (often hours late) and sometimes skips them, so this asks four times an hour
+# and the "due" step lets a run through only when the last one is more than 2.5 hours old: 8 updates a day at best, fewer when GitHub drops triggers.
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "7,22,37,52 * * * *"
   push:                       # a change to the code goes live with fresh data straight away
     branches: [main, staging]
     paths: ["pipeline/**", "data/channels.yaml", "data/channels_resolved.json", "roster/overrides.yaml", "rising_suns.yaml", ".github/workflows/daily.yml"]

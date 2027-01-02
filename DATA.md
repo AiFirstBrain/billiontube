@@ -1,7 +1,7 @@
 # BillionTube data: a guide for people and AI agents
 
 This archive is the BillionTube catalog: YouTube videos from the **last 30 days** where people who have been
-US-dollar billionaires speak on camera. The archive is rebuilt once a day; `/data/catalog.json` on the site, about every three hours. Everything here is plain JSON or YAML.
+US-dollar billionaires speak on camera. The archive is rebuilt once a day; `/data/catalog.json` on the site, several times a day. Everything here is plain JSON or YAML.
 
 ## Files
 

@@ -238,7 +238,7 @@ videos where the billionaire is actually speaking, and only from the last 30 day
 <p>A video leaves the site 30 days after it was published on YouTube. Old interviews that someone uploads again are left out too,
 and so are videos of people who have died.</p>
 <h2>How often it updates</h2>
-<p>About every three hours, day and night. Each run reads every upload from the channel list since the previous run, searches
+<p>Several times a day, by itself. The exact times vary. Each run reads every upload from the channel list since the previous run, searches
 YouTube for people who are due a look, refreshes view counts and removes anything deleted or older than 30 days. If you leave the
 site open, it tells you when new videos arrive.</p>
 <h2>Who counts as a billionaire</h2>
@@ -396,7 +396,7 @@ def main():
 
     newest = sorted(out_v, key=lambda v: v["u"], reverse=True)
     page("index.html", "BillionTube: what billionaires said in the last 30 days",
-         f"{len(out_v)} videos from the last 30 days where billionaires speak for themselves. Updated every few hours.",
+         f"{len(out_v)} videos from the last 30 days where billionaires speak for themselves. Updated several times a day.",
          "<h1>What billionaires said in the last 30 days</h1><ul>" + "".join(
              f'<li><a href="/watch/{v["i"]}/">{E(v["t"])}</a> ({when(v)}, {E(v["c"])})</li>' for v in newest) + "</ul>")
     for d in ("p", "watch"):
