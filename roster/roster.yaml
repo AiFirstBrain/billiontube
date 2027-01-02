@@ -174,25 +174,6 @@
   videos: 2
   wikidata: https://www.wikidata.org/wiki/Q21153567
   wikipedia: https://en.wikipedia.org/wiki/Igor_Rybakov
-- qid: Q1521908
-  name: Marc Benioff
-  aliases:
-  - Marc R. Benioff
-  - Marc Russell Benioff
-  status: living
-  died: null
-  net_worth_usd: 9100000000.0
-  net_worth_source: Wikidata P2218
-  net_worth_url: https://www.wikidata.org/wiki/Q1521908#P2218
-  net_worth_date: '2025-01-01'
-  peak_net_worth_usd: 9100000000.0
-  industry: Technology
-  self_made: true
-  birth_year: 1964
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q1521908
-  wikipedia: https://en.wikipedia.org/wiki/Marc_Benioff
 - qid: Q7407093
   name: Sam Altman
   aliases: []
@@ -263,25 +244,6 @@
   videos: 1
   wikidata: https://www.wikidata.org/wiki/Q23016890
   wikipedia: https://en.wikipedia.org/wiki/Ali_Ghodsi
-- qid: Q15109625
-  name: Howard Marks
-  aliases:
-  - Howard S. Marks
-  - Howard Stanley Marks
-  status: living
-  died: null
-  net_worth_usd: 2200000000.0
-  net_worth_source: Wikipedia article
-  net_worth_url: https://en.wikipedia.org/w/index.php?title=Howard_Marks_(investor)&oldid=1393060665
-  net_worth_date: '2022'
-  peak_net_worth_usd: 2200000000.0
-  industry: Finance & Investments
-  self_made: true
-  birth_year: 1946
-  legend: false
-  videos: 1
-  wikidata: https://www.wikidata.org/wiki/Q15109625
-  wikipedia: https://en.wikipedia.org/wiki/Howard_Marks_(investor)
 - qid: Q16269109
   name: Palmer Luckey
   aliases:

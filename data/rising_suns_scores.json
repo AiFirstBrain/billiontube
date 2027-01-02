@@ -1,78 +1,70 @@
 {
- "Q1521908": {
-  "score": 0.274,
-  "rising": true
- },
  "Q7407093": {
-  "score": 0.829,
+  "score": 0.826,
   "rising": true
  },
  "Q305177": {
-  "score": 0.589,
+  "score": 0.588,
   "rising": true
  },
  "Q317521": {
-  "score": 0.327,
+  "score": 0.326,
   "rising": true
  },
  "Q11774225": {
-  "score": 0.319,
+  "score": 0.318,
   "rising": true
  },
  "Q7586188": {
-  "score": 0.176,
+  "score": 0.171,
   "rising": false
  },
  "Q107649743": {
-  "score": 0.596,
+  "score": 0.594,
   "rising": true
  },
  "Q211098": {
-  "score": 0.453,
+  "score": 0.45,
   "rising": true
  },
  "Q19560940": {
-  "score": 0.472,
+  "score": 0.467,
   "rising": true
  },
  "Q98115159": {
-  "score": 0.841,
+  "score": 0.837,
   "rising": true
  },
  "Q23016890": {
-  "score": 0.835,
+  "score": 0.831,
   "rising": true
  },
  "Q5284": {
-  "score": 0.295,
+  "score": 0.291,
   "rising": true
  },
- "Q15109625": {
-  "score": 0.142,
-  "rising": false
- },
  "Q16269109": {
-  "score": 0.962,
+  "score": 0.96,
   "rising": true
  },
  "Q103335665": {
-  "score": 0.997,
+  "score": 0.995,
   "rising": true
  },
  "Q1225503": {
-  "score": 0.103,
+  "score": 0.1,
   "rising": false
  },
  "Q19662324": {
-  "score": 0.097,
+  "score": 0.094,
   "rising": false
  },
  "Q23939846": {
-  "score": 0.242,
+  "score": 0.237,
   "rising": false
  },
  "Q6289885": {
-  "score": 0.057,
+  "score": 0.058,
   "rising": false
  },
  "Q933721": {
@@ -84,11 +76,11 @@
   "rising": true
  },
  "Q7369574": {
-  "score": 0.359,
+  "score": 0.353,
   "rising": true
  },
  "Q21153567": {
-  "score": 0.385,
+  "score": 0.382,
   "rising": true
  }
 }
